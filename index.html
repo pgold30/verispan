@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#benchmark">Benchmark</a></li>
+        <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
         <li><a class="btn primary nav-cta" href="#pilot">Explore the pilot</a></li>
       </ul>
@@ -128,6 +129,34 @@
   </div>
 </section>
 
+<section class="block" id="different" aria-labelledby="diff-title">
+  <div class="wrap">
+    <p class="eyebrow">What's different</p>
+    <h2 id="diff-title">Most tools stop at a recommendation. We stop at the bill.</h2>
+    <p class="lead">Read-only access and approval before deployment are becoming standard. Verispan adds the two things a finance lead and an on-call engineer still have to check by hand.</p>
+    <div class="diff">
+      <div class="c">
+        <span class="num">01</span>
+        <h3>Reconciled with finance</h3>
+        <p>The baseline is agreed with your finance or FinOps lead before anything changes, and every claimed saving is checked against billed charges, not left as an estimate.</p>
+        <p class="proof">In the lab, the modeled saving (22.5%) and the billed saving before credits (22.7%) differed by about 0.2 points.</p>
+      </div>
+      <div class="c">
+        <span class="num">02</span>
+        <h3>Order integrity, not only latency</h3>
+        <p>A cheaper setup must keep every transaction, not just stay fast. The lab checked each confirmed checkout against the database, including while rolling a change back mid-rush.</p>
+        <p class="proof">240,150 synthetic checkouts, zero lost or duplicated. Live rollback under rush load: 3,550 of 3,550 orders saved.</p>
+      </div>
+      <div class="c">
+        <span class="num">03</span>
+        <h3>Honest about what a change can't touch</h3>
+        <p>Part of every cluster bill is shared: cluster management, monitoring, networking. We report it separately instead of folding it into a saving.</p>
+        <p class="proof">In the lab's 5.2-hour billing test, 46.9% of cluster spend could not be attributed to the tested workloads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="benchmark" aria-labelledby="bench-title">
   <div class="wrap">
     <p class="eyebrow">Benchmark</p>
@@ -170,11 +199,43 @@
       </div>
       <p class="illus">Historical lab illustration using sample data. Not a customer result.</p>
     </div>
+
+    <p style="margin-top:22px"><a href="method.html">Read how the lab was run: protocol, gates and run log →</a></p>
+
+    <div class="calc" aria-labelledby="calc-title">
+      <div>
+        <p class="eyebrow" style="margin-bottom:.4em">For finance readers</p>
+        <h3 id="calc-title">What would the lab result mean at your scale?</h3>
+        <p class="small">Enter what one workload's pods cost per month. We apply the lab's modeled rightsizing result. This is an illustration, not a forecast.</p>
+        <label for="spend" class="flabel">Monthly pod compute for one workload (USD)</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="spend" type="number" inputmode="decimal" min="0" step="100" value="20000" aria-describedby="calc-note"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="row"><span>Modeled reduction (22.5%)</span><b id="c-month">$4,500 a month</b></div>
+        <div class="row"><span>Over a year</span><b id="c-year">$54,000</b></div>
+        <p id="calc-note" class="small" style="margin:12px 0 0">Applies to that workload's pod compute only. Shared cluster costs, discounts and credits are excluded, and your result could be higher, lower or zero. A pilot measures it against your own baseline and bill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block partners" id="partners" aria-labelledby="partners-title">
+  <div class="wrap grid">
+    <figure class="hero-img side"><img src="evidence.jpg" width="1600" height="840" loading="lazy" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure>
+    <div>
+      <p class="eyebrow">Design partners</p>
+      <h2 id="partners-title">Help shape it from the first workload.</h2>
+      <p class="lead">We are looking for a small number of teams running Kubernetes on Google Cloud who want to test this approach with us.</p>
+      <div class="two">
+        <div><h3>You get</h3><ul><li>A say in what gets built and what doesn't</li><li>A pilot on one workload, on terms agreed together</li><li>The approval record and reconciled cost summary to keep</li></ul></div>
+        <div><h3>We ask for</h3><ul><li>One workload and read-only access</li><li>A platform lead and a finance or FinOps contact</li><li>About an hour a week of their time during the pilot</li></ul></div>
+      </div>
+      <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%20design%20partner">Ask about being a design partner <span aria-hidden="true">→</span></a></div>
+    </div>
   </div>
 </section>
 
 <section class="block alt pilot" id="pilot" aria-labelledby="pilot-title">
-  <div class="wrap"><figure class="hero-img"><img src="evidence.jpg" width="1600" height="840" loading="lazy" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure></div>
   <div class="wrap grid">
     <div>
       <p class="eyebrow">Pilot</p>
@@ -182,7 +243,18 @@
       <p class="lead">The pilot starts with a conversation about a single Kubernetes workload on Google Cloud and the criteria you would use to judge the result.</p>
       <p>The pilot would begin read-only. Nothing is deployed without your approval, and every claimed saving is checked against billed charges.</p>
       <p class="small">Verispan is at concept stage. The lab shows the method can work on tested pod compute; a pilot with a real workload is how we would find out whether it holds for a customer.</p>
-      <div class="ctas"><a class="btn primary" href="pilot-scope.html">Read the pilot scope <span aria-hidden="true">→</span></a></div>
+      <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation%20about%20one%20workload">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
+      <p class="small">No sales pitch: we want to hear how your team decides on cost changes today. Email goes to Pablo Loschi.</p>
+      <div class="access" aria-labelledby="access-title">
+        <h3 id="access-title">Access we would ask for</h3>
+        <p class="small" style="margin-top:0">Proposed read-only roles, to be agreed with your security team.</p>
+        <table>
+          <tr><td><code>roles/container.viewer</code></td><td>Read the cluster and workload configuration</td></tr>
+          <tr><td><code>roles/monitoring.viewer</code></td><td>Read CPU, memory and latency metrics</td></tr>
+          <tr><td><code>roles/bigquery.dataViewer</code><br><code>roles/bigquery.jobUser</code></td><td>Query the billing export dataset only</td></tr>
+        </table>
+        <p class="small" style="margin:10px 0 0"><b>What leaves your project:</b> aggregated usage and cost figures for the pilot workload. No application data or customer records.</p>
+      </div>
     </div>
     <ul class="criteria" aria-label="Success criteria to agree">
       <li><b>Cost baseline</b><span>Which costs count, the unit (for example cost per 1,000 orders), and the period it is measured over.</span></li>
@@ -191,6 +263,28 @@
       <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
       <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="block alt" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <p class="eyebrow">Who is behind it</p>
+    <h2 id="team-title">Five people, three disciplines</h2>
+    <div class="lead-person">
+      <div class="avatar" aria-hidden="true">PL</div>
+      <div>
+        <h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
+        <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle, with 15+ years in infrastructure. At Verve he delivered the C4 migration documented in a Google Cloud case study (37% performance gain) and works on compute commitments and FinOps reporting. Before that he led SumUp's observability team and built Kubernetes cost allocation. FinOps Certified Engineer, FOCUS Analyst, CKA and Google Cloud Professional Cloud Architect; speaker at Google Cloud Next.</p>
+        <p class="small"><a href="https://www.linkedin.com/in/pabloloschi/">LinkedIn profile</a></p>
+      </div>
+    </div>
+    <ul class="people" aria-label="Team members">
+      <li><span class="avatar sm" aria-hidden="true">HN</span>Hiromi Nakatani</li>
+      <li><span class="avatar sm" aria-hidden="true">M</span>Marc</li>
+      <li><span class="avatar sm" aria-hidden="true">N</span>Noel</li>
+      <li><span class="avatar sm" aria-hidden="true">S</span>Satish</li>
+    </ul>
+    <p class="small">Verispan is being developed as a Quantic Executive MBA venture project (Class of 2027). It is independent and not affiliated with or endorsed by any employer or cloud provider named on this page.</p>
   </div>
 </section>
 
@@ -204,6 +298,7 @@
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
       <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
+      <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
       <details><summary>Do you use AI to make changes?</summary><p>Not in the initial model. AI assistance is an area we will evaluate, and use only where it adds measurable value and stays inside the same approval and rollback rules.</p></details>
     </div>
   </div>
@@ -212,7 +307,7 @@
 <section class="closing" aria-labelledby="close-title">
   <div class="wrap">
     <h2 id="close-title">Start with one workload and a baseline you both trust.</h2>
-    <div class="ctas" style="justify-content:center"><a class="btn light" href="pilot-scope.html">Read the pilot scope <span aria-hidden="true">→</span></a><a class="btn ghost-light" href="#benchmark">See the benchmark</a></div>
+    <div class="ctas" style="justify-content:center"><a class="btn light" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation%20about%20one%20workload">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost-light" href="pilot-scope.html">Read the pilot scope</a></div>
   </div>
 </section>
 </main>
@@ -255,6 +350,10 @@
     r.addEventListener('change', function(){ render(r.value); });
   });
   render(document.querySelector('input[name="outcome"]:checked').value);
+  var sp=document.getElementById('spend'), m=document.getElementById('c-month'), y=document.getElementById('c-year');
+  var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  function calc(){ var v=parseFloat(sp.value); if(!(v>=0)){m.textContent='Enter an amount';y.textContent='–';return;} var mo=v*0.225; m.textContent=fmt.format(mo)+' a month'; y.textContent=fmt.format(mo*12); }
+  sp.addEventListener('input',calc); calc();
 })();
 </script>
 </body>

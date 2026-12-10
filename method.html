@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verispan lab method</title><meta name="robots" content="noindex">
+<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#benchmark">Benchmark</a></li><li class="hide-sm"><a href="index.html#pilot">Pilot</a></li></ul></nav>
+</div></header>
+<main id="main" class="doc">
+  <p class="eyebrow">Controlled Google Cloud lab · method summary</p>
+  <h1>How the lab was run</h1>
+  <p class="lead">A private storefront with a real database ran on a temporary Google Kubernetes Engine cluster. An order counted only after it was committed to the database. Traffic was synthetic, so these results show the method works on tested pod compute; they are not customer results.</p>
+
+  <h2>Setups compared</h2>
+  <table>
+    <tr><th>Setup</th><th>Frontend pods</th><th>Copies</th></tr>
+    <tr><td>Original</td><td>250m CPU, 256Mi memory</td><td>4, fixed</td></tr>
+    <tr><td>Rightsized</td><td>150m CPU, 160Mi memory</td><td>4, fixed</td></tr>
+    <tr><td>Combined</td><td>150m CPU, 160Mi memory, plus autoscaling and scheduled work</td><td>2 to 8</td></tr>
+  </table>
+
+  <h2>Traffic and gates</h2>
+  <ul>
+    <li><b>Each run:</b> quiet (8 orders/s for 120 s), rush (48 orders/s for 310 s), recovery (14 orders/s for 70 s): 16,820 orders.</li>
+    <li><b>Order:</b> six runs in reverse order (original, rightsized, combined, combined, rightsized, original) to balance out drift.</li>
+    <li><b>Gates a setup had to pass:</b> zero errors, duplicates or skipped requests; rush p95 at or below 350 ms; every confirmed order found in the database.</li>
+  </ul>
+
+  <h2>What happened</h2>
+  <table>
+    <tr><th>Stage</th><th>Orders saved</th><th>Rush p95</th><th>Gate</th></tr>
+    <tr><td>Calibration · combined, first try</td><td>2,120 / 2,120</td><td>509.3 ms</td><td>⏸ Held</td></tr>
+    <tr><td>Calibration · combined, after fixes</td><td>2,120 / 2,120</td><td>219.6 ms</td><td>✓ Pass</td></tr>
+    <tr><td>Calibration · rightsized</td><td>2,120 / 2,120</td><td>33.2 ms</td><td>✓ Pass</td></tr>
+    <tr><td>Six-run benchmark (all setups)</td><td>100,920 / 100,920</td><td>28.3 to 38.9 ms</td><td>✓ Pass</td></tr>
+    <tr><td>Live rollback during rush</td><td>3,550 / 3,550</td><td>37.4 ms</td><td>✓ Pass</td></tr>
+    <tr><td>5.2-hour two-namespace check</td><td>135,680 / 135,680</td><td>peak 62.6 ms</td><td>✓ Pass</td></tr>
+  </table>
+  <p class="small">Why the first combined try was held: autoscaling took about 21 to 22 seconds to add copies at the start of the rush, and client connections stayed on the first copies. Warming up copies 15 seconds before the rush and rotating connections fixed it.</p>
+
+  <h2>Cost result</h2>
+  <table>
+    <tr><th>Measure</th><th>Original</th><th>Rightsized</th><th>Change</th></tr>
+    <tr><td>Modeled pod compute per 1,000 orders</td><td>$0.000721</td><td>$0.000559</td><td>−22.5%</td></tr>
+    <tr><td>Billed pod compute before credits (5.2-hour check)</td><td>$0.4647</td><td>$0.3590</td><td>−22.7%</td></tr>
+  </table>
+  <p>The combined setup cut modeled cost by 15.0%, less than rightsizing alone, because on a rush-heavy profile scaling up and cooling down offset the quiet-hour savings.</p>
+  <p><b>Shared costs:</b> in the 5.2-hour billing window, 46.9% of the cluster's spend (cluster management, monitoring, networking) could not be attributed to the tested workloads. That is why a workload saving should never be scaled up to a whole bill.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Synthetic traffic and a single small storefront; real workloads behave differently.</li>
+    <li>Modeled costs use list prices for one region; discounts and credits were excluded.</li>
+    <li>Zero failures in 33,640 orders per setup bounds the true failure rate below about 0.009% (one-sided 95%), assuming failures are independent, which real failures may not be.</li>
+  </ul>
+
+  <p style="margin-top:2.5em"><a class="btn ghost" href="index.html#benchmark">← Back to the benchmark</a></p>
+</main>
+<footer class="site"><div class="wrap"><span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span><span>Customer results remain to be validated.</span></div></footer>
+</body></html>
