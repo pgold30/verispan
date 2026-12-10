@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verispan: make cloud savings provable</title>
+<meta name="description" content="A supervised pilot on one Kubernetes workload on Google Cloud: agree the baseline, test the change, approve before deployment, and reconcile the result against the bill.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Verispan: make cloud savings provable">
+<meta property="og:description" content="An early-stage concept for a supervised, verified cloud cost pilot on one Kubernetes workload on Google Cloud.">
+<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Verispan, back to top">
+      <img src="logo.svg" width="30" height="30" alt=""> Verispan
+    </a>
+    <nav class="top" aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#benchmark">Benchmark</a></li>
+        <li class="hide-sm"><a href="#pilot">Pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Early-stage B2B FinOps concept</p>
+      <h1>Make cloud savings provable.</h1>
+      <p class="lead">Verispan proposes a supervised pilot that agrees a cost baseline and service targets with your team, tests each change before you approve it, and reconciles the saving against your actual bill, starting with one Kubernetes workload on Google Cloud.</p>
+      <p class="small" style="margin-top:-.2em">Concept stage: the approach has been tested in a controlled lab. There is no product to buy yet.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#benchmark">See the benchmark</a>
+      </div>
+    </div>
+
+    <figure class="record" aria-labelledby="rec-title" style="margin:0">
+      <div class="rh">
+        <b id="rec-title">The evidence behind one approval</b>
+        <span class="small">Illustration</span>
+      </div>
+      <ol>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Cost baseline agreed</div><div class="d">Current pod compute cost per 1,000 orders, signed off by both teams</div></div><span class="pill ok">✓ Agreed</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Service checks passed</div><div class="d">Latency limit held under a rush test in a controlled environment</div></div><span class="pill ok">✓ Passed</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Rollback condition set</div><div class="d">What triggers a reversal, and who decides</div></div><span class="pill ok">✓ Defined</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Customer approval</div><div class="d">Recorded before anything is deployed</div></div><span class="pill ok">✓ Approved</span></li>
+        <li><span class="dot wait" aria-hidden="true">…</span><div><div class="k">Billing reconciled</div><div class="d">Saving confirmed against the bill when billing data arrives</div></div><span class="pill wait">… Pending</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="readers" aria-label="What each team gets">
+  <div class="wrap grid">
+    <div class="col">
+      <p class="eyebrow">For platform engineering</p>
+      <ul>
+        <li>Read-only access to start. Nothing changes without your approval.</li>
+        <li>Service targets and rollback conditions agreed in writing up front.</li>
+        <li>Each change is tested under load before you are asked to approve it.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="eyebrow">For finance and FinOps</p>
+      <ul>
+        <li>A cost baseline both teams accept before any saving is claimed.</li>
+        <li>Savings reported against billed charges, not only estimates.</li>
+        <li>A before-and-after summary you can take to a budget review.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How the proposed pilot works</p>
+    <h2 id="how-title">From a read-only look to a reconciled bill</h2>
+    <p class="lead">One workload, one agreed baseline, and an approval step before anything reaches production. This is the process we propose to run with a first customer.</p>
+    <ol class="steps">
+      <li><span class="who">Verispan</span><h3>Read-only assessment</h3><p>We review the workload's configuration, usage and cost data without changing anything.</p></li>
+      <li><span class="who">Together</span><h3>Agree the rules</h3><p>Cost baseline, service targets, and the conditions that trigger a rollback.</p></li>
+      <li><span class="who">Verispan</span><h3>Test the change</h3><p>The proposed change runs against the agreed service targets before it is put forward.</p></li>
+      <li><span class="who">Your team</span><h3>Approve</h3><p>You decide, with the test evidence in front of you, before deployment.</p></li>
+      <li><span class="who">Together</span><h3>Monitor</h3><p>We watch the outcome against the targets and the rollback conditions.</p></li>
+      <li><span class="who">Verispan</span><h3>Reconcile</h3><p>When billing data arrives, the saving is checked against actual charges.</p></li>
+    </ol>
+
+    <h3 style="margin-top:56px;font-size:1.25rem">What you would receive</h3>
+    <div class="deliver">
+      <div class="c"><h3>A prioritized recommendation</h3><p>The changes worth testing on this workload, ranked by expected saving and risk.</p></div>
+      <div class="c"><h3>An approval and service-check record</h3><p>What was tested, against which targets, what passed, and who approved it.</p></div>
+      <div class="c"><h3>A before-and-after cost summary</h3><p>Cost against the agreed baseline, reconciled with billed charges.</p></div>
+    </div>
+    <p class="note">The initial operating model is supervised and rules-based. AI assistance is an area we will evaluate, and use only where it adds measurable value.</p>
+  </div>
+</section>
+
+<section class="block alt" aria-labelledby="disc-title">
+  <div class="wrap">
+    <p class="eyebrow">Three disciplines, one decision</p>
+    <h2 id="disc-title">Why a saving should hold up</h2>
+    <div class="disc">
+      <div class="c"><h3>Cloud architecture and FinOps</h3><p>Find the change worth making on Kubernetes and Google Cloud, and read the bill it will show up on.</p><p class="uses">Assessment · testing · reconciliation</p></div>
+      <div class="c"><h3>Financial modeling</h3><p>Set a baseline both teams accept and express the result in cost per unit of work, such as cost per 1,000 orders.</p><p class="uses">Baseline · before-and-after summary</p></div>
+      <div class="c"><h3>Security and change governance</h3><p>Read-only access first, approval before deployment, and a rollback condition agreed in advance.</p><p class="uses">Rules · approval · monitoring</p></div>
+    </div>
+    <p class="together"><b>How they work together:</b> the engineer proposes and tests the change, the financial model says what it should save and how to measure it, and governance decides whether it may ship. A saving only counts when all three agree and the bill confirms it.</p>
+  </div>
+</section>
+
+<section class="block" id="benchmark" aria-labelledby="bench-title">
+  <div class="wrap">
+    <p class="eyebrow">Benchmark</p>
+    <h2 id="bench-title">What we tested before talking to customers</h2>
+    <p><span class="lab-badge"><img src="logo.svg" width="16" height="16" alt=""> Controlled Google Cloud lab</span></p>
+    <div class="stats">
+      <div class="stat"><span class="tag">Lab scale</span><div class="v">240,150</div><div class="l">synthetic checkouts verified in the database</div><p class="s">Across the lab experiments and the rollback check.</p></div>
+      <div class="stat"><span class="tag">Modeled</span><div class="v">22.5%</div><div class="l">lower modeled pod compute cost per 1,000 orders</div><p class="s">Rightsizing experiment. A modeled figure from measured usage.</p></div>
+      <div class="stat"><span class="tag">Billed, before credits</span><div class="v">22.7%</div><div class="l">lower billed pod compute cost before credits</div><p class="s">A separate follow-on run, read from billing data.</p></div>
+    </div>
+    <p class="caveat"><span aria-hidden="true">ⓘ</span><span>Both percentages apply to the tested pod compute only, not to a whole cloud bill. They come from a controlled lab with synthetic traffic. Customer results remain to be validated.</span></p>
+
+    <div class="demo" id="decision" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:.4em">Approval decision, step by step</p>
+          <h3 id="demo-title">Would this change be approved?</h3>
+        </div>
+        <fieldset class="seg">
+          <legend>Choose a lab outcome</legend>
+          <input type="radio" name="outcome" id="o-held" value="held" checked>
+          <label for="o-held"><span aria-hidden="true">⏸</span> Rush test held</label>
+          <input type="radio" name="outcome" id="o-pass" value="passed">
+          <label for="o-pass"><span aria-hidden="true">✓</span> Rightsizing passed</label>
+        </fieldset>
+      </div>
+
+      <div class="demo-body">
+        <div aria-live="polite" id="result">
+          <!-- filled by script; default content for no-JS -->
+          <div class="status held"><span class="sym" aria-hidden="true">⏸</span><span>Held: not approved for deployment<small>Initial combined configuration</small></span></div>
+          <p>Rush p95 reached 509 ms against a 350 ms lab limit.</p>
+        </div>
+        <aside class="explain" aria-label="What p95 means">
+          <h4>What is p95?</h4>
+          <p>Line up every request in the rush test from fastest to slowest. The p95 is the time that 95 out of 100 requests beat. It shows how the slowest few customers experience a busy moment, which an average hides.</p>
+          <h4>Why a rush test?</h4>
+          <p>A cheaper setup can look fine on a quiet day and still slow checkout at peak. The rush test checks the agreed limit when it matters most.</p>
+        </aside>
+      </div>
+      <p class="illus">Historical lab illustration using sample data. Not a customer result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt pilot" id="pilot" aria-labelledby="pilot-title">
+  <div class="wrap"><figure class="hero-img"><img src="evidence.jpg" width="1600" height="840" loading="lazy" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure></div>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Pilot</p>
+      <h2 id="pilot-title">Bring one workload. Agree what success means.</h2>
+      <p class="lead">The pilot starts with a conversation about a single Kubernetes workload on Google Cloud and the criteria you would use to judge the result.</p>
+      <p>The pilot would begin read-only. Nothing is deployed without your approval, and every claimed saving is checked against billed charges.</p>
+      <p class="small">Verispan is at concept stage. The lab shows the method can work on tested pod compute; a pilot with a real workload is how we would find out whether it holds for a customer.</p>
+      <div class="ctas"><a class="btn primary" href="pilot-scope.html">Read the pilot scope <span aria-hidden="true">→</span></a></div>
+    </div>
+    <ul class="criteria" aria-label="Success criteria to agree">
+      <li><b>Cost baseline</b><span>Which costs count, the unit (for example cost per 1,000 orders), and the period it is measured over.</span></li>
+      <li><b>Service targets</b><span>The latency and error limits a change must hold, including under a rush test.</span></li>
+      <li><b>Rollback conditions</b><span>What triggers a reversal, how fast, and who makes the call.</span></li>
+      <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
+      <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span>
+    <span>Lab figures come from a controlled Google Cloud lab with synthetic traffic. Customer results remain to be validated.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var states = {
+    held: {
+      cls:'held', sym:'⏸', title:'Held: not approved for deployment', sub:'Initial combined configuration',
+      chart:'<div class="chart" role="img" aria-label="Rush p95 509 milliseconds, above the 350 millisecond limit">'
+        +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="bar held" style="width:84.8%">509 ms</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
+        +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
+      checks:[['✕','Rush p95: 509 ms against a 350 ms lab limit. Over the limit by 159 ms.']],
+      decision:'<b>What it means for approval:</b> the change is not put forward for approval. It stays held until the configuration is revised and the rush test passes again. The customer would see the failed check in the record, not a deployment request.'
+    },
+    passed: {
+      cls:'passed', sym:'✓', title:'Passed: ready to put forward for approval', sub:'Rightsizing setup',
+      chart:'<div class="chart" role="img" aria-label="Rush p95 within the 350 millisecond limit">'
+        +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="zone" style="width:58.3%">Within limit</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
+        +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
+      checks:[['✓','Rush p95 stayed within the 350 ms lab limit.'],['✓','The rightsizing setup passed its lab checks.']],
+      decision:'<b>What it means for approval:</b> the change would go to the customer for a decision, with the test record attached. Nothing is deployed until they approve, and the agreed rollback condition applies once it is live.'
+    }
+  };
+  var out = document.getElementById('result');
+  function render(key){
+    var s = states[key];
+    var checks = s.checks.map(function(c){return '<li><span class="m" aria-hidden="true">'+c[0]+'</span><span><span class="vh">'+(c[0]==='✓'?'Passed: ':'Failed: ')+'</span>'+c[1]+'</span></li>';}).join('');
+    out.innerHTML = '<div class="status '+s.cls+'"><span class="sym" aria-hidden="true">'+s.sym+'</span><span>'+s.title+'<small>'+s.sub+'</small></span></div>'
+      + s.chart + '<ul class="checks">'+checks+'</ul><p class="decision">'+s.decision+'</p>';
+  }
+  document.querySelectorAll('input[name="outcome"]').forEach(function(r){
+    r.addEventListener('change', function(){ render(r.value); });
+  });
+  render(document.querySelector('input[name="outcome"]:checked').value);
+})();
+</script>
+</body>
+</html>

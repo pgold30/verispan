@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verispan pilot scope</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Verispan: make cloud savings provable">
+<meta property="og:description" content="An early-stage concept for a supervised, verified cloud cost pilot on one Kubernetes workload on Google Cloud.">
+<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#benchmark">Benchmark</a></li><li class="hide-sm"><a href="index.html#pilot">Pilot</a></li></ul></nav>
+</div></header>
+<main id="main" class="doc">
+  <figure class="hero-img" style="margin-bottom:28px"><img src="evidence.jpg" width="1600" height="840" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure>
+  <p class="eyebrow">Pilot scope · draft for discussion</p>
+  <h1>One workload, agreed rules, a reconciled result</h1>
+  <p class="lead">This is the scope we propose for a first pilot. Verispan is an early-stage concept, so the pilot is also how we would test whether the approach works outside the lab.</p>
+
+  <h2>In scope</h2>
+  <ul>
+    <li>One Kubernetes workload running on Google Cloud, chosen with your team.</li>
+    <li>Pod compute for that workload: CPU and memory requests, replica counts and scaling settings.</li>
+    <li>A read-only assessment of configuration, usage and billing data for that workload.</li>
+  </ul>
+
+  <h2>Not in scope</h2>
+  <ul>
+    <li>Other workloads, clouds or services, and shared cluster costs we cannot attribute to the workload.</li>
+    <li>Any change made without your approval. There is no automatic deployment in the pilot.</li>
+    <li>Promises of a specific saving. The lab figures apply to tested pod compute only.</li>
+  </ul>
+
+  <h2>The steps</h2>
+  <ol>
+    <li><b>Read-only assessment.</b> Review the workload's settings, usage and cost data.</li>
+    <li><b>Agree the rules.</b> Cost baseline, service targets and rollback conditions, in writing.</li>
+    <li><b>Test the proposed change</b> against the service targets, including a rush test.</li>
+    <li><b>Approve before deployment.</b> Your team decides with the test record in front of it.</li>
+    <li><b>Monitor the outcome</b> against the targets and rollback conditions.</li>
+    <li><b>Reconcile charges</b> when billing data arrives, and compare with the baseline.</li>
+  </ol>
+
+  <h2>Success criteria to agree together</h2>
+  <table>
+    <tr><th>Criterion</th><th>What we agree</th></tr>
+    <tr><td>Cost baseline</td><td>Which costs count, the unit (for example cost per 1,000 orders) and the measurement period.</td></tr>
+    <tr><td>Service targets</td><td>Latency (for example a p95 limit) and error limits the change must hold, including at peak.</td></tr>
+    <tr><td>Rollback conditions</td><td>What triggers a reversal, how quickly, and who decides.</td></tr>
+    <tr><td>Approval</td><td>Who approves before deployment and what evidence they need.</td></tr>
+    <tr><td>Reconciliation</td><td>Which billing data confirms the result, and how credits and discounts are treated.</td></tr>
+  </table>
+
+  <h2>What you would receive</h2>
+  <ul>
+    <li>A prioritized recommendation for the workload.</li>
+    <li>A record of the approval and service checks.</li>
+    <li>A before-and-after cost summary, reconciled with billed charges.</li>
+  </ul>
+
+  <h2>How we would work</h2>
+  <p>The initial operating model is supervised and rules-based: people propose, test and approve every change. AI assistance is an area we will evaluate, and use only where it adds measurable value.</p>
+
+  <p style="margin-top:2.5em"><a class="btn ghost" href="index.html#pilot">← Back to the pilot</a></p>
+</main>
+<footer class="site"><div class="wrap"><span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span><span>Customer results remain to be validated.</span></div></footer>
+</body></html>
