@@ -25,7 +25,8 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#benchmark">Benchmark</a></li>
-        <li class="hide-sm"><a href="#pilot">Pilot</a></li>
+        <li class="hide-sm"><a href="#faq">FAQ</a></li>
+        <li><a class="btn primary nav-cta" href="#pilot">Explore the pilot</a></li>
       </ul>
     </nav>
   </div>
@@ -43,6 +44,11 @@
         <a class="btn primary" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#benchmark">See the benchmark</a>
       </div>
+      <ul class="chips" aria-label="Pilot ground rules">
+        <li><span aria-hidden="true">◎</span> Read-only to start</li>
+        <li><span aria-hidden="true">✓</span> Nothing ships without your approval</li>
+        <li><span aria-hidden="true">≡</span> Savings checked against the bill</li>
+      </ul>
     </div>
 
     <figure class="record" aria-labelledby="rec-title" style="margin:0">
@@ -98,9 +104,12 @@
 
     <h3 style="margin-top:56px;font-size:1.25rem">What you would receive</h3>
     <div class="deliver">
-      <div class="c"><h3>A prioritized recommendation</h3><p>The changes worth testing on this workload, ranked by expected saving and risk.</p></div>
-      <div class="c"><h3>An approval and service-check record</h3><p>What was tested, against which targets, what passed, and who approved it.</p></div>
-      <div class="c"><h3>A before-and-after cost summary</h3><p>Cost against the agreed baseline, reconciled with billed charges.</p></div>
+      <div class="c"><h3>A prioritized recommendation</h3><p>The changes worth testing on this workload, ranked by expected saving and risk.</p>
+        <div class="sample" aria-label="Sample format from the lab"><span class="sl">Sample format · lab values</span><code>1. frontend · rightsize</code><code>   CPU 250m → 150m</code><code>   memory 256Mi → 160Mi</code><code>   replicas unchanged (4)</code></div></div>
+      <div class="c"><h3>An approval and service-check record</h3><p>What was tested, against which targets, what passed, and who approved it.</p>
+        <div class="sample" aria-label="Sample format"><span class="sl">Sample format</span><code>gate  rush p95 ≤ 350 ms</code><code>gate  0 lost or duplicate orders</code><code>rollback  agreed trigger + owner</code><code>approval  name · date · decision</code></div></div>
+      <div class="c"><h3>A before-and-after cost summary</h3><p>Cost against the agreed baseline, reconciled with billed charges.</p>
+        <div class="sample" aria-label="Sample format from the lab"><span class="sl">Sample format · lab values</span><code>pod compute per 1,000 orders</code><code>before  $0.000721</code><code>after   $0.000559  (−22.5%, modeled)</code><code>billed  −22.7% before credits</code></div></div>
     </div>
     <p class="note">The initial operating model is supervised and rules-based. AI assistance is an area we will evaluate, and use only where it adds measurable value.</p>
   </div>
@@ -182,6 +191,28 @@
       <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
       <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions</p>
+    <h2 id="faq-title">What platform and finance leads usually ask</h2>
+    <div class="faq">
+      <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab, and a first pilot is how we would test it with a real workload.</p></details>
+      <details><summary>What access would the pilot need?</summary><p>Read-only access to the workload's configuration, usage metrics and billing export to start. Any change is proposed, tested and approved by your team before it is deployed.</p></details>
+      <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
+      <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
+      <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
+      <details><summary>Do you use AI to make changes?</summary><p>Not in the initial model. AI assistance is an area we will evaluate, and use only where it adds measurable value and stays inside the same approval and rollback rules.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">Start with one workload and a baseline you both trust.</h2>
+    <div class="ctas" style="justify-content:center"><a class="btn light" href="pilot-scope.html">Read the pilot scope <span aria-hidden="true">→</span></a><a class="btn ghost-light" href="#benchmark">See the benchmark</a></div>
   </div>
 </section>
 </main>
