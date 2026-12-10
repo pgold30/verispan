@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,17 +39,19 @@
     <div>
       <p class="eyebrow">Early-stage B2B FinOps concept</p>
       <h1>Make cloud savings provable.</h1>
-      <p class="lead">Verispan proposes a supervised pilot that agrees a cost baseline and service targets with your team, tests each change before you approve it, and reconciles the saving against your actual bill, starting with one Kubernetes workload on Google Cloud.</p>
+      <p class="hero-diff">Most tools stop at a recommendation. Verispan checks the saving against your bill.</p>
+      <p class="lead">A supervised pilot on one Kubernetes workload on Google Cloud: agree the baseline and service targets, test each change, approve it before deployment, then reconcile the result with billed charges.</p>
       <p class="small" style="margin-top:-.2em">Concept stage: the approach has been tested in a controlled lab. There is no product to buy yet.</p>
       <div class="ctas">
         <a class="btn primary" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#benchmark">See the benchmark</a>
       </div>
-      <ul class="chips" aria-label="Pilot ground rules">
-        <li><span aria-hidden="true">◎</span> Read-only to start</li>
-        <li><span aria-hidden="true">✓</span> Nothing ships without your approval</li>
-        <li><span aria-hidden="true">≡</span> Savings checked against the bill</li>
-      </ul>
+      <div class="chipsets">
+        <div><span class="chip-h">For platform engineering</span>
+          <ul class="chips"><li><span aria-hidden="true">◎</span> Read-only to start</li><li><span aria-hidden="true">✓</span> Targets and rollback agreed up front</li><li><span aria-hidden="true">⇅</span> Tested under load before you approve</li></ul></div>
+        <div><span class="chip-h">For finance and FinOps</span>
+          <ul class="chips"><li><span aria-hidden="true">≡</span> A baseline both teams accept</li><li><span aria-hidden="true">$</span> Savings checked against billed charges</li><li><span aria-hidden="true">↔</span> Before-and-after summary for budget reviews</li></ul></div>
+      </div>
     </div>
 
     <figure class="record" aria-labelledby="rec-title" style="margin:0">
@@ -68,39 +70,18 @@
   </div>
 </section>
 
-<section class="readers" aria-label="What each team gets">
-  <div class="wrap grid">
-    <div class="col">
-      <p class="eyebrow">For platform engineering</p>
-      <ul>
-        <li>Read-only access to start. Nothing changes without your approval.</li>
-        <li>Service targets and rollback conditions agreed in writing up front.</li>
-        <li>Each change is tested under load before you are asked to approve it.</li>
-      </ul>
-    </div>
-    <div class="col">
-      <p class="eyebrow">For finance and FinOps</p>
-      <ul>
-        <li>A cost baseline both teams accept before any saving is claimed.</li>
-        <li>Savings reported against billed charges, not only estimates.</li>
-        <li>A before-and-after summary you can take to a budget review.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">How the proposed pilot works</p>
     <h2 id="how-title">From a read-only look to a reconciled bill</h2>
-    <p class="lead">One workload, one agreed baseline, and an approval step before anything reaches production. This is the process we propose to run with a first customer.</p>
+    <p class="lead">The process we propose to run with a first customer.</p>
     <ol class="steps">
-      <li><span class="who">Verispan</span><h3>Read-only assessment</h3><p>We review the workload's configuration, usage and cost data without changing anything.</p></li>
-      <li><span class="who">Together</span><h3>Agree the rules</h3><p>Cost baseline, service targets, and the conditions that trigger a rollback.</p></li>
-      <li><span class="who">Verispan</span><h3>Test the change</h3><p>The proposed change runs against the agreed service targets before it is put forward.</p></li>
-      <li><span class="who">Your team</span><h3>Approve</h3><p>You decide, with the test evidence in front of you, before deployment.</p></li>
-      <li><span class="who">Together</span><h3>Monitor</h3><p>We watch the outcome against the targets and the rollback conditions.</p></li>
-      <li><span class="who">Verispan</span><h3>Reconcile</h3><p>When billing data arrives, the saving is checked against actual charges.</p></li>
+      <li><span class="who">Verispan</span><h3>Read-only assessment</h3><p>Review config, usage and cost. Change nothing.</p></li>
+      <li><span class="who">Together</span><h3>Agree the rules</h3><p>Baseline, service targets, rollback triggers.</p></li>
+      <li><span class="who">Verispan</span><h3>Test the change</h3><p>Run it against the targets, including a rush.</p></li>
+      <li><span class="who">Your team</span><h3>Approve</h3><p>You decide, with the evidence, before deployment.</p></li>
+      <li><span class="who">Together</span><h3>Monitor</h3><p>Watch targets and rollback triggers.</p></li>
+      <li><span class="who">Verispan</span><h3>Reconcile</h3><p>Check the saving against billed charges.</p></li>
     </ol>
 
     <h3 style="margin-top:56px;font-size:1.25rem">What you would receive</h3>
@@ -116,24 +97,11 @@
   </div>
 </section>
 
-<section class="block alt" aria-labelledby="disc-title">
-  <div class="wrap">
-    <p class="eyebrow">Three disciplines, one decision</p>
-    <h2 id="disc-title">Why a saving should hold up</h2>
-    <div class="disc">
-      <div class="c"><h3>Cloud architecture and FinOps</h3><p>Find the change worth making on Kubernetes and Google Cloud, and read the bill it will show up on.</p><p class="uses">Assessment · testing · reconciliation</p></div>
-      <div class="c"><h3>Financial modeling</h3><p>Set a baseline both teams accept and express the result in cost per unit of work, such as cost per 1,000 orders.</p><p class="uses">Baseline · before-and-after summary</p></div>
-      <div class="c"><h3>Security and change governance</h3><p>Read-only access first, approval before deployment, and a rollback condition agreed in advance.</p><p class="uses">Rules · approval · monitoring</p></div>
-    </div>
-    <p class="together"><b>How they work together:</b> the engineer proposes and tests the change, the financial model says what it should save and how to measure it, and governance decides whether it may ship. A saving only counts when all three agree and the bill confirms it.</p>
-  </div>
-</section>
-
 <section class="block" id="different" aria-labelledby="diff-title">
   <div class="wrap">
     <p class="eyebrow">What's different</p>
-    <h2 id="diff-title">Most tools stop at a recommendation. We stop at the bill.</h2>
-    <p class="lead">Read-only access and approval before deployment are becoming standard. Verispan adds the two things a finance lead and an on-call engineer still have to check by hand.</p>
+    <h2 id="diff-title">Three things we check that others leave to you</h2>
+    <p class="lead">Read-only access and approval before deployment are becoming standard. These are the checks that usually still happen by hand.</p>
     <div class="diff">
       <div class="c">
         <span class="num">01</span>
@@ -270,6 +238,12 @@
   <div class="wrap">
     <p class="eyebrow">Who is behind it</p>
     <h2 id="team-title">Five people, three disciplines</h2>
+    <div class="disc-row">
+      <div><b>Cloud architecture and FinOps</b><span>Find the change and read the bill it lands on</span></div>
+      <div><b>Financial modeling</b><span>A baseline both teams accept, in cost per unit of work</span></div>
+      <div><b>Security and change governance</b><span>Read-only first, approval and rollback agreed up front</span></div>
+    </div>
+    <p class="small">A saving counts only when all three agree and the bill confirms it.</p>
     <div class="lead-person">
       <div class="avatar" aria-hidden="true">PL</div>
       <div>
