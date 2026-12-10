@@ -182,5 +182,5 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .seg label{font-size:.82rem;padding:10px 6px}
   .limit span{left:-70px}
 }
-.hero-img{margin:0 0 40px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.hero-img{max-width:760px;margin:0 auto 36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
 .hero-img img{display:block;width:100%;height:auto}
