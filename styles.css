@@ -329,3 +329,15 @@ nav.top a{white-space:nowrap}
 .stat,.deliver .c,.diff .c,.lead-person,.access,.calc,.demo,.more-lab,.criteria,.together{box-shadow:var(--shadow)}
 #benchmark .wrap>.stats .v{font-size:clamp(2.6rem,4.4vw,3.4rem)}
 .steps li::after{background:color-mix(in srgb,var(--teal) 40%,var(--line))}
+/* badges stay on one line in the two-column team layout */
+@media (min-width:981px){
+  .team-grid .creds ul{flex-wrap:nowrap;gap:4px}
+  .team-grid .creds li{flex:0 1 84px;min-width:0}
+  .team-grid .creds li a{width:100%;padding:8px 2px 6px}
+  .team-grid .creds img{width:56px;height:56px}
+  .team-grid .creds .cap{font-size:.74rem;overflow-wrap:anywhere}
+}
+@media (min-width:981px){
+  .team-grid{align-items:stretch}
+  .team-grid .person .lead-person{flex:1}
+}
