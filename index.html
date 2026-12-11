@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,6 +108,36 @@
       </div>
       <p class="small" style="margin:16px 0 0">Example deliverable using matched synthetic runs in a 5.2-hour Google Cloud lab. The approval fields describe the proposed pilot.</p>
       <div class="ctas"><a class="btn ghost" href="pilot-example.txt" download>Download the sample record</a><a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <div class="fits" id="fits" aria-labelledby="fits-title">
+      <p class="eyebrow">How it differs</p>
+      <h3 id="fits-title">Other tools find it or ship it. Verispan keeps the evidence.</h3>
+      <p class="lead" style="max-width:62ch">We do not replace your recommendations or your rollout tools. We add the missing piece between them: one record that shows the change was safe, who approved it and what it did to the bill.</p>
+      <div class="tablewrap" role="region" aria-label="Comparison of approaches" tabindex="0">
+        <table class="cmp">
+          <caption class="vh">How four approaches cover the steps of one cost change</caption>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Finds the opportunity</th><th scope="col">Tests it on your service targets</th><th scope="col">Named approval and rollback on record</th><th scope="col">Saving checked against billed cost, per change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Native recommendations<small>For example Google’s GKE workload recommendations</small></th><td data-label="Finds the opportunity" class="y"><b>● Yes</b></td><td data-label="Tests it on your service targets" class="n">○ Not the goal</td><td data-label="Named approval and rollback on record" class="n">○ Not part of the recommendation</td><td data-label="Saving checked against billed cost, per change" class="p">◐ Estimate only, shown before credits and discounts</td></tr>
+            <tr><th scope="row">Delivery tools<small>For example Google Cloud Deploy</small></th><td data-label="Finds the opportunity" class="n">○ No</td><td data-label="Tests it on your service targets" class="y"><b>● Yes</b>, verification step</td><td data-label="Named approval and rollback on record" class="y"><b>● Yes</b></td><td data-label="Saving checked against billed cost, per change" class="n">○ Not a cost tool</td></tr>
+            <tr><th scope="row">Automation platforms<small>Continuous, automated rightsizing</small></th><td data-label="Finds the opportunity" class="y"><b>● Yes</b></td><td data-label="Tests it on your service targets" class="p">◐ Varies by product</td><td data-label="Named approval and rollback on record" class="p">◐ Varies by product</td><td data-label="Saving checked against billed cost, per change" class="p">◐ Often reported as projected versus actual cluster cost</td></tr>
+            <tr class="us"><th scope="row">Verispan pilot<small>Concept, lab-tested</small></th><td data-label="Finds the opportunity" class="p">◐ Uses the tools above</td><td data-label="Tests it on your service targets" class="y"><b>● Yes</b>, your targets</td><td data-label="Named approval and rollback on record" class="y"><b>● Yes</b>, in your pipeline</td><td data-label="Saving checked against billed cost, per change" class="y"><b>● Yes</b>, matched billed cost, lab only so far</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Based on public documentation, December 2026. We have not tested other products, and our own result comes from a controlled lab, not a customer. Check any vendor’s current features before you decide.</p>
+      <div class="fits-grid">
+        <div class="card"><h4>You keep your tools</h4><p>Bring a recommendation you already have. Nothing to replace and nothing deployed without your approval.</p></div>
+        <div class="card"><h4>Two verdicts, kept apart</h4><p>A change can be safe to approve and still have no proven saving. The record shows the service verdict and the financial verdict separately.</p></div>
+        <div class="card"><h4>Evidence finance can reuse</h4><p>The cost scope, what was excluded and what is still pending are in the record, ready for a budget review.</p></div>
+      </div>
+      <p class="honest"><b>Where we are not the right fit:</b> if you want fully autonomous rightsizing running continuously today, other tools are further along. Verispan is for teams that hold changes back until they can be shown safe and paid back.</p>
+
+      <figure class="proto">
+        <img src="prototype-demo.png" width="1280" height="1250" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo: four summary counts, a budget investigation with order volume, cost per order and other services, and a table of approved and rolled-back changes">
+        <figcaption><b>Working lab prototype.</b> The audit and savings register records who approved a change, how it performed and what billing confirmed. This is the demo view with fictional data. No customer has used it yet.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
