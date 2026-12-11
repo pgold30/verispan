@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
   </div>
 </section>
 
-<section class="block" id="how" aria-labelledby="how-title">
+<section class="block alt" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">How the proposed pilot works</p>
     <h2 id="how-title">From a read-only look to a reconciled bill</h2>
@@ -85,6 +85,7 @@
 
 <section class="block" id="different" aria-labelledby="diff-title">
   <div class="wrap">
+    <p class="eyebrow">Where it fits</p>
     <h2 id="diff-title">From a FinOps Hub recommendation to a decision</h2>
     <p class="lead">FinOps Hub shows opportunities, estimates savings and lets teams review and apply recommendations. Verispan takes one of those opportunities through a workload test, records your team’s decision, and ties the result to a specific cost on the bill.</p>
     <p class="small">Use your existing metrics and rollout tools, including Cloud Deploy if you already use it. <a href="https://docs.cloud.google.com/billing/docs/how-to/finops-hub">Google Cloud FinOps Hub</a> · <a href="https://docs.cloud.google.com/deploy/docs/promote-release">Cloud Deploy approvals</a></p>
@@ -92,7 +93,7 @@
     <div class="demo" id="pilot-example" aria-labelledby="pilot-example-title">
       <div class="demo-head"><h3 id="pilot-example-title">Pilot example · Smaller checkout pods</h3></div>
       <p>A sizing recommendation is the starting point. The pilot checks whether checkout can handle the same rush and whether billed cost per order falls.</p>
-      <div class="demo-body">
+      <div class="demo-body even">
         <div class="explain">
           <h4>Engineering gets a rollout decision</h4>
           <p><strong>67,840 of 67,840 orders stored</strong> in each configuration. The worst test-cycle p95 moved from <strong>62.6 ms to 59.0 ms</strong>.</p>
@@ -105,12 +106,12 @@
         </div>
       </div>
       <p class="small" style="margin:16px 0 0">Example deliverable using matched synthetic runs in a 5.2-hour Google Cloud lab. The approval fields describe the proposed pilot.</p>
-      <div class="ctas"><a class="btn ghost" href="pilot-example.txt" download>Download the sample record</a><a href="method.html">Read the lab method</a></div>
+      <div class="ctas"><a class="btn ghost" href="pilot-example.txt" download>Download the sample record</a><a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
 
-<section class="block" id="benchmark" aria-labelledby="bench-title">
+<section class="block alt" id="benchmark" aria-labelledby="bench-title">
   <div class="wrap">
     <p class="eyebrow">Benchmark</p>
     <h2 id="bench-title">What we tested before talking to customers</h2>
@@ -174,7 +175,7 @@
       <p class="illus">Historical lab illustration using sample data. Not a customer result.</p>
     </div>
 
-    <p style="margin-top:22px"><a href="method.html">Read how the lab was run: protocol, gates and run log →</a></p>
+    <p class="more"><a class="textlink" href="method.html">How the lab was run: protocol, gates and run log <span aria-hidden="true">→</span></a></p>
 
     <div class="calc" aria-labelledby="calc-title">
       <div>
@@ -216,10 +217,22 @@
       <h2 id="pilot-title">Bring one workload. Agree what success means.</h2>
       <p class="lead">Bring one GKE workload and one recommendation you want to validate, such as a sizing suggestion from FinOps Hub.</p>
       <p>The pilot starts read-only. Your team decides whether to deploy. The final record shows service results, approval and the cost change supported by billing.</p>
-      <p class="small">A first pilot is designed for a platform owner and a finance or FinOps contact who need evidence they can use together.</p>
       <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation%20about%20one%20workload">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
       <p class="small">No sales pitch: we want to hear how your team decides on cost changes today. Email goes to Pablo Loschi.</p>
-      <div class="access" aria-labelledby="access-title">
+    </div>
+    <div>
+      <h3 class="list-h">Success criteria we would agree first</h3>
+    <ul class="criteria" aria-label="Success criteria to agree">
+      <li><b>Cost baseline</b><span>Which costs count, the unit (for example cost per 1,000 orders), and the period it is measured over.</span></li>
+      <li><b>Service targets</b><span>The latency and error limits a change must hold, including under a rush test.</span></li>
+      <li><b>Rollback conditions</b><span>What triggers a reversal, how fast, and who makes the call.</span></li>
+      <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
+      <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
+    </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="access wide" aria-labelledby="access-title">
         <h3 id="access-title">Access we would ask for</h3>
         <p class="small" style="margin-top:0">Proposed read-only roles, to be agreed with your security team.</p>
         <table>
@@ -229,18 +242,10 @@
         </table>
         <p class="small" style="margin:10px 0 0"><b>What leaves your project:</b> aggregated usage and cost figures for the pilot workload. No application data or customer records.</p>
       </div>
-    </div>
-    <ul class="criteria" aria-label="Success criteria to agree">
-      <li><b>Cost baseline</b><span>Which costs count, the unit (for example cost per 1,000 orders), and the period it is measured over.</span></li>
-      <li><b>Service targets</b><span>The latency and error limits a change must hold, including under a rush test.</span></li>
-      <li><b>Rollback conditions</b><span>What triggers a reversal, how fast, and who makes the call.</span></li>
-      <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
-      <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
-    </ul>
   </div>
 </section>
 
-<section class="block alt" id="team" aria-labelledby="team-title">
+<section class="block" id="team" aria-labelledby="team-title">
   <div class="wrap">
     <p class="eyebrow">Who is behind it</p>
     <h2 id="team-title">Five people, three disciplines</h2>
@@ -251,7 +256,7 @@
     </div>
     <p class="small">A saving counts only when all three agree and the bill confirms it.</p>
     <div class="lead-person">
-      <div class="avatar" aria-hidden="true">PL</div>
+      <img class="portrait" src="pablo-loschi.jpg" width="96" height="96" alt="Portrait of Pablo Loschi">
       <div>
         <h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
         <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle, with 15+ years in infrastructure. At Verve he delivered the C4 migration documented in a Google Cloud case study (37% performance gain) and works on compute commitments and FinOps reporting. Before that he led SumUp's observability team and built Kubernetes cost allocation. FinOps Certified Engineer, FOCUS Analyst, CKA and Google Cloud Professional Cloud Architect; speaker at Google Cloud Next.</p>
@@ -268,7 +273,7 @@
   </div>
 </section>
 
-<section class="block" id="faq" aria-labelledby="faq-title">
+<section class="block alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap narrow">
     <p class="eyebrow">Questions</p>
     <h2 id="faq-title">What platform and finance leads usually ask</h2>

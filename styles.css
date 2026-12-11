@@ -259,3 +259,24 @@ nav.top a{white-space:nowrap}
 .disc-row b{display:block;font-size:.98rem}
 .disc-row span{font-size:.9rem;color:var(--ink-2)}
 @media (max-width:760px){.disc-row{grid-template-columns:1fr}}
+/* v4 UX polish */
+.list-h{font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 12px}
+.access.wide{margin-top:40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:8px 40px;padding:24px 28px;align-items:start}
+.access.wide h3{grid-column:1}
+.access.wide > p.small:first-of-type{grid-column:1;grid-row:2}
+.access.wide table{grid-column:2;grid-row:1 / span 3}
+.access.wide > p.small:last-of-type{grid-column:1;grid-row:3}
+@media (max-width:860px){.access.wide{display:block;padding:20px}.access.wide table{margin:8px 0}}
+.more{margin-top:26px}
+.textlink{color:var(--teal);font-weight:650;text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--teal) 35%,transparent);padding-bottom:2px}
+.textlink:hover{border-bottom-color:var(--teal)}
+.block.alt .card,.block.alt .deliver,.block.alt .stat,.block.alt .demo,.block.alt .calc{background:var(--card)}
+.faq details{background:transparent}
+.demo-body.even{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.demo-body.even{grid-template-columns:1fr}}
+.demo .ctas{align-items:center;margin-top:18px}
+.portrait{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.lead-person{grid-template-columns:96px 1fr;align-items:start}
+.hero-img.side a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.demo .hero-img.side{margin:16px 0 0}
+@media (max-width:560px){.lead-person{grid-template-columns:1fr;gap:14px}.portrait{width:80px;height:80px}}
