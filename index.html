@@ -44,7 +44,7 @@
       <p class="small" style="margin-top:-.2em">Concept stage: the approach has been tested in a controlled lab. There is no product to buy yet.</p>
       <div class="ctas">
         <a class="btn primary" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#benchmark">See the benchmark</a>
+        <a class="btn ghost" href="#routing-demo">See the lab demo</a>
       </div>
       <div class="chipsets">
         <div><span class="chip-h">For platform engineering</span>
@@ -136,6 +136,16 @@
       <div class="stat"><span class="tag">Billed, before credits</span><div class="v">22.7%</div><div class="l">lower billed pod compute cost before credits</div><p class="s">A separate follow-on run, read from billing data.</p></div>
     </div>
     <p class="caveat"><span aria-hidden="true">ⓘ</span><span>Both percentages apply to the tested pod compute only, not to a whole cloud bill. They come from a controlled lab with synthetic traffic. Customer results remain to be validated.</span></p>
+
+    <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
+      <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
+      <p>We ran the same checkout rush twice. The second time, we asked Kubernetes to prefer the nearby catalog.* Checkout sped up, and every order was stored.</p>
+      <figure class="hero-img side" aria-label="Open full-size routing test results">
+        <a href="lab-routing.png"><img src="lab-routing.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. With same-zone preference, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
+      </figure>
+      <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
+      <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
+    </div>
 
     <div class="demo" id="decision" aria-labelledby="demo-title">
       <div class="demo-head">
