@@ -389,3 +389,5 @@ figure.proto figcaption{margin-top:12px;font-size:.9rem;color:var(--muted);max-w
   table.cmp tr.us th,table.cmp tr.us td{background:none}
   table.cmp td:last-child{padding-bottom:14px}
 }
+
+table.cmp td.u{color:var(--muted);font-style:italic}
