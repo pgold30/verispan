@@ -1,0 +1,22 @@
+VERISPAN | SAMPLE GKE PILOT RECORD
+Lab evidence with synthetic orders. The approval fields show the proposed customer workflow.
+
+Workload: checkout service on Google Kubernetes Engine
+Opportunity: reduce CPU and memory requests for the checkout pods
+Pilot source: a sizing recommendation from Google Cloud FinOps Hub or GKE
+
+ENGINEERING RECORD
+Service evidence: 67,840 of 67,840 orders stored in both configurations.
+Worst test-cycle p95: 62.6 ms before, 59.0 ms after.
+Pilot approval: the customer records the approver and rollout in their existing process.
+Pilot rollback: restore the previous settings if the agreed service targets are breached.
+
+FINANCE RECORD
+Unit: attributed checkout pod compute cost per 1,000 verified orders.
+Baseline: USD 0.00685 per 1,000 orders.
+Candidate: USD 0.00529 per 1,000 orders.
+Billed reduction: 22.74% before credits, from the matched 5.2-hour lab run.
+Scope: checkout pod compute. Shared cluster charges are reported separately.
+If required billing lines have not arrived, the pilot record shows billing pending.
+
+Method: https://pgold30.github.io/verispan/method.html
