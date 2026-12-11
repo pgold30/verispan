@@ -147,6 +147,17 @@
       <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
     </div>
 
+    <div class="demo" id="sizing-demo" aria-labelledby="sizing-demo-title">
+      <div class="demo-head"><h3 id="sizing-demo-title">A smaller checkout passed the rush</h3></div>
+      <p>Google Kubernetes Engine suggested smaller resource requests. Verispan checked what the cluster would allow, then replayed the same rush against both configurations.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">2,400 / 2,400</div><div class="l">orders stored</div><p class="s">1,200 per run, with zero missing or duplicate orders.</p></div>
+        <div class="stat"><div class="v">15.3 → 15.8 ms</div><div class="l">checkout p95</div><p class="s">95% of requests finished within these times.</p></div>
+        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 verified orders using Google Cloud list rates.</p></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
+    </div>
+
     <div class="demo" id="decision" aria-labelledby="demo-title">
       <div class="demo-head">
         <div>
