@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
     <div>
       <p class="eyebrow">Google Kubernetes Engine pilot</p>
       <h1>Verify one GKE cost change.</h1>
-      <p class="hero-diff">Bring a recommendation from FinOps Hub. Get one record that engineering can approve and finance can verify.</p>
+      <p class="hero-diff">Bring the cost recommendation your team keeps deferring. Get one record that engineering can approve and finance can verify.</p>
       <p class="lead">We test the change on one workload, record your team’s approval and rollback plan, and reconcile the cost per successful order, request or job once billing data arrives.</p>
       <p class="small" style="margin-top:-.2em">Tested in a controlled Google Cloud lab. We’re looking for teams to try the workflow on their own GKE workload.</p>
       <div class="ctas">
@@ -50,7 +50,7 @@
         <div><span class="chip-h">For platform engineering</span>
           <ul class="chips"><li><span aria-hidden="true">◎</span> Read-only to start</li><li><span aria-hidden="true">✓</span> Targets and rollback agreed up front</li><li><span aria-hidden="true">⇅</span> Tested under load before you approve</li></ul></div>
         <div><span class="chip-h">For finance and FinOps</span>
-          <ul class="chips"><li><span aria-hidden="true">≡</span> A baseline both teams accept</li><li><span aria-hidden="true">$</span> Savings checked against billed charges</li><li><span aria-hidden="true">↔</span> Before-and-after summary for budget reviews</li></ul></div>
+          <ul class="chips"><li><span aria-hidden="true">≡</span> A baseline both teams accept</li><li><span aria-hidden="true">$</span> Before and after, per change, against billed charges</li><li><span aria-hidden="true">↔</span> Before-and-after summary for budget reviews</li></ul></div>
       </div>
     </div>
 
@@ -322,8 +322,8 @@
     <p class="eyebrow">Questions</p>
     <h2 id="faq-title">What platform and finance leads usually ask</h2>
     <div class="faq">
-      <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab, and a first pilot is how we would test it with a real workload.</p></details>
-      <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. We test it against your workload’s service targets, capture the approval in your rollout process and verify the scoped cost change once the billing export covers it.</p></details>
+      <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab with a working prototype of the approval and savings record. No customer has used it, and a first pilot is how we would test it with a real workload.</p></details>
+      <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. FinOps Hub finds and ranks the opportunity. We do not replace it. We test the change against your workload’s service targets, record the approval in your rollout process and check the scoped cost change once the billing export covers it.</p></details>
       <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
       <details><summary>What access would the pilot need?</summary><p>Read-only access to the workload's configuration, usage metrics and billing export to start. Any change is proposed, tested and approved by your team before it is deployed.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
@@ -362,6 +362,7 @@
       chart:'<div class="chart" role="img" aria-label="Rush p95 509 milliseconds, above the 350 millisecond limit">'
         +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="bar held" style="width:84.8%">509 ms</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
         +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
+      verdicts:[['Service verdict','Held','held'],['Financial verdict','Not started: nothing was deployed','']],
       checks:[['✕','Rush p95: 509 ms against a 350 ms lab limit. Over the limit by 159 ms.']],
       decision:'<b>What it means for approval:</b> the change is not put forward for approval. It stays held until the configuration is revised and the rush test passes again. The customer would see the failed check in the record, not a deployment request.'
     },
@@ -370,6 +371,7 @@
       chart:'<div class="chart" role="img" aria-label="Rush p95 within the 350 millisecond limit">'
         +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="zone" style="width:58.3%">Within limit</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
         +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
+      verdicts:[['Service verdict','Eligible for review','passed'],['Financial verdict','Billing pending: no saving is counted until billed charges arrive','pending']],
       checks:[['✓','Rush p95 stayed within the 350 ms lab limit.'],['✓','The rightsizing setup passed its lab checks.']],
       decision:'<b>What it means for approval:</b> the change would go to the customer for a decision, with the test record attached. Nothing is deployed until they approve, and the agreed rollback condition applies once it is live.'
     }
@@ -379,6 +381,7 @@
     var s = states[key];
     var checks = s.checks.map(function(c){return '<li><span class="m" aria-hidden="true">'+c[0]+'</span><span><span class="vh">'+(c[0]==='✓'?'Passed: ':'Failed: ')+'</span>'+c[1]+'</span></li>';}).join('');
     out.innerHTML = '<div class="status '+s.cls+'"><span class="sym" aria-hidden="true">'+s.sym+'</span><span>'+s.title+'<small>'+s.sub+'</small></span></div>'
+      + '<dl class="verdicts">'+s.verdicts.map(function(v){return '<div class="v '+v[2]+'"><dt>'+v[0]+'</dt><dd>'+v[1]+'</dd></div>';}).join('')+'</dl>'
       + s.chart + '<ul class="checks">'+checks+'</ul><p class="decision">'+s.decision+'</p>';
   }
   document.querySelectorAll('input[name="outcome"]').forEach(function(r){

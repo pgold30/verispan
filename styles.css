@@ -341,3 +341,12 @@ nav.top a{white-space:nowrap}
   .team-grid{align-items:stretch}
   .team-grid .person .lead-person{flex:1}
 }
+
+/* two verdicts: service and financial are tracked separately */
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 22px}
+.verdicts .v{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.verdicts dt{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.verdicts dd{margin:3px 0 0;font-weight:650;font-size:.93rem}
+.verdicts .v.held{border-color:var(--amber)} .verdicts .v.passed{border-color:var(--teal)}
+.verdicts .v.pending{border-style:dashed}
+@media (max-width:520px){.verdicts{grid-template-columns:1fr}}
