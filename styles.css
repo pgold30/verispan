@@ -391,3 +391,6 @@ figure.proto figcaption{margin-top:12px;font-size:.9rem;color:var(--muted);max-w
 }
 
 table.cmp td.u{color:var(--muted);font-style:italic}
+
+.survey{max-width:78ch;margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--teal,#0f6f6a);background:rgba(15,111,106,.06);border-radius:0 8px 8px 0;font-size:.95rem}
+.survey a{white-space:nowrap}
