@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
         <li><a href="#pilot-example">Example</a></li>
         <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
-        <li><a class="btn primary nav-cta" href="#pilot">Explore the pilot</a></li>
+        <li><a class="btn primary nav-cta" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a conversation</a></li>
       </ul>
     </nav>
   </div>
@@ -43,8 +43,8 @@
       <p class="lead">We test the change on one workload, record your team’s approval and rollback plan, and reconcile the cost per successful order, request or job once billing data arrives.</p>
       <p class="small" style="margin-top:-.2em">Tested in a controlled Google Cloud lab. We’re looking for teams to try the workflow on their own GKE workload.</p>
       <div class="ctas">
-        <a class="btn primary" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#pilot-example">See the sample deliverable</a>
+        <a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#pilot-example">See the sample deliverable</a><a class="textlink hero-more" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
       </div>
       <div class="chipsets">
         <div><span class="chip-h">For platform engineering</span>
@@ -221,7 +221,7 @@
       <h2 id="pilot-title">Bring one workload. Agree what success means.</h2>
       <p class="lead">Bring one GKE workload and one recommendation you want to validate, such as a sizing suggestion from FinOps Hub.</p>
       <p>The pilot starts read-only. Your team decides whether to deploy. The final record shows service results, approval and the cost change supported by billing.</p>
-      <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation%20about%20one%20workload">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
+      <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
       <p class="small">No sales pitch: we want to hear how your team decides on cost changes today. Email goes to Pablo Loschi.</p>
     </div>
     <div>
@@ -259,48 +259,54 @@
       <div><b>Security and change governance</b><span>Read-only first, approval and rollback agreed up front</span></div>
     </div>
     <p class="small">A saving counts only when all three agree and the bill confirms it.</p>
-    <div class="lead-person">
-      <img class="portrait" src="pablo-loschi.jpg" width="96" height="96" alt="Portrait of Pablo Loschi">
-      <div>
-        <h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
-        <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle, with 15+ years in infrastructure. At Verve he delivered the C4 migration documented in a Google Cloud case study (37% performance gain) and works on compute commitments and FinOps reporting. Before that he led SumUp's observability team and built Kubernetes cost allocation. Featured at Google Cloud Next 2025.</p>
-        <ul class="proof-links" aria-label="Public work by Pablo Loschi">
-          <li><a href="https://cloud.google.com/blog/products/infrastructure/how-verve-achieves-37-percent-performance-gains-with-new-gke-features-and-c4-deliver">Google Cloud case study: 37% performance gain with C4 and GKE <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=cF-9mGsnLig">Intel Business interview at Google Cloud Next 2025 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/pabloloschi/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
+    <div class="team-grid">
+      <div class="person">
+      <div class="lead-person">
+        <img class="portrait" src="pablo-loschi.jpg" width="96" height="96" alt="Portrait of Pablo Loschi">
+        <div>
+          <h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
+          <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle, with 15+ years in infrastructure. At Verve he delivered the C4 migration documented in a Google Cloud case study (37% performance gain) and works on compute commitments and FinOps reporting. Before that he led SumUp's observability team and built Kubernetes cost allocation. Featured at Google Cloud Next 2025.</p>
+          <ul class="proof-links" aria-label="Public work by Pablo Loschi">
+            <li><a href="https://cloud.google.com/blog/products/infrastructure/how-verve-achieves-37-percent-performance-gains-with-new-gke-features-and-c4-deliver">Google Cloud case study: 37% performance gain with C4 and GKE <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/watch?v=cF-9mGsnLig">Intel Business interview at Google Cloud Next 2025 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/pabloloschi/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="creds" aria-labelledby="creds-title">
+        <h3 id="creds-title">Pablo's certifications</h3>
+        <ul>
+          <li><a href="https://www.credly.com/badges/6d7cf780-6170-4130-b62e-d3fec748eb4a/public_url" title="FinOps Certified Engineer"><img src="badges/finops-engineer.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps Engineer</span><span class="sr">FinOps Certified Engineer, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/5ff87fd1-28f9-4256-9211-4e0400a76f51/public_url" title="FinOps Certified FOCUS Analyst"><img src="badges/finops-focus.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps FOCUS Analyst</span><span class="sr">FinOps Certified FOCUS Analyst, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/5f438133-c7e7-4e0d-9075-b1c1a9168875/public_url" title="Google Cloud Professional Cloud Architect"><img src="badges/gcp-pca.png" width="64" height="64" loading="lazy" alt=""><span class="cap">Cloud Architect</span><span class="sr">Google Cloud Professional Cloud Architect, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/e8b6aea3-3f3a-4bd6-bb40-a81b995816f7/public_url" title="Certified Kubernetes Administrator"><img src="badges/cka.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CKA <span class="exp">Expired</span></span><span class="sr">Certified Kubernetes Administrator, opens the Credly verification page</span></a></li>
         </ul>
       </div>
-    </div>
-    <div class="creds" aria-labelledby="creds-title">
-      <h3 id="creds-title">Pablo's certifications</h3>
-      <ul>
-        <li><a href="https://www.credly.com/badges/6d7cf780-6170-4130-b62e-d3fec748eb4a/public_url" title="FinOps Certified Engineer"><img src="badges/finops-engineer.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps Engineer</span><span class="sr">FinOps Certified Engineer, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/5ff87fd1-28f9-4256-9211-4e0400a76f51/public_url" title="FinOps Certified FOCUS Analyst"><img src="badges/finops-focus.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps FOCUS Analyst</span><span class="sr">FinOps Certified FOCUS Analyst, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/5f438133-c7e7-4e0d-9075-b1c1a9168875/public_url" title="Google Cloud Professional Cloud Architect"><img src="badges/gcp-pca.png" width="64" height="64" loading="lazy" alt=""><span class="cap">Cloud Architect</span><span class="sr">Google Cloud Professional Cloud Architect, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/e8b6aea3-3f3a-4bd6-bb40-a81b995816f7/public_url" title="Certified Kubernetes Administrator"><img src="badges/cka.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CKA <span class="exp">Expired</span></span><span class="sr">Certified Kubernetes Administrator, opens the Credly verification page</span></a></li>
-      </ul>
-    </div>
-    <div class="lead-person second">
-      <img class="portrait" src="hiromi-nakatani.jpg" width="96" height="96" alt="Portrait of Hiromi Nakatani">
-      <div>
-        <h3>Hiromi Nakatani <span class="small" style="font-weight:500">· security and change governance</span></h3>
-        <p>Founder of Axis International Corp., a consulting and training firm in Tokyo. Over 25 years in IT consulting, architecture, project management and system auditing, including roles at SoftBank, Verizon and Accenture. He brings the audit and change-control discipline behind Verispan's approval and rollback records. Certified trainer for PMI, ISC2, CompTIA and PeopleCert, and author of books on project management and AI.</p>
-        <ul class="proof-links" aria-label="Public profile of Hiromi Nakatani">
-          <li><a href="https://www.linkedin.com/in/hirominakatani/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
-        </ul>
       </div>
-    </div>
-    <div class="creds" aria-labelledby="creds-title-hn">
-      <h3 id="creds-title-hn">Hiromi's certifications</h3>
-      <ul>
-        <li><a href="https://www.credly.com/badges/f7ba32c5-d146-4274-afc3-cc08f877396c/public_url" title="ISC2 Certified Information Systems Security Professional"><img src="badges/hn-cissp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISSP</span><span class="sr">ISC2 Certified Information Systems Security Professional, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/6850bb5f-7839-4fbe-a5d5-c391f62ad27a/public_url" title="ISACA Certified Information Systems Auditor"><img src="badges/hn-cisa.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISA</span><span class="sr">ISACA Certified Information Systems Auditor, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/591d1846-2254-401b-8b7c-6359321c2945/public_url" title="ISACA Certified Information Security Manager"><img src="badges/hn-cism.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISM</span><span class="sr">ISACA Certified Information Security Manager, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/ccf9d267-15ec-430a-b3ca-11c7e53ace68/public_url" title="PMI Project Management Professional"><img src="badges/hn-pmp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMP</span><span class="sr">PMI Project Management Professional, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/55414728-0491-42db-a221-5bb4ad24563c/public_url" title="ISACA Certified Data Privacy Solutions Engineer"><img src="badges/hn-cdpse.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CDPSE</span><span class="sr">ISACA Certified Data Privacy Solutions Engineer, opens the Credly verification page</span></a></li>
-        <li><a href="https://www.credly.com/badges/035ab2b2-4e32-49db-87b1-6f3d898ed1bd/public_url" title="PMI Certified Professional in Managing AI"><img src="badges/hn-cpmai.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMI-CPMAI</span><span class="sr">PMI Certified Professional in Managing AI, opens the Credly verification page</span></a></li>
-      </ul>
-      <p class="small creds-more"><a class="textlink" href="https://www.credly.com/users/hiromi-nakatani/badges">See all badges on Credly <span aria-hidden="true">→</span></a></p>
+      <div class="person">
+      <div class="lead-person">
+        <img class="portrait" src="hiromi-nakatani.jpg" width="96" height="96" alt="Portrait of Hiromi Nakatani">
+        <div>
+          <h3>Hiromi Nakatani <span class="small" style="font-weight:500">· security and change governance</span></h3>
+          <p>Founder of Axis International Corp., a consulting and training firm in Tokyo. Over 25 years in IT consulting, architecture, project management and system auditing, including roles at SoftBank, Verizon and Accenture. He brings the audit and change-control discipline behind Verispan's approval and rollback records. Certified trainer for PMI, ISC2, CompTIA and PeopleCert, and author of books on project management and AI.</p>
+          <ul class="proof-links" aria-label="Public profile of Hiromi Nakatani">
+            <li><a href="https://www.linkedin.com/in/hirominakatani/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="creds" aria-labelledby="creds-title-hn">
+        <h3 id="creds-title-hn">Hiromi's certifications</h3>
+        <ul>
+          <li><a href="https://www.credly.com/badges/f7ba32c5-d146-4274-afc3-cc08f877396c/public_url" title="ISC2 Certified Information Systems Security Professional"><img src="badges/hn-cissp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISSP</span><span class="sr">ISC2 Certified Information Systems Security Professional, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/6850bb5f-7839-4fbe-a5d5-c391f62ad27a/public_url" title="ISACA Certified Information Systems Auditor"><img src="badges/hn-cisa.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISA</span><span class="sr">ISACA Certified Information Systems Auditor, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/591d1846-2254-401b-8b7c-6359321c2945/public_url" title="ISACA Certified Information Security Manager"><img src="badges/hn-cism.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISM</span><span class="sr">ISACA Certified Information Security Manager, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/ccf9d267-15ec-430a-b3ca-11c7e53ace68/public_url" title="PMI Project Management Professional"><img src="badges/hn-pmp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMP</span><span class="sr">PMI Project Management Professional, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/55414728-0491-42db-a221-5bb4ad24563c/public_url" title="ISACA Certified Data Privacy Solutions Engineer"><img src="badges/hn-cdpse.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CDPSE</span><span class="sr">ISACA Certified Data Privacy Solutions Engineer, opens the Credly verification page</span></a></li>
+          <li><a href="https://www.credly.com/badges/035ab2b2-4e32-49db-87b1-6f3d898ed1bd/public_url" title="PMI Certified Professional in Managing AI"><img src="badges/hn-cpmai.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMI-CPMAI</span><span class="sr">PMI Certified Professional in Managing AI, opens the Credly verification page</span></a></li>
+        </ul>
+        <p class="small creds-more"><a class="textlink" href="https://www.credly.com/users/hiromi-nakatani/badges">See all badges on Credly <span aria-hidden="true">→</span></a></p>
+      </div>
+      </div>
     </div>
     <ul class="people" aria-label="Team members">
       <li><span class="avatar sm" aria-hidden="true">M</span>Marc</li>
@@ -318,6 +324,7 @@
     <div class="faq">
       <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab, and a first pilot is how we would test it with a real workload.</p></details>
       <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. We test it against your workload’s service targets, capture the approval in your rollout process and verify the scoped cost change once the billing export covers it.</p></details>
+      <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
       <details><summary>What access would the pilot need?</summary><p>Read-only access to the workload's configuration, usage metrics and billing export to start. Any change is proposed, tested and approved by your team before it is deployed.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
@@ -331,10 +338,14 @@
 <section class="closing" aria-labelledby="close-title">
   <div class="wrap">
     <h2 id="close-title">Start with one workload and a baseline you both trust.</h2>
-    <div class="ctas" style="justify-content:center"><a class="btn light" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation%20about%20one%20workload">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost-light" href="pilot-scope.html">Read the pilot scope</a></div>
+    <div class="ctas" style="justify-content:center"><a class="btn light" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost-light" href="pilot-scope.html">Read the pilot scope</a></div>
   </div>
 </section>
 </main>
+
+<div class="sticky-cta" id="sticky-cta" hidden>
+  <a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -378,6 +389,18 @@
   var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   function calc(){ var v=parseFloat(sp.value); if(!(v>=0)){m.textContent='Enter an amount';y.textContent='–';return;} var mo=v*0.225; m.textContent=fmt.format(mo)+' a month'; y.textContent=fmt.format(mo*12); }
   sp.addEventListener('input',calc); calc();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('sticky-cta'); if(!bar||!('IntersectionObserver' in window)) return;
+  var seen={};
+  function update(){ var hide=seen.hero||seen.closing||seen.pilot; bar.hidden=!!hide; }
+  [['hero','.hero .ctas'],['pilot','#pilot .ctas'],['closing','.closing']].forEach(function(p){
+    var el=document.querySelector(p[1]); if(!el) return;
+    new IntersectionObserver(function(e){ seen[p[0]]=e[0].isIntersecting; update(); }).observe(el);
+  });
+  seen.hero=true; update();
 })();
 </script>
 </body>
