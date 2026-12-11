@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,13 +55,14 @@
     </div>
 
     <figure class="record" aria-labelledby="rec-title" style="margin:0">
-      <div class="rh"><b id="rec-title">How Verispan fits into Google Cloud</b></div>
+      <div class="rh"><b id="rec-title">Sample pilot record</b><span class="small">Lab data · checkout service</span></div>
       <ol>
-        <li><span class="dot" aria-hidden="true">1</span><div><div class="k">FinOps Hub surfaces the opportunity</div><div class="d">Start with a recommendation and its estimated savings.</div></div></li>
-        <li><span class="dot" aria-hidden="true">2</span><div><div class="k">Verispan assembles the decision</div><div class="d">Agree the cost baseline and service targets. Test the change and record the results.</div></div></li>
-        <li><span class="dot" aria-hidden="true">3</span><div><div class="k">Your team controls the rollout</div><div class="d">Approve, deploy and roll back through your existing process.</div></div></li>
-        <li><span class="dot" aria-hidden="true">4</span><div><div class="k">Finance gets a billed comparison</div><div class="d">Check cost per successful outcome against your Google Cloud billing export.</div></div></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Change tested</div><div class="d">Smaller checkout pods, from a GKE sizing suggestion</div></div><span class="pill ok">✓ Tested</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Service checks</div><div class="d">67,840 of 67,840 orders stored. Worst p95 62.6 → 59.0 ms</div></div><span class="pill ok">✓ Passed</span></li>
+        <li><span class="dot wait" aria-hidden="true">…</span><div><div class="k">Approval and rollback</div><div class="d">Recorded by your team in its own pipeline, with a named owner</div></div><span class="pill wait">… Your team</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Billed comparison</div><div class="d">$0.00685 → $0.00529 per 1,000 orders. −22.7% before credits</div></div><span class="pill ok">✓ Billed</span></li>
       </ol>
+      <p class="rnote">Pod compute only. Shared cluster charges are reported separately.</p>
     </figure>
   </div>
 </section>
@@ -101,7 +102,7 @@
         </div>
         <div class="explain">
           <h4>Finance gets a cost comparison</h4>
-          <p><strong>$0.00685 → $0.00529 per 1,000 verified orders.</strong> Billed checkout pod compute fell <strong>22.74% before credits</strong> in the matched lab run.</p>
+          <p><strong>$0.00685 → $0.00529 per 1,000 verified orders.</strong> Billed checkout pod compute fell <strong>22.7% before credits</strong> in the matched lab run.</p>
           <p>Finance gets the scope and what was excluded. Shared cluster charges sit outside this saving. The record shows pending when the required billing lines are still missing.</p>
         </div>
       </div>
@@ -122,27 +123,6 @@
       <div class="stat"><span class="tag">Billed, before credits</span><div class="v">22.7%</div><div class="l">lower billed pod compute cost before credits</div><p class="s">A separate follow-on run, read from billing data.</p></div>
     </div>
     <p class="caveat"><span aria-hidden="true">ⓘ</span><span>Both percentages apply to the tested pod compute only, not to a whole cloud bill. They come from a controlled lab with synthetic traffic. Customer results remain to be validated.</span></p>
-
-    <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
-      <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
-      <p>We ran the same checkout rush twice. The second time, we asked Kubernetes to prefer the nearby catalog.* Checkout sped up, and every order was stored.</p>
-      <figure class="hero-img side" aria-label="Open full-size routing test results">
-        <a href="lab-routing.png"><img src="lab-routing.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. With same-zone preference, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
-      </figure>
-      <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
-      <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
-    </div>
-
-    <div class="demo" id="sizing-demo" aria-labelledby="sizing-demo-title">
-      <div class="demo-head"><h3 id="sizing-demo-title">A smaller checkout passed the rush</h3></div>
-      <p>Google Kubernetes Engine suggested smaller resource requests. Verispan checked what the cluster would allow, then replayed the same rush against both configurations.</p>
-      <div class="stats">
-        <div class="stat"><div class="v">2,400 / 2,400</div><div class="l">orders stored</div><p class="s">1,200 per run, with zero missing or duplicate orders.</p></div>
-        <div class="stat"><div class="v">15.3 → 15.8 ms</div><div class="l">checkout p95</div><p class="s">95% of requests finished within these times.</p></div>
-        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 verified orders using Google Cloud list rates.</p></div>
-      </div>
-      <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
-    </div>
 
     <div class="demo" id="decision" aria-labelledby="demo-title">
       <div class="demo-head">
@@ -191,6 +171,30 @@
         <p id="calc-note" class="small" style="margin:12px 0 0">Applies to that workload's pod compute only. Shared cluster costs, discounts and credits are excluded, and your result could be higher, lower or zero. A pilot measures it against your own baseline and bill.</p>
       </div>
     </div>
+    <details class="more-lab" id="more-lab">
+      <summary><span>More lab results: routing and sizing</span><span class="small">Two separate experiments</span></summary>
+      <p class="small" style="margin:14px 0 0">These runs used different setups from the headline figures above, so their numbers are not comparable with them.</p>
+    <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
+      <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
+      <p>We ran the same checkout rush twice. The second time, we asked Kubernetes to prefer the nearby catalog.* Checkout sped up, and every order was stored.</p>
+      <figure class="hero-img side" aria-label="Open full-size routing test results">
+        <a href="lab-routing.png"><img src="lab-routing.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. With same-zone preference, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
+      </figure>
+      <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
+      <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
+    </div>
+
+    <div class="demo" id="sizing-demo" aria-labelledby="sizing-demo-title">
+      <div class="demo-head"><h3 id="sizing-demo-title">A smaller checkout passed the rush</h3></div>
+      <p>Google Kubernetes Engine suggested smaller resource requests. Verispan checked what the cluster would allow, then replayed the same rush against both configurations.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">2,400 / 2,400</div><div class="l">orders stored</div><p class="s">1,200 per run, with zero missing or duplicate orders.</p></div>
+        <div class="stat"><div class="v">15.3 → 15.8 ms</div><div class="l">checkout p95</div><p class="s">95% of requests finished within these times.</p></div>
+        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 verified orders using Google Cloud list rates.</p></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
+    </div>
+    </details>
   </div>
 </section>
 

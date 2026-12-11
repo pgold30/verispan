@@ -295,3 +295,18 @@ nav.top a{white-space:nowrap}
 .creds .creds-more{margin:8px 0 0}
 .lead-person.second{margin-top:8px}
 .lead-person.second .avatar{background:var(--teal)}
+/* v5: hero record + folded lab results */
+.record .rh .small{white-space:nowrap}
+.rnote{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.record li{grid-template-columns:28px 1fr auto}
+@media (max-width:520px){.record li{grid-template-columns:28px 1fr}.record .pill{grid-column:2;justify-self:start;margin-top:4px}.record .rh{flex-direction:column;gap:2px}}
+.more-lab{margin-top:56px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 24px 24px}
+.more-lab summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-weight:700;font-size:1.05rem}
+.more-lab summary::-webkit-details-marker{display:none}
+.more-lab summary::after{content:"+";font-size:1.4rem;font-weight:500;color:var(--teal);margin-left:auto;padding-left:12px}
+.more-lab[open] summary::after{content:"−"}
+.more-lab summary .small{margin-left:8px;font-weight:500}
+.more-lab summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.more-lab .demo{margin-top:28px;background:var(--paper)}
+@media (max-width:620px){.more-lab{padding:0 16px 16px}.more-lab summary{flex-wrap:wrap}.more-lab summary .small{margin-left:0;flex-basis:100%;order:3}}
+@media (max-width:620px){.more-lab summary{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.more-lab summary>span:first-child{grid-column:1;grid-row:1}.more-lab summary::after{grid-column:2;grid-row:1;padding-left:0;margin-left:0}.more-lab summary .small{grid-column:1 / -1;grid-row:2;order:0;flex-basis:auto}}

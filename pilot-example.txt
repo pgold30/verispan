@@ -15,7 +15,7 @@ FINANCE RECORD
 Unit: attributed checkout pod compute cost per 1,000 verified orders.
 Baseline: USD 0.00685 per 1,000 orders.
 Candidate: USD 0.00529 per 1,000 orders.
-Billed reduction: 22.74% before credits, from the matched 5.2-hour lab run.
+Billed reduction: 22.7% before credits, from the matched 5.2-hour lab run.
 Scope: checkout pod compute. Shared cluster charges are reported separately.
 If required billing lines have not arrived, the pilot record shows billing pending.
 
