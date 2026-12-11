@@ -295,3 +295,5 @@ nav.top a{white-space:nowrap}
 .creds .val.exp{color:var(--muted);font-weight:600}
 .creds .val.exp::before{content:"○ "}
 .creds .val:not(.exp)::before{content:"✓ "}
+.lead-person.second{margin-top:8px}
+.lead-person.second .avatar{background:var(--teal)}
