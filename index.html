@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=32">
+<link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,39 +119,23 @@
     <div class="fits" id="fits">
       <p class="eyebrow">Compare approaches</p>
       <h2 id="fits-title">Can we change it safely? Did we save?</h2>
-      <p class="lead">Verispan connects the service test, approval and bill for one GKE change.</p>
+      <p class="lead">Verispan puts the service test, named approval and billed cost per order in one record for each change.</p>
       <div class="tablewrap">
-        <table class="cmp">
-          <caption class="vh">Examples of what each tool helps you do and the evidence it provides</caption>
-          <thead><tr><th scope="col">Tool</th><th scope="col">Use it to</th><th scope="col">What you get</th></tr></thead>
+        <table class="cmp" aria-describedby="compare-note">
+          <caption class="vh">Does the linked documentation show all three checks in one record?</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Use it to</th><th scope="col">All three in one record?</th></tr></thead>
           <tbody>
-            <tr class="us">
-              <th scope="row">Verispan <span>Lab pilot</span></th>
-              <td>Test a change and verify savings</td>
-              <td>Peak-load results, approval, rollback plan and billed cost per order</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/optimize-with-recommenders">Google GKE</a></th>
-              <td>Find idle or overprovisioned capacity</td><td>Cost insights and recommendations. Request sizing comes from VPA</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://docs.cloud.google.com/deploy/docs/deploy-policy">Google Cloud Deploy</a></th>
-              <td>Control releases</td><td>Approval gates, rollback to the last good release and deploy-window policies</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://docs.cast.ai/reference/valuerealizationapi_runvaluerealizationtimelinereport">CAST AI</a></th>
-              <td>Track cluster savings</td><td>Actual cost versus projected cost without optimization</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://docs.perfectscale.io/enable-automation/automation-audit">PerfectScale</a></th>
-              <td>Automate workload sizing</td><td>Audit log of automated changes</td>
-            </tr>
+            <tr class="us"><th scope="row">Verispan <span>Lab pilot</span></th><td>Test a change and verify savings</td><td>✓ Yes</td></tr>
+            <tr><th scope="row"><a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/optimize-with-recommenders">GKE recommendations</a></th><td>Identify excess capacity</td><td aria-describedby="compare-note">No*</td></tr>
+            <tr><th scope="row"><a href="https://docs.cloud.google.com/deploy/docs/deploy-policy">Google Cloud Deploy</a></th><td>Approve and roll back releases</td><td aria-describedby="compare-note">No*</td></tr>
+            <tr><th scope="row"><a href="https://docs.cast.ai/reference/valuerealizationapi_runvaluerealizationtimelinereport">CAST AI</a></th><td>Compare actual and projected cluster costs</td><td aria-describedby="compare-note">No*</td></tr>
+            <tr><th scope="row"><a href="https://docs.perfectscale.io/api/public-api">PerfectScale</a></th><td>Automate workload sizing</td><td aria-describedby="compare-note">No*</td></tr>
           </tbody>
         </table>
       </div>
       <div class="compare-footer">
-        <p class="small">Selected examples from vendor docs and our GKE lab.</p>
-        <a class="textlink" href="#pilot-example">See a Verispan decision record →</a>
+        <p class="small" id="compare-note">* No matching record found in the linked docs. Other features may be available.</p>
+        <a class="textlink" href="record-format.html">See the Verispan record →</a>
       </div>
     </div>
   </div>

@@ -357,8 +357,11 @@ nav.top a{white-space:nowrap}
 .cmp th,.cmp td{text-align:left;padding:15px 20px}
 .cmp thead th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
 .cmp tbody tr+tr{border-top:1px solid var(--line)}
-.cmp th:first-child{width:24%}
-.cmp td:nth-child(2){width:33%}
+.cmp th:first-child{width:28%}
+.cmp td:nth-child(2){width:44%}
+.cmp tr>:last-child{text-align:center}
+.cmp td:last-child{font-weight:650}
+.cmp .us td:last-child{color:#b5ffe7}
 .cmp a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .cmp a:hover{color:var(--teal)}
 .cmp .us{background:#105c58;color:white;font-weight:550}
@@ -372,7 +375,9 @@ nav.top a{white-space:nowrap}
   .cmp tbody tr{padding:13px 16px}
   .cmp th:first-child,.cmp td:nth-child(2),.cmp td{width:auto;padding:0}
   .cmp td:nth-child(2){font-weight:600;margin:5px 0 2px}
+  .cmp tr>:last-child{text-align:left}
   .cmp td:last-child{font-size:.9rem;color:var(--muted)}
+  .cmp td:last-child::before{content:"All three in one record? ";font-weight:400}
   .cmp .us td:last-child{color:#e0f6f1}
 }
 figure.proto{margin:44px 0 0}
