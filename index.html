@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#pilot-example">Example</a></li>
+        <li class="hide-sm"><a href="#fits">Compare</a></li>
         <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
         <li><a class="btn primary nav-cta" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a conversation</a></li>
@@ -80,7 +81,7 @@
       <li><span class="who">Together</span><h3>Monitor</h3><p>Watch targets and rollback triggers.</p></li>
       <li><span class="who">Verispan</span><h3>Reconcile</h3><p>Check the saving against billed charges.</p></li>
     </ol>
-
+    <p class="after"><b>One month later (proposed):</b> re-check the saving and reopen the decision if extra replicas, changed prices or expired credits have eroded it. The lab has not run a sustained 30-day rollout, so this step is untested.</p>
   </div>
 </section>
 
@@ -110,9 +111,14 @@
       <div class="ctas"><a class="btn ghost" href="pilot-example.txt" download>Download the sample record</a><a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a></div>
     </div>
 
-    <div class="fits" id="fits" aria-labelledby="fits-title">
+  </div>
+</section>
+
+<section class="block alt" id="compare" aria-labelledby="fits-title">
+  <div class="wrap">
+    <div class="fits" id="fits">
       <p class="eyebrow">How it differs</p>
-      <h3 id="fits-title">Other tools find it or ship it. Verispan keeps the evidence.</h3>
+      <h2 id="fits-title">Other tools find it or ship it. Verispan keeps the evidence.</h2>
       <p class="lead" style="max-width:62ch">We do not replace your recommendations or your rollout tools. We add the missing piece between them: one record that shows the change was safe, who approved it and what it did to the bill.</p>
       <div class="tablewrap" role="region" aria-label="Comparison of named tools" tabindex="0">
         <table class="cmp">
@@ -137,11 +143,19 @@
 
       <p class="survey"><b>Why evidence first.</b> In a March 2026 survey of 321 Kubernetes practitioners, 39% said recommended CPU or memory reductions are applied after review and 27% said they are applied automatically within guardrails. Asked what would raise their trust in automation, 48% named visibility, 25% guardrails and 23% rollback (open-text answers, coded into themes). The survey was commissioned by CloudBolt, which sells rightsizing software. <a href="https://www.cloudbolt.io/industry-research/cii-kubernetes-automation-trust-gap/" target="_blank" rel="noreferrer">Source: CloudBolt research report, March 2026 ↗</a></p>
 
-      <figure class="proto">
-        <img src="prototype-demo.png?v=2" width="1280" height="1640" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo with fictional data: reconciled savings and three counts, a budget investigation with order volume, cost per order and other services, and a register of four changes where each row shows four evidence steps: service check, approval, rollback and billing">
-        <figcaption><b>Working lab prototype.</b> The audit and savings register records who approved a change, how it performed and what billing confirmed. This is the demo view with fictional data. No customer has used it yet.</figcaption>
-      </figure>
     </div>
+  </div>
+</section>
+
+<section class="block" id="prototype" aria-labelledby="proto-title">
+  <div class="wrap">
+    <p class="eyebrow">Working prototype</p>
+    <h2 id="proto-title">What the record looks like in the lab prototype</h2>
+    <p class="lead">One register, four evidence checks per change. Demo view with fictional data.</p>
+      <figure class="proto">
+        <div class="frame" tabindex="0" role="region" aria-label="Screenshot of the demo register. Scroll to see more."><img src="prototype-demo.png?v=3" width="1280" height="2490" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo with fictional data: four summary counts, a table ranking four candidate changes by payback with a Day 7 and Day 30 follow-up, a budget investigation, and a register of four changes where each row shows four evidence steps: service check, approval, rollback and billing"></div>
+        <figcaption><b>Working lab prototype.</b> The register ranks candidate changes, records who approved each one, how it performed and what billing confirmed, and flags a saving that fades after a month. This is the demo view with fictional data. No customer has used it yet. <a href="prototype-demo.png?v=3">Open the full-size screenshot</a>.</figcaption>
+      </figure>
   </div>
 </section>
 
