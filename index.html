@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,6 +161,7 @@
   <div class="wrap">
     <p class="eyebrow">Working prototype</p>
     <h2 id="proto-title">What the record looks like in the lab prototype</h2>
+    <div class="proto-top">
     <figure class="record" aria-labelledby="rec-title" style="margin:0">
       <div class="rh"><b id="rec-title">Sample pilot record</b><span class="small">Lab data · checkout service</span></div>
       <ol>
@@ -171,7 +172,12 @@
       </ol>
       <p class="rnote">Pod compute only. Shared cluster charges are reported separately.</p>
     </figure>
-    <p class="lead">One register, four evidence checks per change. Demo view with fictional data.</p>
+    <div class="proto-side">
+      <p class="lead">One register, four evidence checks per change. Demo view with fictional data.</p>
+      <p>Engineering sees what changed and what was checked. Finance sees what the bill confirmed, after the same change.</p>
+      <p class="small">The full register below keeps one row like this for every change.</p>
+    </div>
+    </div>
       <figure class="proto">
         <div class="frame" tabindex="0" role="region" aria-label="Screenshot of the demo register. Scroll to see more."><img src="prototype-demo.png?v=3" width="1280" height="2490" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo with fictional data: four summary counts, a table ranking four candidate changes by payback with a Day 7 and Day 30 follow-up, a budget investigation, and a register of four changes where each row shows four evidence steps: service check, approval, rollback and billing"></div>
         <figcaption><b>Working lab prototype.</b> The register ranks candidate changes, records who approved each one, how it performed and what billing confirmed, and flags a saving that fades after a month. This is the demo view with fictional data. No customer has used it yet. <a href="prototype-demo.png?v=3">Open the full-size screenshot</a>.</figcaption>

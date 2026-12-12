@@ -418,3 +418,11 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
   .faq-head{position:sticky;top:110px}
 }
 @media (max-width:899px){.faq-head{margin-bottom:12px}}
+
+/* prototype intro: record beside its explanation */
+@media (min-width:900px){
+  #prototype .proto-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:36px}
+  #prototype .proto-top .record{max-width:none;margin-bottom:0!important}
+  #prototype .proto-side .lead{margin-top:0}
+}
+@media (max-width:899px){#prototype .proto-side{margin-top:8px}}
