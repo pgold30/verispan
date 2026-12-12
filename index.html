@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verispan | Verify savings on one GKE workload</title>
+<title>Verispan | Google Cloud recommends. Verispan verifies.</title>
 <meta name="description" content="A read-only-first pilot for one GKE workload. Bring a Google Cloud cost recommendation and get the service checks, approval record and billed cost comparison in one place.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Verispan | Verify one GKE cost change">
+<meta property="og:title" content="Verispan | Google Cloud recommends. Verispan verifies.">
 <meta property="og:description" content="Bring one Google Cloud cost recommendation. Get a decision your platform team can approve and a cost comparison finance can verify.">
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,40 +38,40 @@
 <section class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">Google Kubernetes Engine pilot</p>
-      <h1>Verify one GKE cost change.</h1>
-      <p class="hero-diff">Bring the cost recommendation your team keeps deferring. Get one record that engineering can approve and finance can verify.</p>
-      <p class="lead">We test the change on one workload, record your team’s approval and rollback plan, and reconcile the cost per successful order, request or job once billing data arrives.</p>
-      <p class="small" style="margin-top:-.2em">Tested in a controlled Google Cloud lab. We’re looking for teams to try the workflow on their own GKE workload.</p>
+      <p class="eyebrow">Google Kubernetes Engine · Design partner pilot</p>
+      <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
+      <p class="hero-diff">Is it worth doing? Is it safe? Did you actually save?</p>
+      <p class="lead">Bring one cloud cost recommendation. We test it under peak traffic, agree when to roll back and check the cost per successful order against your bill.</p>
       <div class="ctas">
         <a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#pilot-example">See the sample deliverable</a><a class="textlink hero-more" href="#pilot">Explore the pilot <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="chipsets">
-        <div><span class="chip-h">For platform engineering</span>
-          <ul class="chips"><li><span aria-hidden="true">◎</span> Read-only to start</li><li><span aria-hidden="true">✓</span> Targets and rollback agreed up front</li><li><span aria-hidden="true">⇅</span> Tested under load before you approve</li></ul></div>
-        <div><span class="chip-h">For finance and FinOps</span>
-          <ul class="chips"><li><span aria-hidden="true">≡</span> A baseline both teams accept</li><li><span aria-hidden="true">$</span> Before and after, per change, against billed charges</li><li><span aria-hidden="true">↔</span> Before-and-after summary for budget reviews</li></ul></div>
+        <a class="textlink" href="#pilot-example">See a sample decision →</a>
       </div>
     </div>
-
-    <figure class="record" aria-labelledby="rec-title" style="margin:0">
-      <div class="rh"><b id="rec-title">Sample pilot record</b><span class="small">Lab data · checkout service</span></div>
-      <ol>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Change tested</div><div class="d">Smaller checkout pods, from a GKE sizing suggestion</div></div><span class="pill ok">✓ Tested</span></li>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Service checks</div><div class="d">67,840 of 67,840 orders stored. Worst p95 62.6 → 59.0 ms</div></div><span class="pill ok">✓ Passed</span></li>
-        <li><span class="dot wait" aria-hidden="true">…</span><div><div class="k">Approval and rollback</div><div class="d">Recorded by your team in its own pipeline, with a named owner</div></div><span class="pill wait">… Your team</span></li>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Billed comparison</div><div class="d">$0.00685 → $0.00529 per 1,000 orders. −22.7% before credits</div></div><span class="pill ok">✓ Billed</span></li>
-      </ol>
-      <p class="rnote">Pod compute only. Shared cluster charges are reported separately.</p>
+    <figure class="pitch">
+      <video controls playsinline preload="none" width="1280" height="720" poster="verispan-poster.jpg" aria-label="Verispan in 33 seconds. Silent video with on-screen text.">
+        <source src="verispan-pilot.mp4" type="video/mp4">
+        <a href="verispan-pilot.mp4">Watch the pilot video</a>
+      </video>
+      <figcaption>33 seconds · Fictional retailer followed by a real GKE lab test · <a href="pitch-transcript.txt">Transcript</a></figcaption>
     </figure>
+  </div>
+  <div class="wrap">
+    <div class="proof-strip" aria-label="Controlled checkout test">
+      <div><strong>79.24% lower</strong><span>Pod charges before credits</span></div>
+      <div><strong>24,000</strong><span>Synthetic orders stored across both runs</span></div>
+      <div><strong>16.2 → 16.1 ms</strong><span>Rush checkout time at the 95th percentile</span></div>
+    </div>
+    <p class="scope-note">Controlled GKE lab · One short, matched test of smaller checkout pods. The percentage applies only to those pods. <a href="#matched-test">See the costs and limits →</a></p>
+
   </div>
 </section>
 
 <section class="block alt" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">How the proposed pilot works</p>
-    <h2 id="how-title">From a read-only look to a reconciled bill</h2>
+    <h2 id="how-title">Would you approve the change before a sales rush?</h2>
+    <p>In <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud">Flexera’s 2026 survey</a>, 85% of respondents identified managing cloud spend as a challenge. It ranked first for the fourth year running.</p>
+    <p><b>Here’s what would stop a rollout.</b> In a separate lab test we deliberately slowed checkout. The time to finish 95% of requests reached 531.7 ms, above the agreed 350 ms limit. Google Cloud Deploy restored the previous release. We measured 32.3 ms after rollback, with no lost or duplicate orders across the three checks.</p>
     <p class="lead">Start with a recommendation your team wants to verify. We use your existing GKE metrics, deployment process and billing export.</p>
     <ol class="steps">
       <li><span class="who">Verispan</span><h3>Read-only assessment</h3><p>Review the recommendation, workload metrics and cost data with read-only access.</p></li>
@@ -151,6 +151,16 @@
   <div class="wrap">
     <p class="eyebrow">Working prototype</p>
     <h2 id="proto-title">What the record looks like in the lab prototype</h2>
+    <figure class="record" aria-labelledby="rec-title" style="margin:0">
+      <div class="rh"><b id="rec-title">Sample pilot record</b><span class="small">Lab data · checkout service</span></div>
+      <ol>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Change tested</div><div class="d">Smaller checkout pods, from a GKE sizing suggestion</div></div><span class="pill ok">✓ Tested</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Service checks</div><div class="d">67,840 of 67,840 orders stored. Worst p95 62.6 → 59.0 ms</div></div><span class="pill ok">✓ Passed</span></li>
+        <li><span class="dot wait" aria-hidden="true">…</span><div><div class="k">Approval and rollback</div><div class="d">Recorded by your team in its own pipeline, with a named owner</div></div><span class="pill wait">… Your team</span></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Billed comparison</div><div class="d">$0.00685 → $0.00529 per 1,000 orders. −22.7% before credits</div></div><span class="pill ok">✓ Billed</span></li>
+      </ol>
+      <p class="rnote">Pod compute only. Shared cluster charges are reported separately.</p>
+    </figure>
     <p class="lead">One register, four evidence checks per change. Demo view with fictional data.</p>
       <figure class="proto">
         <div class="frame" tabindex="0" role="region" aria-label="Screenshot of the demo register. Scroll to see more."><img src="prototype-demo.png?v=3" width="1280" height="2490" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo with fictional data: four summary counts, a table ranking four candidate changes by payback with a Day 7 and Day 30 follow-up, a budget investigation, and a register of four changes where each row shows four evidence steps: service check, approval, rollback and billing"></div>
@@ -164,6 +174,11 @@
     <p class="eyebrow">Benchmark</p>
     <h2 id="bench-title">What we tested before talking to customers</h2>
     <p><span class="lab-badge"><img src="logo.svg" width="16" height="16" alt=""> Controlled Google Cloud lab</span></p>
+    <div id="matched-test" class="matched-note">
+      <h3>What the 79.24% measures</h3>
+      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
+      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test below used a different configuration.</p>
+    </div>
     <div class="stats">
       <div class="stat"><span class="tag">Lab scale</span><div class="v">240,150</div><div class="l">synthetic checkouts verified in the database</div><p class="s">Across the lab experiments and the rollback check.</p></div>
       <div class="stat"><span class="tag">Modeled</span><div class="v">22.5%</div><div class="l">lower modeled pod compute cost per 1,000 orders</div><p class="s">Rightsizing experiment. A modeled figure from measured usage.</p></div>

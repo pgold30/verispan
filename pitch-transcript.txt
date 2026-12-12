@@ -1,0 +1,18 @@
+Verispan • Google Cloud recommends. Verispan verifies.
+
+00:00   Fictional retailer
+Weekly project spend rises from $15,000 to $18,000 as orders grow 30%.
+
+00:04   Is it worth doing?
+Checkout compute falls from $10 to $9 per 1,000 verified orders. At 1.3 million orders, that is $1,300 less before credits than serving the same volume at the previous rate.
+
+00:10   Is it safe?
+95% of checkouts finished within 33.1 milliseconds against a limit of 350 milliseconds. All 1,200 test orders were verified with none missing or duplicated.
+
+00:15   Did you actually save?
+More orders added $3,000. Cheaper checkout reduced the increase by $1,300. Other services added $1,300. Project charges rose by $3,000 before credits. The impact on cash still needs verification.
+
+00:22   Separate controlled Google Kubernetes Engine test
+Each version stored 12,000 synthetic orders. Smaller pods cost 79.24% less before credits. Rush checkout p95 went from 16.2 ms to 16.1 ms. This was a short lab test of pod charges only. Customer savings depend on their own usage, rates and credits.
+
+00:28   Bring one workload to a Verispan pilot.
