@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -284,6 +284,70 @@
       <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
     </div>
     </details>
+  </div>
+</section>
+
+<section class="block alt" id="readers" aria-labelledby="readers-title">
+  <div class="wrap">
+    <p class="eyebrow">Who it is for</p>
+    <h2 id="readers-title">One record, three readers</h2>
+    <p class="lead">The same record answers different questions for different people.</p>
+    <div class="aud">
+      <article class="c">
+        <h3>Platform engineers</h3>
+        <p class="sub">What was tested, and what rolls back.</p>
+        <ul>
+          <li>A peak-load test against your service targets before anyone approves.</li>
+          <li>Your pipeline approves. You keep the rollback.</li>
+          <li>The lab method, run log and limits are public.</li>
+        </ul>
+        <a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="c">
+        <h3>Finance and audit</h3>
+        <p class="sub">Evidence you can file. <span class="pill wait">… Hypothesis</span></p>
+        <ul>
+          <li>Who approved the change, what was checked, what the bill confirmed.</li>
+          <li>Before and after per successful order, with credits shown separately.</li>
+          <li>The same fields every time, in a published draft format.</li>
+        </ul>
+        <a class="textlink" href="record-format.html">See the record format <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="c">
+        <h3>Investors</h3>
+        <p class="sub">Stage and direction.</p>
+        <ul>
+          <li>Concept stage: tested in a lab on one GKE workload, no customers yet.</li>
+          <li>The expansion path and trust ladder below are labelled exploring.</li>
+          <li>Pricing is a hypothesis we are testing in interviews.</li>
+        </ul>
+        <a class="textlink" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20investor%20memo">Ask for the investor memo <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <div class="road" id="roadmap">
+      <h3>Where it could go</h3>
+      <p class="small"><b>Exploring, not built.</b> The pilot covers the first rungs only.</p>
+      <div class="road-grid">
+        <div>
+          <h4>Expansion path</h4>
+          <ol class="path">
+            <li><span class="pill ok">✓ Tested in lab</span><b>GKE rightsizing with a verified record.</b> One workload, pod compute.</li>
+            <li><span class="pill wait">… Exploring</span><b>Other cost changes.</b> For example Spot, commitments, scheduling and storage, each with the same approval and bill check.</li>
+            <li><span class="pill wait">… Exploring</span><b>Other clouds.</b> Using the FOCUS billing format where it carries what we need.</li>
+            <li><span class="pill wait">… Exploring</span><b>AI spend.</b> Cost per task and model choice, with the same record.</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Trust ladder</h4>
+          <ol class="path">
+            <li><span class="pill ok">✓ In the pilot</span><b>Read-only.</b> Assess and recommend. Nothing changes.</li>
+            <li><span class="pill ok">✓ Tested in lab</span><b>Approve each change.</b> Your team approves in its own pipeline and keeps rollback.</li>
+            <li><span class="pill wait">… Exploring</span><b>Opt-in automation for low-risk change types.</b> Only after a number of verified successes agreed with you, with rollback ready and a named owner.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

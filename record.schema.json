@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pgold30.github.io/verispan/record.schema.json",
+  "title": "Verified savings record (draft v0.1)",
+  "description": "Draft format for one cost change: what changed, what was checked, who approved, and what the bill confirmed. Not a standard. Not FOCUS-certified. Uses FOCUS column names where the meaning matches; custom fields use the x_ prefix.",
+  "type": "object",
+  "required": [
+    "recordVersion",
+    "recordId",
+    "change",
+    "windows",
+    "serviceChecks",
+    "approval",
+    "rollback",
+    "cost",
+    "financialState"
+  ],
+  "properties": {
+    "recordVersion": {
+      "type": "string"
+    },
+    "recordId": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "title",
+        "workload"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "workload": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "windows": {
+      "type": "object",
+      "required": [
+        "baseline",
+        "candidate"
+      ],
+      "properties": {
+        "convention": {
+          "type": "string"
+        },
+        "baseline": {
+          "$ref": "#/$defs/window"
+        },
+        "candidate": {
+          "$ref": "#/$defs/window"
+        }
+      }
+    },
+    "serviceChecks": {
+      "type": "object",
+      "required": [
+        "targets",
+        "verdict"
+      ],
+      "properties": {
+        "targets": {
+          "type": "object"
+        },
+        "result": {
+          "type": "object"
+        },
+        "verdict": {
+          "enum": [
+            "passed",
+            "held",
+            "failed"
+          ]
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "decision"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "pending"
+          ]
+        },
+        "approver": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "required": [
+        "trigger",
+        "owner"
+      ],
+      "properties": {
+        "trigger": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "BillingCurrency",
+        "x_CostBasis",
+        "baseline",
+        "candidate"
+      ],
+      "properties": {
+        "BillingCurrency": {
+          "type": "string"
+        },
+        "ChargeCategory": {
+          "type": "string"
+        },
+        "x_CostBasis": {
+          "enum": [
+            "before credits",
+            "after credits"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "candidate": {
+          "type": "number"
+        },
+        "changePercent": {
+          "type": "number"
+        },
+        "creditsShownSeparately": {
+          "type": "boolean"
+        }
+      }
+    },
+    "excluded": {
+      "type": "object"
+    },
+    "financialState": {
+      "enum": [
+        "billing pending",
+        "reconciled",
+        "reopened"
+      ]
+    },
+    "followUp": {
+      "type": "object",
+      "properties": {
+        "dayThirtyCheck": {
+          "enum": [
+            "pending",
+            "held",
+            "eroded"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "window": {
+      "type": "object",
+      "required": [
+        "ChargePeriodStart",
+        "ChargePeriodEnd"
+      ],
+      "properties": {
+        "ChargePeriodStart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ChargePeriodEnd": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

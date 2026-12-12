@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified savings record, draft v0.1 | Verispan</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Verified savings record, draft format">
+<meta property="og:description" content="A draft format for one cloud cost change: what changed, what was checked, who approved, and what the bill confirmed.">
+<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=32">
+<style>.codeblock{background:#14202B;color:#eef2f4;border-radius:12px;padding:18px 20px;overflow:auto;font:.84rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:520px}.codeblock:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.doc table code{font-size:.84rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#readers">Who it is for</a></li><li class="hide-sm"><a href="index.html#pilot">Pilot</a></li></ul></nav>
+</div></header>
+<main id="main" class="doc">
+  <p class="eyebrow">Open draft · v0.1</p>
+  <h1>The verified savings record</h1>
+  <p class="lead">One cost change, one record: what changed, what was checked, who approved it, and what the bill confirmed. This is our draft of the fields, published so finance, audit and engineering teams can react to it.</p>
+  <p class="note"><b>Status.</b> A draft from an early-stage concept, not a standard. It is not FOCUS-certified. It uses FOCUS v1.5 column names where the meaning matches, and the FOCUS <code>x_</code> prefix for custom fields. Feedback is welcome: <a href="mailto:loschi.pablo@gmail.com?subject=Verified%20savings%20record%20feedback">write to Pablo Loschi</a>.</p>
+
+  <h2>Why a record</h2>
+  <p>A saving is easy to claim and hard to defend. Months later, someone asks who approved the change, whether the service held at peak, and whether the bill agrees. A record keeps the answers with the number, in the same shape every time.</p>
+
+  <h2>The fields</h2>
+  <table>
+    <tr><th>Section</th><th>What it holds</th><th>Naming</th></tr>
+    <tr><td>change</td><td>Title, workload, the recommendation it came from, what was changed.</td><td>Custom</td></tr>
+    <tr><td>windows</td><td>Matched baseline and candidate periods of equal length, in UTC. Start is inclusive and end is exclusive.</td><td><code>ChargePeriodStart</code>, <code>ChargePeriodEnd</code></td></tr>
+    <tr><td>serviceChecks</td><td>The targets agreed up front (for example a p95 latency limit), the measured results including at peak, and a verdict: passed, held or failed.</td><td>Custom</td></tr>
+    <tr><td>approval</td><td>The decision, the named approver, the system that recorded it, and when.</td><td>Custom</td></tr>
+    <tr><td>rollback</td><td>What triggers a reversal, who owns it, and whether it was verified.</td><td>Custom</td></tr>
+    <tr><td>cost</td><td>Currency, category, the cost basis (before or after credits), baseline and candidate cost per unit of verified output, and the change.</td><td><code>BillingCurrency</code>, <code>ChargeCategory</code>; basis and amounts use <code>x_</code> names</td></tr>
+    <tr><td>excluded</td><td>Shared cluster charges and other tools' charges, listed beside the result and not counted in it.</td><td>Custom</td></tr>
+    <tr><td>financialState</td><td>billing pending, reconciled, or reopened.</td><td>Custom</td></tr>
+    <tr><td>followUp</td><td>A check some weeks later that the saving has lasted.</td><td>Custom</td></tr>
+  </table>
+
+  <h2>Where FOCUS fits, and where it does not</h2>
+  <ul>
+    <li><b>Same names.</b> The period, currency and category fields use FOCUS column names, so a finance team can join the record to its billing data.</li>
+    <li><b>Different cost.</b> In Google's FOCUS export, billed cost and effective cost already include credits. Our lab figures are before credits, with the after-credits figure beside them. So the record states its basis in <code>x_CostBasis</code> and does not put these figures in <code>BilledCost</code>.</li>
+    <li><b>Not certified.</b> The record describes a change and its evidence. It is not a billing dataset, so FOCUS conformance does not apply to it.</li>
+  </ul>
+
+  <h2>An illustrative record</h2>
+  <p>Built from the lab figures on this site. Windows, times, approver and the rollback trigger are placeholders. It is not customer data.</p>
+  <pre class="codeblock" tabindex="0" aria-label="Example verified savings record in JSON, scrollable">{
+  &quot;recordVersion&quot;: &quot;0.1-draft&quot;,
+  &quot;recordId&quot;: &quot;example-checkout-rightsizing-001&quot;,
+  &quot;note&quot;: &quot;Illustrative record. The cost and service figures come from the lab results shown on the Verispan site. Windows, times, approver and the rollback trigger are placeholders. Not customer data.&quot;,
+  &quot;change&quot;: {
+    &quot;title&quot;: &quot;Smaller checkout pods&quot;,
+    &quot;workload&quot;: &quot;checkout service (GKE)&quot;,
+    &quot;source&quot;: &quot;GKE sizing suggestion&quot;,
+    &quot;description&quot;: &quot;CPU request lowered from 250m to 150m&quot;
+  },
+  &quot;windows&quot;: {
+    &quot;convention&quot;: &quot;UTC, start inclusive, end exclusive, equal length&quot;,
+    &quot;baseline&quot;: {
+      &quot;ChargePeriodStart&quot;: &quot;2026-12-11T00:00:00Z&quot;,
+      &quot;ChargePeriodEnd&quot;: &quot;2026-12-11T01:00:00Z&quot;
+    },
+    &quot;candidate&quot;: {
+      &quot;ChargePeriodStart&quot;: &quot;2026-12-11T02:00:00Z&quot;,
+      &quot;ChargePeriodEnd&quot;: &quot;2026-12-11T03:00:00Z&quot;
+    }
+  },
+  &quot;serviceChecks&quot;: {
+    &quot;targets&quot;: {
+      &quot;p95LatencyMsMax&quot;: 350
+    },
+    &quot;result&quot;: {
+      &quot;worstP95MsBaseline&quot;: 62.6,
+      &quot;worstP95MsCandidate&quot;: 59.0,
+      &quot;outcomesStored&quot;: 67840,
+      &quot;outcomesExpected&quot;: 67840
+    },
+    &quot;verdict&quot;: &quot;passed&quot;
+  },
+  &quot;approval&quot;: {
+    &quot;decision&quot;: &quot;approved&quot;,
+    &quot;approver&quot;: &quot;named person in the customer&#x27;s own pipeline&quot;,
+    &quot;system&quot;: &quot;customer deployment pipeline&quot;,
+    &quot;recordedAt&quot;: &quot;2026-12-11T01:30:00Z&quot;
+  },
+  &quot;rollback&quot;: {
+    &quot;trigger&quot;: &quot;p95 above target for 5 minutes&quot;,
+    &quot;owner&quot;: &quot;workload owner&quot;,
+    &quot;verified&quot;: true
+  },
+  &quot;cost&quot;: {
+    &quot;BillingCurrency&quot;: &quot;USD&quot;,
+    &quot;ChargeCategory&quot;: &quot;Usage&quot;,
+    &quot;x_CostBasis&quot;: &quot;before credits&quot;,
+    &quot;unit&quot;: &quot;per 1,000 verified orders&quot;,
+    &quot;baseline&quot;: 0.00685,
+    &quot;candidate&quot;: 0.00529,
+    &quot;changePercent&quot;: -22.7,
+    &quot;creditsShownSeparately&quot;: true,
+    &quot;rounding&quot;: &quot;Unit costs are rounded to 5 decimals; changePercent is computed from the unrounded billed values.&quot;
+  },
+  &quot;excluded&quot;: {
+    &quot;sharedClusterCharges&quot;: &quot;reported separately&quot;,
+    &quot;otherToolCharges&quot;: &quot;listed beside the result, not counted&quot;
+  },
+  &quot;financialState&quot;: &quot;reconciled&quot;,
+  &quot;followUp&quot;: {
+    &quot;dayThirtyCheck&quot;: &quot;pending&quot;
+  }
+}</pre>
+  <p><a href="record-example.json">Download the example</a> · <a href="record.schema.json">Download the draft JSON Schema</a></p>
+
+  <h2>What we want to learn</h2>
+  <ul>
+    <li>Which fields would finance and audit teams actually ask for, and which are missing?</li>
+    <li>Does a record like this belong in a change ticket, a pull request or a ledger?</li>
+    <li>How long should it be kept, and who needs to sign it?</li>
+  </ul>
+
+  <p style="margin-top:2.5em"><a class="btn ghost" href="index.html#readers">← Back to the site</a></p>
+</main>
+<footer class="site"><div class="wrap"><span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span><span>Customer results remain to be validated.</span></div></footer>
+</body></html>

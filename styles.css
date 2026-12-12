@@ -432,3 +432,21 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
 #lab-detail .calc{margin-top:28px}
 #lab-detail .more-lab{margin-top:28px}
 #partners{border-top:1px solid var(--line)}
+
+/* readers and roadmap */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.aud .c{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.aud h3{font-size:1.15rem;margin-bottom:.2em}
+.aud .sub{font-weight:650;color:var(--ink);margin:.1em 0 .6em;font-size:.97rem}
+.aud ul{margin:0 0 18px;padding-left:1.1em;font-size:.94rem;color:var(--ink-2)}
+.aud li{margin:.35em 0}
+.aud .textlink{margin-top:auto}
+.road{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.road h3{font-family:var(--serif);font-size:1.5rem}
+.road-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.road h4{font-size:1rem;margin:0 0 .6em}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.path li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;color:var(--ink-2)}
+.path li .pill{display:inline-block;margin:0 0 6px}
+.path li b{display:block;color:var(--ink);margin-bottom:2px}
+@media (max-width:900px){.aud{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}}

@@ -1,0 +1,64 @@
+{
+  "recordVersion": "0.1-draft",
+  "recordId": "example-checkout-rightsizing-001",
+  "note": "Illustrative record. The cost and service figures come from the lab results shown on the Verispan site. Windows, times, approver and the rollback trigger are placeholders. Not customer data.",
+  "change": {
+    "title": "Smaller checkout pods",
+    "workload": "checkout service (GKE)",
+    "source": "GKE sizing suggestion",
+    "description": "CPU request lowered from 250m to 150m"
+  },
+  "windows": {
+    "convention": "UTC, start inclusive, end exclusive, equal length",
+    "baseline": {
+      "ChargePeriodStart": "2026-12-11T00:00:00Z",
+      "ChargePeriodEnd": "2026-12-11T01:00:00Z"
+    },
+    "candidate": {
+      "ChargePeriodStart": "2026-12-11T02:00:00Z",
+      "ChargePeriodEnd": "2026-12-11T03:00:00Z"
+    }
+  },
+  "serviceChecks": {
+    "targets": {
+      "p95LatencyMsMax": 350
+    },
+    "result": {
+      "worstP95MsBaseline": 62.6,
+      "worstP95MsCandidate": 59.0,
+      "outcomesStored": 67840,
+      "outcomesExpected": 67840
+    },
+    "verdict": "passed"
+  },
+  "approval": {
+    "decision": "approved",
+    "approver": "named person in the customer's own pipeline",
+    "system": "customer deployment pipeline",
+    "recordedAt": "2026-12-11T01:30:00Z"
+  },
+  "rollback": {
+    "trigger": "p95 above target for 5 minutes",
+    "owner": "workload owner",
+    "verified": true
+  },
+  "cost": {
+    "BillingCurrency": "USD",
+    "ChargeCategory": "Usage",
+    "x_CostBasis": "before credits",
+    "unit": "per 1,000 verified orders",
+    "baseline": 0.00685,
+    "candidate": 0.00529,
+    "changePercent": -22.7,
+    "creditsShownSeparately": true,
+    "rounding": "Unit costs are rounded to 5 decimals; changePercent is computed from the unrounded billed values."
+  },
+  "excluded": {
+    "sharedClusterCharges": "reported separately",
+    "otherToolCharges": "listed beside the result, not counted"
+  },
+  "financialState": "reconciled",
+  "followUp": {
+    "dayThirtyCheck": "pending"
+  }
+}
