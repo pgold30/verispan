@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,11 +190,7 @@
     <p class="eyebrow">Benchmark</p>
     <h2 id="bench-title">What we tested before talking to customers</h2>
     <p><span class="lab-badge"><img src="logo.svg" width="16" height="16" alt=""> Controlled Google Cloud lab</span></p>
-    <div id="matched-test" class="matched-note">
-      <h3>What the 79.24% measures</h3>
-      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
-      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test below used a different configuration.</p>
-    </div>
+
     <div class="stats">
       <div class="stat"><span class="tag">Lab scale</span><div class="v">240,150</div><div class="l">synthetic checkouts verified in the database</div><p class="s">Across the lab experiments and the rollback check.</p></div>
       <div class="stat"><span class="tag">Modeled</span><div class="v">22.5%</div><div class="l">lower modeled pod compute cost per 1,000 orders</div><p class="s">Rightsizing experiment. A modeled figure from measured usage.</p></div>
@@ -235,6 +231,21 @@
 
     <p class="more"><a class="textlink" href="method.html">How the lab was run: protocol, gates and run log <span aria-hidden="true">→</span></a></p>
 
+
+
+  </div>
+</section>
+
+<section class="block" id="lab-detail" aria-labelledby="labdetail-title">
+  <div class="wrap">
+    <p class="eyebrow">Lab detail</p>
+    <h2 id="labdetail-title">What the lab numbers mean</h2>
+    <p class="lead">How the 79.24% was measured, what a 22.5% reduction would look like at your scale, and the two other lab tests.</p>
+    <div id="matched-test" class="matched-note">
+      <h3>What the 79.24% measures</h3>
+      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
+      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test below used a different configuration.</p>
+    </div>
     <div class="calc" aria-labelledby="calc-title">
       <div>
         <p class="eyebrow" style="margin-bottom:.4em">For finance readers</p>
