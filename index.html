@@ -7,7 +7,7 @@
 <meta name="description" content="A read-only-first pilot for one GKE workload. Bring a Google Cloud cost recommendation and get the service checks, approval record and billed cost comparison in one place.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Verispan | Google Cloud recommends. Verispan verifies.">
-<meta property="og:description" content="Bring one Google Cloud cost recommendation. Get a decision your platform team can approve and a cost comparison finance can verify.">
+<meta property="og:description" content="Test a Google Cloud change under peak traffic, agree when to roll back and verify savings against your bill.">
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -41,14 +41,14 @@
       <p class="eyebrow">Google Kubernetes Engine · Design partner pilot</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
       <p class="hero-diff">Is it worth doing? Is it safe? Did you actually save?</p>
-      <p class="lead">Bring one cloud cost recommendation. We test it under peak traffic, agree when to roll back and check the cost per successful order against your bill.</p>
+      <p class="lead"><strong>Protect checkout during a rush. Prove the savings on your bill.</strong> We test one change against your service targets before you approve it. After rollout, we check what you paid per successful order, including discounts and credits.</p>
       <div class="ctas">
         <a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%2015-minute%20conversation&body=Hi%20Pablo%2C%0A%0AA%20few%20details%20so%20we%20can%20make%20the%2015%20minutes%20useful%3A%0A%0A1.%20My%20role%3A%0A2.%20Our%20cloud%20and%20Kubernetes%20setup%20%28for%20example%20GKE%2C%20number%20of%20clusters%29%3A%0A3.%20Rough%20monthly%20cloud%20spend%20%28under%20%2450k%20%2F%20%2450k-%24250k%20%2F%20over%20%24250k%29%3A%0A4.%20Best%20days%20and%20times%20for%20a%2015-minute%20call%20%28with%20time%20zone%29%3A%0A">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
-        <a class="textlink" href="#pilot-example">See a sample decision →</a>
+        <a class="textlink" href="#pilot-example">See the safety and savings checks →</a>
       </div>
     </div>
     <figure class="pitch">
-      <video controls playsinline preload="none" width="1280" height="720" poster="verispan-poster.jpg" aria-label="Verispan in 33 seconds. Silent video with on-screen text.">
+      <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-poster.jpg" aria-label="Verispan in 33 seconds. Silent video with on-screen text.">
         <source src="verispan-pilot.mp4" type="video/mp4">
         <a href="verispan-pilot.mp4">Watch the pilot video</a>
       </video>
@@ -118,8 +118,8 @@
   <div class="wrap">
     <div class="fits" id="fits">
       <p class="eyebrow">How it differs</p>
-      <h2 id="fits-title">Other tools find it or ship it. Verispan keeps the evidence.</h2>
-      <p class="lead" style="max-width:62ch">We do not replace your recommendations or your rollout tools. We add the missing piece between them: one record that shows the change was safe, who approved it and what it did to the bill.</p>
+      <h2 id="fits-title">One decision for engineering and finance.</h2>
+      <p class="lead" style="max-width:62ch">Engineering sees how the change performed under load and when to roll it back. Finance sees how much of the cost change came from usage, prices or credits. Both teams review the same record.</p>
       <div class="tablewrap" role="region" aria-label="Comparison of named tools" tabindex="0">
         <table class="cmp">
           <caption class="vh">How named tools cover the steps of one cost change, from public documentation</caption>
@@ -467,6 +467,29 @@
     new IntersectionObserver(function(e){ seen[p[0]]=e[0].isIntersecting; update(); }).observe(el);
   });
   seen.hero=true; update();
+})();
+</script>
+<script>
+(function startPilotFilm() {
+  const film = document.getElementById('pilot-film');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || navigator.connection?.saveData) return;
+  function start() {
+    if (motion.matches || film.played.length || !film.paused) return;
+    film.muted = true;
+    film.play().catch(() => { /* Browser policy can require the visible play control. */ });
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
+        observer.disconnect();
+        start();
+      }
+    }, {threshold: 0.5});
+    observer.observe(film);
+  } else {
+    start();
+  }
 })();
 </script>
 </body>
