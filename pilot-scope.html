@@ -7,7 +7,7 @@
 <meta property="og:description" content="An early-stage concept for a supervised, verified cloud cost pilot on one Kubernetes workload on Google Cloud.">
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=26">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,6 +50,7 @@
     <tr><th>Criterion</th><th>What we agree</th></tr>
     <tr><td>Cost baseline</td><td>Which costs count, the unit (for example cost per 1,000 orders) and the measurement period.</td></tr>
     <tr><td>Cost measure and credits</td><td>We report usage cost of the workload's pods before credits, and show the after-credits figure beside it. Credits such as committed use discounts or promotions can offset usage, so the two savings can differ. Both are shown, and we agree which one counts.</td></tr>
+    <tr><td>Other tool charges</td><td>Charges from other tools that scale with nodes or pods, such as per-host monitoring, are listed beside the result and not counted in the saving.</td></tr>
     <tr><td>Measurement period</td><td>Matched windows of equal length in UTC, agreed before the change is deployed.</td></tr>
     <tr><td>Service targets</td><td>Latency (for example a p95 limit) and error limits the change must hold, including at peak.</td></tr>
     <tr><td>Rollback conditions</td><td>What triggers a reversal, how quickly, and who decides.</td></tr>

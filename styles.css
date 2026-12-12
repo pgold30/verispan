@@ -409,3 +409,12 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
 #prototype .record{max-width:720px;margin-bottom:26px!important}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:30px}.hero h1{font-size:clamp(2.1rem,7vw,3.5rem)}}
 @media(max-width:650px){.proof-strip{grid-template-columns:1fr;gap:14px;margin-top:24px}.hero .ctas{margin-bottom:0}.hero h1{overflow-wrap:anywhere}}
+
+/* alignment pass */
+.after{max-width:none;margin:36px 0 0;padding:14px 18px;border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;background:color-mix(in srgb,var(--teal) 7%,transparent)}
+.faq-head h2{margin-bottom:.4em}
+@media (min-width:900px){
+  .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+  .faq-head{position:sticky;top:110px}
+}
+@media (max-width:899px){.faq-head{margin-bottom:12px}}
