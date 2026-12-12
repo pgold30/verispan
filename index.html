@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -117,32 +117,42 @@
 <section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
     <div class="fits" id="fits">
-      <p class="eyebrow">How it differs</p>
-      <h2 id="fits-title">One decision for engineering and finance.</h2>
-      <p class="lead" style="max-width:62ch">Engineering sees how the change performed under load and when to roll it back. Finance sees how much of the cost change came from usage, prices or credits. Both teams review the same record.</p>
-      <div class="tablewrap" role="region" aria-label="Comparison of named tools" tabindex="0">
+      <p class="eyebrow">Compare approaches</p>
+      <h2 id="fits-title">Can we change it safely? Did we save?</h2>
+      <p class="lead">Verispan connects the service test, approval and bill for one GKE change.</p>
+      <div class="tablewrap">
         <table class="cmp">
-          <caption class="vh">How named tools cover the steps of one cost change, from public documentation</caption>
-          <thead><tr><th scope="col">Approach</th><th scope="col">Finds the opportunity</th><th scope="col">Tests it on your service targets</th><th scope="col">Named approval and rollback on record</th><th scope="col">Saving checked against billed cost, per change</th></tr></thead>
+          <caption class="vh">Examples of what each tool helps you do and the evidence it provides</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Use it to</th><th scope="col">What you get</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Google GKE recommendations<small>With FinOps Hub</small></th><td data-label="Finds the opportunity" class="y"><b>● Yes</b></td><td data-label="Tests it on your service targets" class="n">○ Not the goal</td><td data-label="Named approval and rollback on record" class="n">○ Applying is a manual edit</td><td data-label="Saving checked against billed cost, per change" class="p">◐ Estimate, shown before credits and discounts</td></tr>
-            <tr><th scope="row">Google Cloud Deploy<small>Delivery pipeline</small></th><td data-label="Finds the opportunity" class="n">○ No</td><td data-label="Tests it on your service targets" class="y"><b>● Yes</b>, verification step</td><td data-label="Named approval and rollback on record" class="y"><b>● Yes</b></td><td data-label="Saving checked against billed cost, per change" class="n">○ Not a cost tool</td></tr>
-            <tr><th scope="row">Cast AI<small>Automation platform</small></th><td data-label="Finds the opportunity" class="y"><b>● Yes</b></td><td data-label="Tests it on your service targets" class="u">? Not found in the docs we read</td><td data-label="Named approval and rollback on record" class="p">◐ Recommend-only mode documented; approval and rollback not found</td><td data-label="Saving checked against billed cost, per change" class="p">◐ Projected versus actual cluster cost; invoice check not described</td></tr>
-            <tr><th scope="row">PerfectScale<small>Automation platform</small></th><td data-label="Finds the opportunity" class="y"><b>● Yes</b>: adjusts workload sizes automatically</td><td data-label="Tests it on your service targets" class="u">? Not found in the docs we read</td><td data-label="Named approval and rollback on record" class="p">◐ Audit log of automated actions; approval and rollback not found</td><td data-label="Saving checked against billed cost, per change" class="u">? Not found in the docs we read</td></tr>
-            <tr class="us"><th scope="row">Verispan pilot<small>Concept, lab-tested</small></th><td data-label="Finds the opportunity" class="p">◐ Uses the tools above</td><td data-label="Tests it on your service targets" class="y"><b>● Yes</b>, your targets</td><td data-label="Named approval and rollback on record" class="y"><b>● Yes</b>, in your pipeline</td><td data-label="Saving checked against billed cost, per change" class="y"><b>● Yes</b>, matched billed cost, lab only so far</td></tr>
+            <tr class="us">
+              <th scope="row">Verispan <span>Lab pilot</span></th>
+              <td>Test a change and verify savings</td>
+              <td>Peak-load results, approval, rollback plan and billed cost per order</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/optimize-cluster-utilization">Google GKE</a></th>
+              <td>Find excess capacity</td><td>Cluster sizing recommendations</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://docs.cloud.google.com/deploy/docs/deploy-policy">Google Cloud Deploy</a></th>
+              <td>Control releases</td><td>Deployment policies and rollback controls</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://docs.cast.ai/docs/savings-baseline">CAST AI</a></th>
+              <td>Track cluster savings</td><td>Projected versus actual cluster costs</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://docs.perfectscale.io/api/public-api">PerfectScale</a></th>
+              <td>Automate workload sizing</td><td>Audit log of automated changes</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p class="small">Based on public documentation read in December 2026. “Not found” means we did not find it in the docs we read, which is not proof it does not exist. We have not tested these products, and other tools are not yet reviewed. Our own result comes from a controlled lab, not a customer. If anything here is out of date, <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%20comparison%20correction">tell us</a> and we will fix it.</p>
-      <div class="fits-grid">
-        <div class="card"><h4>You keep your tools</h4><p>Bring a recommendation you already have. Nothing to replace and nothing deployed without your approval.</p></div>
-        <div class="card"><h4>Two verdicts, kept apart</h4><p>A change can be safe to approve and still have no proven saving. The record shows the service verdict and the financial verdict separately.</p></div>
-        <div class="card"><h4>Evidence finance can reuse</h4><p>The cost scope, what was excluded and what is still pending are in the record, ready for a budget review.</p></div>
+      <div class="compare-footer">
+        <p class="small">Selected examples from vendor docs and our GKE lab.</p>
+        <a class="textlink" href="#pilot-example">See a Verispan decision record →</a>
       </div>
-      <p class="honest"><b>Where we are not the right fit:</b> if you want fully autonomous rightsizing running continuously today, other tools are further along. Verispan is for teams that hold changes back until they can be shown safe and paid back.</p>
-
-      <p class="survey"><b>Why evidence first.</b> In a March 2026 survey of 321 Kubernetes practitioners, 39% said recommended CPU or memory reductions are applied after review and 27% said they are applied automatically within guardrails. Asked what would raise their trust in automation, 48% named visibility, 25% guardrails and 23% rollback (open-text answers, coded into themes). The survey was commissioned by CloudBolt, which sells rightsizing software. <a href="https://www.cloudbolt.io/industry-research/cii-kubernetes-automation-trust-gap/" target="_blank" rel="noreferrer">Source: CloudBolt research report, March 2026 ↗</a></p>
-
     </div>
   </div>
 </section>
