@@ -701,3 +701,23 @@ a[href="#lab-detail"],a[href="pilot-example.txt"]{display:inline-block;padding:1
 @media(min-width:981px){.team-grid .creds{min-height:172px}}
 .crumbs a{display:inline-block;padding:14px 0 12px}
 @media(max-width:900px){.toc a{padding:11px 14px}}
+
+/* v47: home teasers */
+.dm-teaser{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.dm-teaser>*{min-width:0}
+.mini-record{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 20px 40px -32px rgba(20,32,43,.5)}
+.mini-title{font-family:var(--serif);font-size:1.25rem;line-height:1.25;margin:0 0 6px}
+.mini-title .pill{margin-left:8px;vertical-align:middle}
+.mini-record dl{margin:10px 0 6px}
+.mini-record dl>div{display:grid;grid-template-columns:130px 1fr;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line);font-size:.96rem}
+.mini-record dt{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);padding-top:3px}
+.mini-record dd{margin:0;color:var(--ink-2)}
+.team-compact{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 6px}
+.team-compact .lead-person{margin:0;align-items:flex-start}
+.team-compact .portrait{width:72px;height:72px}
+.team-compact h3{font-size:1.05rem;margin:0 0 4px}
+.team-compact p{margin:0;font-size:.95rem}
+@media(max-width:900px){.dm-teaser,.team-compact{grid-template-columns:1fr;gap:26px}}
+@media(max-width:640px){.mini-record dl>div{grid-template-columns:1fr}}
+.mini-title{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
+.mini-title .pill{margin-left:0}

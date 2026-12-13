@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
           <p><strong>Rolled back.</strong> Google Cloud Deploy restored the previous release. No lost or duplicate orders across the three checks.</p>
         </div>
       </div>
-      <a href="#lab-detail">Test scope and billing notes →</a>
+      <a href="lab.html#matched-test">Test scope and billing notes →</a>
     </div>
   </div>
 </section>
@@ -115,84 +115,22 @@
 </section>
 
 <section class="block" id="pilot-example" aria-labelledby="memory-title">
-  <div class="wrap" id="different">
-    <div class="dm-head">
-      <p class="eyebrow" id="prototype">Decision memory · Prototype</p>
+  <div class="wrap dm-teaser">
+    <div>
+      <p class="eyebrow">Decision memory · Prototype</p>
       <h2 id="memory-title">Every cloud decision makes the next one better.</h2>
       <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
+      <div class="ctas"><a class="btn primary" href="decision-memory.html">Explore a decision record <span aria-hidden="true">→</span></a></div>
     </div>
-    <div class="drec" id="readers" data-lens="all">
-      <div class="drec-bar" hidden>
-        <div class="dseg" role="group" aria-label="Choose a decision">
-          <button type="button" data-pick="autoscale" aria-pressed="true">Autoscaling</button>
-          <button type="button" data-pick="resize" aria-pressed="false">Smaller pods</button>
-          <button type="button" data-pick="rollback" aria-pressed="false">Rollback drill</button>
-          <button type="button" data-pick="prevent" aria-pressed="false">Not worth it yet</button>
-        </div>
-        <div class="dseg" role="group" aria-label="Choose a view">
-          <button type="button" data-lens-btn="all" aria-pressed="true">Both teams</button>
-          <button type="button" data-lens-btn="eng" aria-pressed="false">Engineering</button>
-          <button type="button" data-lens-btn="fin" aria-pressed="false">Finance</button>
-        </div>
-      </div>
-      <div class="drec-body" aria-live="polite">
-      <div class="drec-panel" data-panel="autoscale">
-        <div class="drec-title"><h3>Turn on autoscaling for checkout</h3><span class="chip ink">Previously evaluated</span><span class="chip line">Lab result · prototype</span></div>
-        <dl>
-          <div data-l="all"><dt>Last time</dt><dd>Deferred. Keep the fixed setup for now.</dd></div>
-          <div data-l="eng"><dt>Service checks</dt><dd>Both setups passed. 4,170 orders were verified in each.</dd></div>
-          <div data-l="fin"><dt>Expected benefit</dt><dd>2.7% lower estimated pod compute in a five-minute test.</dd></div>
-          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
-          <div data-l="fin"><dt>Financial verification</dt><dd>Not verified. A short-test estimate with no billed comparison yet.</dd></div>
-          <div data-l="all"><dt>Decision and reason</dt><dd>Keep the fixed setup. The estimated return is limited.</dd></div>
-          <div data-l="all"><dt>Reassess when</dt><dd>After a longer quiet-period test, or when quiet hours grow.</dd></div>
-        </dl>
-      </div>
-      <div class="drec-panel" data-panel="resize" hidden>
-        <div class="drec-title"><h3>Resize checkout pods smaller</h3><span class="chip">Eligible for approval review</span><span class="chip line">Lab result · prototype</span></div>
-        <dl>
-          <div data-l="all"><dt>Last time</dt><dd>First evaluation.</dd></div>
-          <div data-l="eng"><dt>Service checks</dt><dd>All 67,840 orders were stored in each setup. Worst p95 improved from 62.6 to 59.0 ms.</dd></div>
-          <div data-l="fin"><dt>Expected benefit</dt><dd>22.5% lower modeled pod compute cost per 1,000 orders.</dd></div>
-          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
-          <div data-l="fin"><dt>Financial verification</dt><dd>About 22.7% lower billed pod compute per 1,000 orders, before credits. Checkout pods only.</dd></div>
-          <div data-l="all"><dt>Decision and reason</dt><dd>Eligible for review. It passed every lab check.</dd></div>
-          <div data-l="all"><dt>Reassess when</dt><dd>After a full traffic cycle, and against your own rates and credits.</dd></div>
-        </dl>
-      </div>
-      <div class="drec-panel" data-panel="rollback" hidden>
-        <div class="drec-title"><h3>Release a new checkout version</h3><span class="chip amber">Rolled back</span><span class="chip line">Lab result · prototype</span></div>
-        <dl>
-          <div data-l="all"><dt>Last time</dt><dd>First evaluation. The version was deliberately slow, to test the safety net.</dd></div>
-          <div data-l="eng"><dt>Service checks</dt><dd>p95 531.7 ms against a 350 ms limit: failed. After rollback, 32.3 ms: passed. No lost or duplicate orders.</dd></div>
-          <div data-l="fin"><dt>Expected benefit</dt><dd>No saving expected. This tested the rollback, not a cost change.</dd></div>
-          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
-          <div data-l="fin"><dt>Financial verification</dt><dd>Nothing to verify. No saving is claimed.</dd></div>
-          <div data-l="all"><dt>Decision and reason</dt><dd>Rolled back. Cloud Deploy restored the previous release.</dd></div>
-          <div data-l="all"><dt>Reassess when</dt><dd>After the cause of the delay is fixed and the check passes again.</dd></div>
-        </dl>
-      </div>
-      <div class="drec-panel" data-panel="prevent" hidden>
-        <div class="drec-title"><h3>Chase a 5% saving on $10,000 a month</h3><span class="chip amber">Not worth it yet</span><span class="chip line">Illustrative example</span></div>
-        <dl>
-          <div data-l="all"><dt>Last time</dt><dd>First evaluation.</dd></div>
-          <div data-l="eng"><dt>Service checks</dt><dd>Not run. The decision came before any testing.</dd></div>
-          <div data-l="fin"><dt>Expected benefit</dt><dd>$6,000 a year (5% of $10,000, over 12 months).</dd></div>
-          <div data-l="all"><dt>Implementation effort</dt><dd>$8,000 of engineering work.</dd></div>
-          <div data-l="fin"><dt>Financial verification</dt><dd>No saving counted. Avoided work is not a realized saving. First-year net: −$2,000.</dd></div>
-          <div data-l="all"><dt>Decision and reason</dt><dd>Keep the current configuration for now. The work costs more than the first year returns.</dd></div>
-          <div data-l="all"><dt>Reassess when</dt><dd>Eligible spend passes about $13,400 a month (break-even is $13,334), or the work gets cheaper.</dd></div>
-        </dl>
-      </div>
-      </div>
-      <p class="drec-note">Sample records. Three come from a controlled GKE lab with synthetic orders, the fourth is an illustrative example. No customer has used this yet.</p>
+    <div class="mini-record" role="group" aria-label="Sample decision record">
+      <p class="mini-title">Turn on autoscaling for checkout <span class="pill ink">Previously evaluated</span></p>
+      <dl>
+        <div><dt>Last time</dt><dd>Deferred. Keep the fixed setup for now.</dd></div>
+        <div><dt>Expected benefit</dt><dd>2.7% lower estimated pod compute in a five-minute test.</dd></div>
+        <div><dt>Reassess when</dt><dd>After a longer quiet-period test, or when quiet hours grow.</dd></div>
+      </dl>
+      <p class="small">Sample record from a controlled GKE lab. No customer has used it.</p>
     </div>
-    <div class="dm-points">
-      <div><h3>Engineering stops repeating work</h3><p>See what was tested, what failed and which evidence would change the answer before starting again.</p></div>
-      <div><h3>Finance keeps the evidence</h3><p>Expected and verified savings stay side by side, with the effort and the uncertainty still attached.</p></div>
-      <div><h3>Everyone sees when to reconsider</h3><p>Each record says what would reopen the decision, so a deferred idea can return at the right time.</p></div>
-    </div>
-    <p style="margin-top:26px"><a class="textlink" href="record-format.html">Explore the record format →</a></p>
   </div>
 </section>
 
@@ -202,14 +140,7 @@
       <p class="eyebrow">Compare approaches</p>
       <h2 id="fits-title">One record for engineering and finance</h2>
       <p class="lead">Keep FinOps Hub, Cloud Monitoring, Cloud Deploy and your billing export. Verispan connects what they each show into one decision your engineering and finance teams can both read.</p>
-      <div class="layers">
-        <div><h3>Prioritize by return</h3><p>Weigh the saving against the work before anyone starts.</p></div>
-        <div><h3>Implement safely</h3><p>Test against your service limits. Agree who approves and when to roll back.</p></div>
-        <div><h3>Find an alternative</h3><p>When a change fails, record why and what to try instead.</p></div>
-        <div><h3>Attribute the saving</h3><p>Compare billed cost per order at similar demand. Credits and discounts stay separate.</p></div>
-        <div><h3>Remember the decision</h3><p>Keep what worked, what failed and when to reconsider.</p></div>
-        <div><h3>Share accountability</h3><p>One record for engineering and finance, with estimates kept apart from verified results.</p></div>
-      </div>
+      
       <div class="tablewrap">
         <table class="cmp" aria-describedby="compare-note">
           <caption class="vh">Does the linked documentation show all three checks in one record?</caption>
@@ -225,23 +156,9 @@
       </div>
       <div class="compare-footer">
         <p class="small" id="compare-note">* No matching record found in the linked docs. Other features may be available.</p>
-        <a class="textlink" href="record-format.html">See the Verispan record →</a>
+        <a class="textlink" href="compare.html">See what Verispan adds on top of your Google tools →</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="block" id="lab-detail" aria-labelledby="labdetail-title">
-  <div class="wrap">
-    <p class="eyebrow">Lab detail</p>
-    <h2 id="labdetail-title">What the lab numbers mean</h2>
-    <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
-    <div class="layers">
-      <div><h3>What the 79.24% measures</h3><p>A short, separate test of billed pod charges, with the arithmetic and the credit caveat.</p><a class="textlink" href="lab.html#matched-test">Read the explanation →</a></div>
-      <div><h3>Will the change pay for itself?</h3><p>Try a payback calculator with a fictional example. Inputs stay in your browser.</p><a class="textlink" href="lab.html#payback">Open the calculator →</a></div>
-      <div><h3>More lab results</h3><p>Routing and sizing experiments, each a separate run with its own scope.</p><a class="textlink" href="lab.html#more-lab">See the experiments →</a></div>
-    </div>
-    <p class="small" style="margin-top:18px">The p95 time is how long it took 95% of requests to finish. The rollback drill used a deliberate delay. <a href="method.html">Read the test method →</a></p>
   </div>
 </section>
 
@@ -301,63 +218,25 @@
       <div><b>Financial modeling</b><span>A baseline both teams accept, in cost per unit of work</span></div>
       <div><b>Security and change governance</b><span>Read-only first, approval and rollback agreed up front</span></div>
     </div>
-    <p class="small">A saving counts only when all three agree and the bill confirms it.</p>
-    <div class="team-grid">
-      <div class="person">
+    <div class="team-compact">
       <div class="lead-person">
-        <img class="portrait" src="pablo-loschi.jpg" width="96" height="96" alt="Portrait of Pablo Loschi">
-        <div>
-          <h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
-          <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle, with 15+ years in infrastructure. At Verve he delivered the C4 migration documented in a Google Cloud case study (37% performance gain) and works on compute commitments and FinOps reporting. Before that he led SumUp's observability team and built Kubernetes cost allocation. Featured at Google Cloud Next 2025.</p>
-          <ul class="proof-links" aria-label="Public work by Pablo Loschi">
-            <li><a href="https://cloud.google.com/blog/products/infrastructure/how-verve-achieves-37-percent-performance-gains-with-new-gke-features-and-c4-deliver">Google Cloud case study: 37% performance gain with C4 and GKE <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.youtube.com/watch?v=cF-9mGsnLig">Intel Business interview at Google Cloud Next 2025 <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.linkedin.com/in/pabloloschi/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
+        <img class="portrait" src="pablo-loschi.jpg" width="72" height="72" alt="Portrait of Pablo Loschi" loading="lazy">
+        <div><h3>Pablo Loschi <span class="small" style="font-weight:500">· cloud architecture and FinOps</span></h3>
+        <p>Principal Systems Engineer running Kubernetes platforms on Google Cloud, AWS and Oracle. At Verve he delivered the C4 migration documented in a Google Cloud case study. FinOps Certified Engineer.</p></div>
       </div>
-      <div class="creds" aria-labelledby="creds-title">
-        <h3 id="creds-title">Pablo's certifications</h3>
-        <ul>
-          <li><a href="https://www.credly.com/badges/6d7cf780-6170-4130-b62e-d3fec748eb4a/public_url" title="FinOps Certified Engineer"><img src="badges/finops-engineer.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps Engineer</span><span class="sr">FinOps Certified Engineer, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/5ff87fd1-28f9-4256-9211-4e0400a76f51/public_url" title="FinOps Certified FOCUS Analyst"><img src="badges/finops-focus.png" width="64" height="64" loading="lazy" alt=""><span class="cap">FinOps FOCUS Analyst</span><span class="sr">FinOps Certified FOCUS Analyst, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/5f438133-c7e7-4e0d-9075-b1c1a9168875/public_url" title="Google Cloud Professional Cloud Architect"><img src="badges/gcp-pca.png" width="64" height="64" loading="lazy" alt=""><span class="cap">Cloud Architect</span><span class="sr">Google Cloud Professional Cloud Architect, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/e8b6aea3-3f3a-4bd6-bb40-a81b995816f7/public_url" title="Certified Kubernetes Administrator"><img src="badges/cka.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CKA <span class="exp">Expired</span></span><span class="sr">Certified Kubernetes Administrator, opens the Credly verification page</span></a></li>
-        </ul>
-      </div>
-      </div>
-      <div class="person">
       <div class="lead-person">
-        <img class="portrait" src="hiromi-nakatani.jpg" width="96" height="96" alt="Portrait of Hiromi Nakatani">
-        <div>
-          <h3>Hiromi Nakatani <span class="small" style="font-weight:500">· security and change governance</span></h3>
-          <p>Founder of Axis International Corp., a consulting and training firm in Tokyo. Over 25 years in IT consulting, architecture, project management and system auditing, including roles at SoftBank, Verizon and Accenture. He brings the audit and change-control discipline behind Verispan's approval and rollback records. Certified trainer for PMI, ISC2, CompTIA and PeopleCert, and author of books on project management and AI.</p>
-          <ul class="proof-links" aria-label="Public profile of Hiromi Nakatani">
-            <li><a href="https://www.linkedin.com/in/hirominakatani/">LinkedIn profile <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="creds" aria-labelledby="creds-title-hn">
-        <h3 id="creds-title-hn">Hiromi's certifications</h3>
-        <ul>
-          <li><a href="https://www.credly.com/badges/f7ba32c5-d146-4274-afc3-cc08f877396c/public_url" title="ISC2 Certified Information Systems Security Professional"><img src="badges/hn-cissp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISSP</span><span class="sr">ISC2 Certified Information Systems Security Professional, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/6850bb5f-7839-4fbe-a5d5-c391f62ad27a/public_url" title="ISACA Certified Information Systems Auditor"><img src="badges/hn-cisa.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISA</span><span class="sr">ISACA Certified Information Systems Auditor, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/591d1846-2254-401b-8b7c-6359321c2945/public_url" title="ISACA Certified Information Security Manager"><img src="badges/hn-cism.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CISM</span><span class="sr">ISACA Certified Information Security Manager, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/ccf9d267-15ec-430a-b3ca-11c7e53ace68/public_url" title="PMI Project Management Professional"><img src="badges/hn-pmp.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMP</span><span class="sr">PMI Project Management Professional, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/55414728-0491-42db-a221-5bb4ad24563c/public_url" title="ISACA Certified Data Privacy Solutions Engineer"><img src="badges/hn-cdpse.png" width="64" height="64" loading="lazy" alt=""><span class="cap">CDPSE</span><span class="sr">ISACA Certified Data Privacy Solutions Engineer, opens the Credly verification page</span></a></li>
-          <li><a href="https://www.credly.com/badges/035ab2b2-4e32-49db-87b1-6f3d898ed1bd/public_url" title="PMI Certified Professional in Managing AI"><img src="badges/hn-cpmai.png" width="64" height="64" loading="lazy" alt=""><span class="cap">PMI-CPMAI</span><span class="sr">PMI Certified Professional in Managing AI, opens the Credly verification page</span></a></li>
-        </ul>
-        <p class="small creds-more"><a class="textlink" href="https://www.credly.com/users/hiromi-nakatani/badges">See all badges on Credly <span aria-hidden="true">→</span></a></p>
-      </div>
+        <img class="portrait" src="hiromi-nakatani.jpg" width="72" height="72" alt="Portrait of Hiromi Nakatani" loading="lazy">
+        <div><h3>Hiromi Nakatani <span class="small" style="font-weight:500">· security and change governance</span></h3>
+        <p>Founder of Axis International Corp. in Tokyo. Over 25 years in IT consulting and system auditing. CISSP, CISA, CISM and PMP certified.</p></div>
       </div>
     </div>
-    <p class="people-label">Also on the team</p>
-    <ul class="people" aria-label="Team members">
+    <ul class="people" aria-label="Also on the team">
       <li><span class="avatar sm" aria-hidden="true">M</span>Marc</li>
       <li><span class="avatar sm" aria-hidden="true">N</span>Noel</li>
       <li><span class="avatar sm" aria-hidden="true">S</span>Satish</li>
     </ul>
     <p class="small">Verispan is being developed as a Quantic Executive MBA venture project (Class of 2027). It is independent and not affiliated with or endorsed by any employer or cloud provider named on this page.</p>
+    <p style="margin-top:14px"><a class="textlink" href="team.html">Full bios, certifications and public work →</a></p>
   </div>
 </section>
 
@@ -427,17 +306,6 @@
     new IntersectionObserver(function(e){ seen[p[0]]=e[0].isIntersecting; update(); }).observe(el);
   });
   seen.hero=true; update();
-})();
-</script>
-<script>
-(function(){
-  const rec=document.getElementById('readers'); if(!rec) return;
-  const picks=[...rec.querySelectorAll('[data-pick]')], lenses=[...rec.querySelectorAll('[data-lens-btn]')], panels=[...rec.querySelectorAll('.drec-panel')];
-  function pick(id){picks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===id)));panels.forEach(p=>p.hidden=p.dataset.panel!==id);}
-  function lens(v){rec.dataset.lens=v;lenses.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lensBtn===v)));}
-  picks.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
-  lenses.forEach(b=>b.addEventListener('click',()=>lens(b.dataset.lensBtn)));
-  rec.querySelector('.drec-bar').hidden=false;
 })();
 </script>
 <script>
