@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verispan | Google Cloud recommends. Verispan verifies.</title>
-<meta name="description" content="A read-only-first pilot for one GKE workload. Bring a Google Cloud cost recommendation and get the service checks, approval record and billed cost comparison in one place.">
+<meta name="description" content="Start an agentless review of one GKE workload with redacted exports. Bring a Google Cloud cost recommendation and get the service checks, approval record and billed cost comparison in one place.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Verispan | Google Cloud recommends. Verispan verifies.">
 <meta property="og:description" content="Test a Google Cloud change under peak traffic, agree when to roll back and verify savings against your bill.">
@@ -41,7 +41,8 @@
       <p class="eyebrow">Google Kubernetes Engine · Design partner pilot</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
       <p class="hero-diff">Is it worth doing? Is it safe? Did you actually save?</p>
-      <p class="lead"><strong>Protect checkout during a rush. Prove the savings on your bill.</strong> We test one change against your service targets before you approve it. After rollout, we check what you paid per successful order, including discounts and credits.</p>
+      <p class="lead"><strong>Protect checkout during a rush. Prove the savings on your bill.</strong> Check one GKE change against your service targets. After rollout, compare what you paid per successful order, including discounts and credits.</p>
+      <p class="small"><strong>Start agentless.</strong> Use redacted exports for the first review. No installation or cloud access required.</p>
       <div class="ctas">
         <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
         <a class="textlink" href="#pilot-example">See the safety and savings checks →</a>
@@ -74,7 +75,7 @@
     <p><b>Here’s what would stop a rollout.</b> In a separate lab test we deliberately slowed checkout. The time to finish 95% of requests reached 531.7 ms, above the agreed 350 ms limit. Google Cloud Deploy restored the previous release. We measured 32.3 ms after rollback, with no lost or duplicate orders across the three checks.</p>
     <p class="lead">Start with a recommendation your team wants to verify. We use your existing GKE metrics, deployment process and billing export.</p>
     <ol class="steps">
-      <li><span class="who">Verispan</span><h3>Read-only assessment</h3><p>Review the recommendation, workload metrics and cost data with read-only access.</p></li>
+      <li><span class="who">Verispan</span><h3>Agentless review</h3><p>Share one recommendation with redacted workload metrics and billing data.</p></li>
       <li><span class="who">Together</span><h3>Agree the rules</h3><p>Baseline, service targets, rollback triggers.</p></li>
       <li><span class="who">Verispan</span><h3>Test the change</h3><p>Run it against the targets, including a rush.</p></li>
       <li><span class="who">Your team</span><h3>Approve</h3><p>Your team decides in its own pipeline and keeps control of rollback.</p></li>
@@ -344,7 +345,7 @@
       <p class="lead">We are looking for GKE teams with a cost recommendation they want to validate on a real workload.</p>
       <div class="two">
         <div><h3>You get</h3><ul><li>A say in what gets built and what doesn't</li><li>A pilot on one workload, on terms agreed together</li><li>The approval record and reconciled cost summary to keep</li></ul></div>
-        <div><h3>We ask for</h3><ul><li>One workload and read-only access</li><li>A platform lead and a finance or FinOps contact</li><li>About an hour a week of their time during the pilot</li></ul></div>
+        <div><h3>We ask for</h3><ul><li>Redacted usage and cost data for one workload</li><li>A platform lead and a finance or FinOps contact</li><li>About an hour a week of their time during the pilot</li></ul></div>
       </div>
       <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%20design%20partner">Ask about being a design partner <span aria-hidden="true">→</span></a></div>
     </div>
@@ -357,7 +358,7 @@
       <p class="eyebrow">Pilot</p>
       <h2 id="pilot-title">Bring one workload. Agree what success means.</h2>
       <p class="lead">Bring one GKE workload and one recommendation you want to validate, such as a sizing suggestion from FinOps Hub.</p>
-      <p>The pilot starts read-only. Your team decides whether to deploy. The final record shows service results, approval and the cost change supported by billing.</p>
+      <p>Start with existing exports. Your team decides whether to test or deploy. The final record shows service results, approval and the cost change supported by billing.</p>
       <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
       <p class="small">No sales pitch: we want to hear how your team decides on cost changes today. Slots are Monday to Friday, 14:00–18:00 Berlin time, shown in your time zone. Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20conversation">Write to Pablo Loschi</a>.</p>
     </div>
@@ -374,12 +375,12 @@
   </div>
   <div class="wrap">
     <div class="access wide" aria-labelledby="access-title">
-        <h3 id="access-title">Access we would ask for</h3>
-        <p class="small" style="margin-top:0">Proposed read-only roles, to be agreed with your security team.</p>
+        <h3 id="access-title">Optional Google Cloud access</h3>
+        <p class="small" style="margin-top:0">The initial review needs no permissions. For ongoing checks, your security team can approve scoped access to existing data.</p>
         <table>
           <tr><td><code>roles/container.viewer</code></td><td>Read the cluster and workload configuration</td></tr>
           <tr><td><code>roles/monitoring.viewer</code></td><td>Read CPU, memory and latency metrics</td></tr>
-          <tr><td><code>roles/bigquery.dataViewer</code><br><code>roles/bigquery.jobUser</code></td><td>Query the billing export dataset only</td></tr>
+          <tr><td><code>roles/bigquery.dataViewer</code><br><code>roles/bigquery.jobUser</code></td><td>Run queries in an agreed project with read access to a scoped billing view</td></tr>
         </table>
         <p class="small" style="margin:10px 0 0"><b>What leaves your project:</b> aggregated usage and cost figures for the pilot workload. No application data or customer records.</p>
       </div>
@@ -465,7 +466,7 @@
       <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab with a working prototype of the approval and savings record. No customer has used it, and a first pilot is how we would test it with a real workload.</p></details>
       <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. FinOps Hub finds and ranks the opportunity. We do not replace it. We test the change against your workload’s service targets, record the approval in your rollout process and check the scoped cost change once the billing export covers it.</p></details>
       <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
-      <details><summary>What access would the pilot need?</summary><p>Read-only access to the workload's configuration, usage metrics and billing export to start. Any change is proposed, tested and approved by your team before it is deployed.</p></details>
+      <details><summary>Do we need to install an agent?</summary><p>No. Start with redacted exports of configuration, usage and costs. If a check needs more evidence, such as counts of missing orders, your team can provide aggregate results. We flag anything we cannot verify. Live tests and deployments require separate approval.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
       <details><summary>Can finance use the data in a FOCUS format?</summary><p>Partly. The lab prototype can export cost lines as a CSV whose period, currency and charge-category columns use <a href="https://focus.finops.org/" target="_blank" rel="noreferrer">FOCUS</a> v1.5 column names. The cost columns are custom, because our figures are before credits, while billed cost in Google’s FOCUS export already includes credits. Verispan is not FOCUS-certified.</p></details>
