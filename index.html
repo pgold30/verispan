@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
       <p class="eyebrow">Google Kubernetes Engine · Design partner pilot</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
       <p class="hero-diff">Is it worth doing? Is it safe? Did you actually save?</p>
-      <p class="lead"><strong>Protect checkout during a rush. Prove the savings on your bill.</strong> Check one GKE change against your service targets. After rollout, compare what you paid per successful order, including discounts and credits.</p>
+      <p class="lead">Verispan helps you choose which cloud changes are worth making, implement them safely and check what you saved on the bill. <strong>Sometimes the best decision is to skip an expensive project with little return.</strong></p>
       <p class="small"><strong>Start agentless.</strong> Use redacted exports for the first review. No installation or cloud access required.</p>
       <div class="ctas">
         <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a>
@@ -73,7 +73,7 @@
     <h2 id="how-title">Would you approve the change before a sales rush?</h2>
     <p>In <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud">Flexera’s 2026 survey</a>, 85% of respondents identified managing cloud spend as a challenge. It ranked first for the fourth year running.</p>
     <p><b>Here’s what would stop a rollout.</b> In a separate lab test we deliberately slowed checkout. The time to finish 95% of requests reached 531.7 ms, above the agreed 350 ms limit. Google Cloud Deploy restored the previous release. We measured 32.3 ms after rollback, with no lost or duplicate orders across the three checks.</p>
-    <p class="lead">Start with a recommendation your team wants to verify. We use your existing GKE metrics, deployment process and billing export.</p>
+    <p class="lead"><b>What if the change works but barely saves money?</b> In a separate five-minute test, fixed and autoscaling checkout each verified 4,170 orders. Autoscaling cut estimated pod compute cost by just 2.7%. We’d keep the fixed setup until a longer test justifies the effort. <a href="#payback">Check your break-even point →</a></p>
     <ol class="steps">
       <li><span class="who">Verispan</span><h3>Agentless review</h3><p>Share one recommendation with redacted workload metrics and billing data.</p></li>
       <li><span class="who">Together</span><h3>Agree the rules</h3><p>Baseline, service targets, rollback triggers.</p></li>
@@ -225,24 +225,33 @@
   <div class="wrap">
     <p class="eyebrow">Lab detail</p>
     <h2 id="labdetail-title">What the lab numbers mean</h2>
-    <p class="lead">How the 79.24% was measured, what a 22.5% reduction would look like at your scale, and the two other lab tests.</p>
+    <p class="lead">Check the scope of the lab result, then use your own numbers to decide if a project is worth testing.</p>
     <div id="matched-test" class="matched-note">
       <h3>What the 79.24% measures</h3>
       <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
       <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test below used a different configuration.</p>
     </div>
-    <div class="calc" aria-labelledby="calc-title">
+    <div class="calc" id="payback" aria-labelledby="calc-title">
       <div>
-        <p class="eyebrow" style="margin-bottom:.4em">For finance readers</p>
-        <h3 id="calc-title">What would the lab result mean at your scale?</h3>
-        <p class="small">Enter what one workload's pods cost per month. We apply the lab's modeled rightsizing result. This is an illustration, not a forecast.</p>
-        <label for="spend" class="flabel">Monthly pod compute for one workload (USD)</label>
-        <div class="money"><span aria-hidden="true">$</span><input id="spend" type="number" inputmode="decimal" min="0" step="100" value="20000" aria-describedby="calc-note"></div>
+        <p class="eyebrow">Business case · USD</p>
+        <h3 id="calc-title">Will the change pay for itself?</h3>
+        <p class="small">Edit this fictional example. Include only monthly charges that could fall after discounts, commitments and credits.</p>
+        <label for="spend" class="flabel">Eligible monthly spend</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="spend" type="number" min="0" max="1000000000" step="any" value="10000"></div>
+        <label for="reduction" class="flabel">Expected reduction</label>
+        <div class="money"><span aria-hidden="true">%</span><input id="reduction" type="number" min="0" max="100" step="any" value="5"></div>
+        <label for="effort" class="flabel">One-time work and fees</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="effort" type="number" min="0" max="1000000000" step="any" value="8000"></div>
       </div>
-      <div class="calc-out" aria-live="polite">
-        <div class="row"><span>Modeled reduction (22.5%)</span><b id="c-month">$4,500 a month</b></div>
-        <div class="row"><span>Over a year</span><b id="c-year">$54,000</b></div>
-        <p id="calc-note" class="small" style="margin:12px 0 0">Applies to that workload's pod compute only. Shared cluster costs, discounts and credits are excluded, and your result could be higher, lower or zero. A pilot measures it against your own baseline and bill.</p>
+      <div class="calc-out">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="c-verdict">Outside a one-year payback</h3>
+          <div class="row"><span>Monthly savings</span><b id="c-month">$500</b></div>
+          <div class="row"><span>First year after costs</span><b id="c-year">−$2,000</b></div>
+          <div class="row"><span>Payback</span><b id="c-time">16 months</b></div>
+        </div>
+        <p id="calc-note" class="small">Assumes stable usage and savings from day one. Service targets still need to pass. Inputs stay in your browser.</p>
+        <a class="textlink" href="#pilot">Discuss one change with us →</a>
       </div>
     </div>
     <details class="more-lab" id="more-lab">
@@ -530,10 +539,23 @@
     r.addEventListener('change', function(){ render(r.value); });
   });
   render(document.querySelector('input[name="outcome"]:checked').value);
-  var sp=document.getElementById('spend'), m=document.getElementById('c-month'), y=document.getElementById('c-year');
-  var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-  function calc(){ var v=parseFloat(sp.value); if(!(v>=0)){m.textContent='Enter an amount';y.textContent='–';return;} var mo=v*0.225; m.textContent=fmt.format(mo)+' a month'; y.textContent=fmt.format(mo*12); }
-  sp.addEventListener('input',calc); calc();
+  function payback(spend,rate,cost){
+    if (![spend,rate,cost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||rate>100) return null;
+    const monthly=spend*rate/100;
+    const year=Math.round((12*monthly-cost)*100)/100;
+    const months=monthly>0?cost/monthly:null;
+    return {monthly,year,months,verdict:monthly===0?"No projected savings":year<0?"Outside a one-year payback":year===0?"Break-even in year one":"Worth a service test"};
+  }
+  const inputs=['spend','reduction','effort'].map(k=>document.getElementById(k));
+  const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+  function calc(){
+    const x=payback(...inputs.map(e=>e.valueAsNumber));
+    document.getElementById('c-verdict').textContent=x?x.verdict:'Check amounts and enter a rate from 0 to 100%';
+    document.getElementById('c-month').textContent=x?dollars.format(x.monthly):'–';
+    document.getElementById('c-year').textContent=x?dollars.format(x.year):'–';
+    document.getElementById('c-time').textContent=!x?'–':x.months===null?'None':x.months===0?'Immediate':x.months<0.1?'<0.1 month':x.months>1200?'>100 years':Number(x.months.toFixed(1))+(x.months===1?' month':' months');
+  }
+  inputs.forEach(e=>e.addEventListener('input',calc));calc();
 })();
 </script>
 <script>

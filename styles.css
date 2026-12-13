@@ -455,3 +455,8 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
 .path li .pill{display:inline-block;margin:0 0 6px}
 .path li b{display:block;color:var(--ink);margin-bottom:2px}
 @media (max-width:900px){.aud{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}}
+#payback .flabel{display:block;margin-top:12px}
+#payback .money input,#payback>*{min-width:0}
+#payback .calc-out .row{flex-wrap:wrap;align-items:baseline}
+#payback .calc-out b{overflow-wrap:anywhere}
+#payback #calc-note{margin:14px 0}
