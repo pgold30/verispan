@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg?v=36">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -151,6 +151,12 @@
 <tr><th scope="row">Cooperative mode · Shared goals and credit for stopping unsafe changes</th><td data-brand="Verispan">Prototype</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 </tbody></table>
 <p class="small" id="compare-note"><strong>Verispan is a supervised GKE pilot.</strong> Sample means a fictional report you can print on demand. Delivery is manual. No* means we found no example of that specific feature in the vendor pages reviewed. Other capabilities may be available.</p>
+      <div class="fit-points" aria-label="Also built in the local prototype">
+        <div><span class="pill amber">Prototype</span><h3>Savings are re-checked every month</h3><p>Each closed month is compared with the old and the accepted new cost. If savings fade or service slips, the claim is paused and earlier accepted months stay on record.</p></div>
+        <div><span class="pill amber">Prototype</span><h3>Staff time and cash kept apart</h3><p>Work estimates show low, base and high effort. Missing effort is shown as unknown, never $0.</p></div>
+        <div><span class="pill amber">Prototype</span><h3>Planning never counts as proof</h3><p>An hour-budget planner suggests what to try first. Its suggestions are not saved money.</p></div>
+        <div><span class="pill amber">Prototype</span><h3>Intake rejects what should not be there</h3><p>The local screen rejects emails, IP addresses, keys and project IDs without repeating them.</p></div>
+      </div>
       <a class="textlink" href="compare.html">Full comparison and sources →</a>
     </div>
   </div>
@@ -165,7 +171,7 @@
         <h3>Today</h3>
         <ul>
           <li><b>Agentless start.</b> Redacted exports and a browser-based assessment. Nothing to install.</li>
-          <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded.</li>
+          <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded. The prototype’s local intake check also rejects emails, IP addresses, keys and project IDs without repeating them.</li>
           <li><b>You approve every change.</b> In the local prototype, nothing moves past review without a recorded approval label and an agreed rollback rule; live deployment execution is not enabled.</li>
           <li><b>Fictional prototype demo.</b> See how engineering checks orders and finance tracks payback in the <a href="demo/">checkout story</a>.</li>
           <li><b>Cooperative mode (opt-in prototype).</b> Local prototype supports shared team goals, anonymized aliases, cross-team lessons and recognition for safe holds—with rankings, points and team dollar comparisons omitted.</li>
@@ -174,14 +180,23 @@
           <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>
         </ul>
       </div>
+      <div class="trust-stack">
       <div class="trust-col open">
         <h3>Not proven yet</h3>
         <ul>
           <li><b>No customer has used it.</b> Results come from a controlled GKE lab with synthetic traffic.</li>
           <li><b>One cloud, one workload type.</b> Google Cloud and GKE only for now.</li>
-          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings.</li>
-          <li><b>A prototype, not a hosted product.</b> We’re looking for design partners to test it with.</li>
+          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings. Node pools, disks and network costs would be added one layer at a time, each tested first, and their billing match is not yet confirmed.</li>
+          <li><b>A prototype, not a hosted product.</b> It runs locally with fictional or lab data. We have no paying customers and no production deployments, and we’re looking for design partners to test it with.</li>
         </ul>
+      </div>
+      <div class="trust-col built">
+        <h3>Built in the prototype, untried by customers</h3>
+        <ul>
+          <li><b>Payback tracked month by month.</b> Each closed month is checked against the old cost and the accepted new cost. If savings fade or service slips, the claim is paused and earlier accepted months stay on record. Unfinished months stay open.</li>
+          <li><b>Work cost counted, not assumed.</b> Effort estimates keep staff time apart from cash cost, and missing effort shows as unknown, never $0. A planning-only hour budget suggests what to try first and never counts as saved money.</li>
+        </ul>
+      </div>
       </div>
     </div>
   </div>
@@ -244,13 +259,13 @@
       <p class="small">Still unsure? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask us directly</a>.</p>
     </div>
     <div class="faq">
-      <details><summary>What can we use today?</summary><p>The free assessment runs in your browser. We’re inviting design partners to try a supervised review of one GKE workload. The prototype has been tested in a controlled lab. Customer outcomes remain unproven.</p></details>
+      <details><summary>What can we use today?</summary><p>The free assessment runs in your browser. We’re inviting design partners to try a supervised review of one GKE workload. The local prototype adds month-by-month payback checks, work-cost estimates and a printable finance brief, and it has been tested in a controlled lab. Customer outcomes remain unproven.</p></details>
       <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. FinOps Hub finds and ranks the opportunity. We do not replace it. We test the change against your workload’s service targets, record the approval in your rollout process and check the scoped cost change once the billing export covers it.</p></details>
       <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
       <details><summary>Do we need to install an agent?</summary><p>No. Start with redacted exports of configuration, usage and costs. If a check needs more evidence, such as counts of missing orders, your team can provide aggregate results. We flag anything we cannot verify. Live tests and deployments require separate approval.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
-      <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
-      <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
+      <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria. Each closed month is then re-checked, and if a later month shows the saving fading or service slipping, the claim is paused rather than quietly kept. In the prototype a month stays open until its billing is complete.</p></details>
+      <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill. If a pilot goes further, we would add one cost layer at a time (for example node pools, boot disks and network egress), test each against the bill, and keep credits and demand separate.</p></details>
       <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, what changed since the last check, and what would reopen it. In the local prototype, records live in an append-only local ledger alongside the published JSON format and Markdown/HTML briefs; hosted multi-tenant storage has not been built.</p></details>
       <details><summary>Why offer an opt-in cooperative mode without leaderboards?</summary><p>Dollar leaderboards push teams to cut corners on reliability or guard turf. In the local prototype, Cooperative Mode is off by default and uses anonymized team aliases, shared goals, cross-team lessons and recognition when teams hold an unsafe change—while omitting team rankings, points and inter-team dollar comparisons.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>

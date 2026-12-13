@@ -761,3 +761,15 @@ a[href="#lab-detail"],a[href="pilot-example.txt"]{display:inline-block;padding:1
  .buyer td:before{content:attr(data-brand);display:block;font-size:.8rem;font-weight:600;color:var(--ink)}
  .buyer-case{align-items:start;flex-direction:column;padding:20px;gap:16px}
 }
+
+/* v51: prototype differentiators, always balanced (2x2) */
+.fit-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 22px}
+.fit-points>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow,none)}
+.fit-points h3{font-size:1.05rem;margin:10px 0 6px}
+.fit-points p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.fit-extra{margin:42px 0 8px}
+.fit-extra h2{margin-bottom:6px}
+@media(max-width:700px){.fit-points{grid-template-columns:minmax(0,1fr)}}
+.trust-stack{display:grid;gap:18px;align-content:start;min-width:0}
+.trust-col.built h3{color:var(--ink-2)}
+.trust-col.built li::before{content:"◐";color:var(--amber)}

@@ -31,3 +31,7 @@
  .owners{grid-template-columns:1fr 1fr}.owners section{padding:12pt}
  .review-table th,.review-table td{padding:8pt}.monthly .small{font-size:9pt}
 }
+/* v51: balanced rows */
+@media (max-width:900px){.report-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.report-links .btn{grid-column:1/-1}}
+@media (max-width:640px){.report-links{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media (max-width:640px){#cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#cases button{padding:10px 6px}}
