@@ -869,3 +869,41 @@ table.buyer td[data-brand="Verispan"] a{color:var(--teal);font-weight:700;text-d
   .trust-result{margin-top:14px;padding:12px 16px}
 }
 .sub-sec>p.cap-rule,.sub-sec>p.trust-result{max-width:none}
+
+/* v59: certifications back on the home page */
+.team-mini .tm-col{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.team-mini .tm-col .lead-person{background:none;border:0;box-shadow:none;padding:0;margin:0}
+.team-mini .tm-col .creds{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.team-mini .tm-col .lead-person+.creds{margin-top:14px}
+.team-mini .creds ul{gap:6px 10px}
+@media(max-width:520px){.team-mini .tm-col{padding:14px}}
+/* v60: home certification rows, one line on desktop, even grids on phones */
+.team-mini .creds ul{flex-wrap:nowrap;gap:4px}
+.team-mini .creds li{flex:1 1 0;min-width:0}
+.team-mini .creds li a{width:auto;padding:6px 2px}
+.team-mini .creds img{width:52px;height:52px;margin:0 auto}
+.team-mini .creds .cap{font-size:.7rem;overflow-wrap:anywhere;text-align:center}
+@media(max-width:900px){
+  .team-mini .creds ul{display:grid;gap:4px 2px}
+  .team-mini .tm-col:nth-child(1) .creds ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .team-mini .tm-col:nth-child(2) .creds ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.team-mini .proof-links{margin-top:10px;gap:6px 18px}
+.team-mini .proof-links a{font-size:.88rem}
+/* v62: profile links never wrap two-and-one */
+@media(max-width:560px),(min-width:901px) and (max-width:1060px){
+  .team-mini .proof-links{flex-direction:column;align-items:flex-start;gap:6px}
+}
+/* v63: badge strips stay on one row, smaller on phones */
+.team-mini .creds img{width:100%;max-width:52px;height:auto;aspect-ratio:1/1}
+@media(max-width:900px){
+  .team-mini .tm-col:nth-child(2) .creds ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .team-mini .creds li a{padding:4px 1px;gap:4px}
+  .team-mini .creds img{max-width:40px}
+  .team-mini .creds .cap{font-size:.6rem;line-height:1.15}
+  .team-mini .tm-col:nth-child(1) .creds img{max-width:46px}
+  .team-mini .tm-col:nth-child(1) .creds .cap{font-size:.68rem}
+  .team-mini .creds .cap .exp{font-size:.6rem}
+}
