@@ -2,21 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verispan lab results and payback calculator</title>
-<meta name="description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
-<meta property="og:site_name" content="Verispan">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Verispan lab results and payback calculator">
-<meta property="og:description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
-<meta property="og:url" content="https://pgold30.github.io/verispan/lab.html">
-<meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
+<title>Verispan lab detail and payback calculator</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Verispan lab detail and payback calculator">
+<meta property="og:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Verispan lab results and payback calculator">
-<meta name="twitter:description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
-<meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=53">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,30 +36,7 @@
   <div class="wrap">
     <h2 id="labdetail-title" class="vh">Lab detail</h2>
     <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
-    <p>Each tab in the home page’s lab panel is a separate experiment with its own scope, shown below. The p95 time is how long it took 95% of requests to finish. <a href="method.html">Read the test method →</a></p>
-    <div class="evidence-trio" id="lab-results">
-      <article id="resize-result" aria-labelledby="resize-result-t">
-        <p class="eyebrow">Resize · Controlled lab</p>
-        <h3 id="resize-result-t">22.7% lower billed pod compute</h3>
-        <p><strong>Scope:</strong> checkout pods only, per 1,000 verified orders, before credits.</p>
-        <p>Matched runs in a 5.2-hour GKE lab. Both sizes stored all 67,840 synthetic orders. Billed pod compute fell from $0.00685 to $0.00529 per 1,000 orders (unit costs rounded). Worst p95 improved from 62.6 to 59.0 ms.</p>
-        <p class="small">Not a customer result and not cash savings: lab usage was covered by free trial credits.</p>
-      </article>
-      <article id="autoscale-result" aria-labelledby="autoscale-result-t">
-        <p class="eyebrow">Autoscale · Short screening</p>
-        <h3 id="autoscale-result-t">2.7% lower estimated pod compute</h3>
-        <p><strong>Scope:</strong> a five-minute test, estimated, not billed.</p>
-        <p>Both setups verified 4,170 orders and passed the latency limit. The difference is too small and the test too short to justify automation, so the fixed setup stays. A longer quiet-period test would be the next step.</p>
-        <p class="small">A screening result. It is never annualized or counted as a saving.</p>
-      </article>
-      <article id="rollback-result" aria-labelledby="rollback-result-t">
-        <p class="eyebrow">Rollback · Deliberate drill</p>
-        <h3 id="rollback-result-t">531.7 ms against a 350 ms limit</h3>
-        <p><strong>Scope:</strong> an injected delay to prove the safety net works.</p>
-        <p>Checkout p95 reached 531.7 ms, over the 350 ms limit. Google Cloud Deploy restored the previous release, and p95 returned to 32.3 ms. No lost or duplicate orders across the three checks.</p>
-        <p class="small">A drill with a deliberate delay, not a production incident.</p>
-      </article>
-    </div>
+    <p>Each tab in the home page’s lab panel shows a separate experiment. The p95 time is how long it took 95% of requests to finish. The rollback drill used a deliberate delay. <a href="method.html">Read the test method →</a></p>
     <div id="matched-test" class="matched-note">
       <h3>What the 79.24% measures</h3>
       <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>

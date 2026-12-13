@@ -54,7 +54,7 @@
 @page{size:A4;margin:14mm}
 @media print{
  body.home{font-size:10pt;line-height:1.38;background:white;print-color-adjust:exact}
- header.site,footer.site,.story .actions,.story .secondary-links,.story .next-step,.story .proof,.story .bill,.story #copied,.story .timing-fields,.story button,.story .print-actions{display:none}
+ header.site,footer.site,.story .actions,.story .proof,.story .bill,.story #copied,.story .timing-fields,.story button,.story .print-actions{display:none}
  .story{padding:0}
  .paper-brand{display:block;font-weight:700;color:#105c58;margin:0 0 12pt}
  .story h1{font-size:24pt}.story h2{font-size:15pt}.story .lead,.story .big{font-size:12pt}
@@ -68,13 +68,8 @@
  .story .timing-result h3{font-size:15pt}
  .story .intro:after{content:"Finance   /   Order growth added $3,000. Lower unit cost offset $1,300. The bill rose from $10,000 to $11,700.";display:block;padding:10pt 12pt;background:#102c3f;color:white;border-radius:6pt}
 }
-/* v53: one clear next action */
-.next-step{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:26px 0 0;padding:26px 30px;border-radius:20px;background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line))}
-.next-step h2{margin:2px 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
-.next-step p{margin:0}
-.next-step .eyebrow{margin:0}
-.next-step .btn{flex:none}
-.secondary-links{margin:18px 0 0;font-size:.95rem;color:var(--muted);display:block;line-height:2}
-.secondary-links a,.secondary-links .linklike{margin-left:14px;white-space:nowrap}
-.secondary-links .linklike{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer;min-height:44px}
-@media(max-width:800px){.next-step{flex-direction:column;align-items:stretch;padding:22px}.next-step .btn{justify-content:center}.secondary-links a,.secondary-links .linklike{display:inline-block;margin:0 14px 0 0}}
+/* v51: balanced action row (no stray item) */
+.story .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;align-items:center;justify-content:stretch}
+.story .actions .btn{grid-column:1/-1;justify-self:start}
+.story .actions a{text-align:left}
+@media (max-width:800px){.story .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.story .actions .btn{justify-self:stretch}}

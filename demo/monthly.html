@@ -6,23 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Monthly finance report · Verispan demo</title>
-<meta name="description" content="Follow the same fictional change into the next closed bill. Three scenarios: savings held, savings faded or bill still pending. Fictional data, printable on one page.">
-<meta property="og:site_name" content="Verispan">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Monthly finance report · Verispan demo">
-<meta property="og:description" content="Follow the same fictional change into the next closed bill. Three scenarios: savings held, savings faded or bill still pending. Fictional data, printable on one page.">
-<meta property="og:url" content="https://pgold30.github.io/verispan/demo/monthly.html">
-<meta property="og:image" content="https://pgold30.github.io/verispan/social/card-monthly.png">
-<meta property="og:image:alt" content="Verispan monthly report card: savings held +$600, faded −$440, or bill pending. Fictional example.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Monthly finance report · Verispan demo">
-<meta name="twitter:description" content="Follow the same fictional change into the next closed bill. Three scenarios: savings held, savings faded or bill still pending. Fictional data, printable on one page.">
-<meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-monthly.png">
-<meta name="twitter:image:alt" content="Verispan monthly report card: savings held +$600, faded −$440, or bill pending. Fictional example.">
+<title>Monthly finance report · Verispan</title>
+<meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=53">
-<link rel="stylesheet" href="monthly.css?v=4">
+<link rel="stylesheet" href="../styles.css?v=52">
+<link rel="stylesheet" href="monthly.css?v=3">
 <script defer src="monthly.js?v=1"></script>
 
 </head>
@@ -75,7 +63,6 @@
     </div>
   </div>
   <p class="small"><strong>Service check</strong> · November met the 350 ms checkout target with zero missing or duplicate orders. All three December scenarios assume the same service quality and comparable billing terms.</p>
-  <div class="report-actions"><a class="btn primary" href="../assessment.html">Try your own numbers <span aria-hidden="true">→</span></a><button class="btn ghost" id="save-report" hidden>Print or save this scenario</button></div>
-  <p class="report-links small">More: <a href="monthly-report.pdf" download>Sample PDF · Savings held</a> · <a href="./#decision-memory">Original decision</a> · <a href="./#cost-of-inaction">Cost of waiting</a> · <a href="../pilot-scope.html">How a pilot works</a></p>
+  <div class="report-links"><button class="btn primary" id="save-report" hidden>Print or save this scenario</button><a href="monthly-report.pdf" download>Sample PDF · Savings held</a><a href="./#decision-memory">Original decision</a><a href="./#cost-of-inaction">Calculate the cost of waiting</a></div>
 </main>
 </body></html>
