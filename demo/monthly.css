@@ -1,0 +1,33 @@
+.monthly{padding-block:36px 56px;max-width:990px}
+.monthly [hidden]{display:none}
+.monthly h1{font-size:clamp(2rem,4vw,3.1rem)}
+.monthly h2{font-size:clamp(1.5rem,3vw,2rem)}
+.monthly .lead{max-width:65ch}
+#cases,.report-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0}
+.monthly button{font:600 .94rem var(--font);cursor:pointer}
+#cases button{border:1px solid var(--line);background:var(--card);padding:12px 16px;border-radius:25px;color:var(--ink)}
+#cases button[aria-pressed=true]{color:white;background:var(--teal)}
+.summary-box{padding:26px 30px;background:linear-gradient(120deg,#091d2d,#133e44);color:white;border-radius:18px}
+.summary-box .eyebrow{color:#90f3d2}
+.summary-box p:last-child,.owners p{margin:0}
+.review-table{width:100%;border-collapse:collapse;line-height:1.4;margin:16px 0;font-variant-numeric:tabular-nums}
+.review-table th,.review-table td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+.review-table tr>:first-child{text-align:left;font-weight:550;width:48%}
+.review-table tbody tr:last-child{background:var(--teal-soft);font-weight:bold;color:#124f48}
+.owners{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:22px 0}
+.owners section{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:20px}
+.owners h3{color:var(--teal)}
+.report-links{gap:16px}
+@media(max-width:610px){
+ .owners{grid-template-columns:1fr}.review-table{font-size:.86rem}.review-table td,.review-table th{padding:10px 4px}
+ .summary-box{padding:20px}#cases button{padding:10px;font-size:.85rem}
+}
+@page{size:A4;margin:16mm}
+@media print{
+ header.site,footer.site,#cases,.report-links,.skip{display:none}
+ body.home{background:white;font-size:10.5pt;line-height:1.4;print-color-adjust:exact}
+ .monthly{padding:0}.monthly h1{font-size:24pt}.monthly h2{font-size:18pt}
+ .monthly .lead{font-size:11pt}.summary-box{padding:14pt}
+ .owners{grid-template-columns:1fr 1fr}.owners section{padding:12pt}
+ .review-table th,.review-table td{padding:8pt}.monthly .small{font-size:9pt}
+}
