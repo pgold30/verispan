@@ -2,11 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pilot scope · Verispan</title><meta name="robots" content="noindex">
-<meta property="og:title" content="Pilot scope · Verispan">
-<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<title>Pilot scope and limits · Verispan</title>
+<meta name="description" content="What a supervised Verispan pilot covers for one GKE workload, what you receive, what is not in scope and what is not proven yet.">
+<meta property="og:site_name" content="Verispan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pilot scope and limits · Verispan">
+<meta property="og:description" content="What a supervised Verispan pilot covers for one GKE workload, what you receive, what is not in scope and what is not proven yet.">
+<meta property="og:url" content="https://pgold30.github.io/verispan/pilot-scope.html">
+<meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
+<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=52">
+<meta name="twitter:title" content="Pilot scope and limits · Verispan">
+<meta name="twitter:description" content="What a supervised Verispan pilot covers for one GKE workload, what you receive, what is not in scope and what is not proven yet.">
+<meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
+<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,12 +43,47 @@
   </div><figure class="subvis"><img src="evidence.jpg" width="1600" height="840" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure>
 </div></section>
 <div class="wrap sub-body">
-  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#scope">Scope</a><a href="#steps">The steps</a><a href="#criteria">Success criteria</a><a href="#receive">What you receive</a><a href="#how">How we work</a></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#scope">Scope</a><a href="#steps">The steps</a><a href="#criteria">Success criteria</a><a href="#receive">What you receive</a><a href="#trust">Trust and limits</a><a href="#how">How we work</a></nav>
   <div class="sub-content">
     <section class="sub-sec" id="scope" aria-labelledby="scope-t"><h2 id="scope-t">In scope and not in scope</h2><div class="cards two"><div class="s-card"><h3>In scope</h3><ul class="ticks"><li>One workload on Google Kubernetes Engine and one recommendation your team wants to validate, such as a FinOps Hub sizing suggestion.</li><li>Pod compute for that workload: CPU and memory requests, replica counts and scaling settings.</li><li>An agentless first review using redacted configuration, usage and billing exports. No cloud account access or installation required.</li></ul></div><div class="s-card"><h3>Not in scope</h3><ul class="ticks open"><li>Other workloads, clouds or services, and shared cluster costs we cannot attribute to the workload.</li><li>Any change made without your approval. There is no automatic deployment in the pilot.</li><li>Promises of a specific saving. The lab figures apply to tested pod compute only.</li></ul></div></div></section>
     <section class="sub-sec" id="steps" aria-labelledby="steps-t"><h2 id="steps-t">The steps</h2><ol class="psteps"><li><span><b>Review existing exports.</b> Identify gaps and agree on any additional data or access before testing.</span></li><li><span><b>Agree the rules.</b> Cost baseline, service targets and rollback conditions, in writing.</span></li><li><span><b>Test the proposed change</b> against the service targets, including a rush test.</span></li><li><span><b>Approve before deployment.</b> Your team decides with the test record in front of it.</span></li><li><span><b>Monitor the outcome</b> against the targets and rollback conditions.</span></li><li><span><b>Reconcile charges</b> when billing data arrives, and compare with the baseline.</span></li></ol></section>
     <section class="sub-sec" id="criteria" aria-labelledby="criteria-t"><h2 id="criteria-t">Success criteria to agree together</h2><div class="s-table"><div class="scroll"><table><thead><tr><th scope="col">Criterion</th><th scope="col">What we agree</th></tr></thead><tbody><tr><td>Cost baseline</td><td>Which costs count, the unit (for example cost per 1,000 orders) and the measurement period.</td></tr><tr><td>Cost measure and credits</td><td>We report usage cost of the workload’s pods before credits, and show the after-credits figure beside it. Credits such as committed use discounts or promotions can offset usage, so the two savings can differ. Both are shown, and we agree which one counts.</td></tr><tr><td>Other tool charges</td><td>Charges from other tools that scale with nodes or pods, such as per-host monitoring, are listed beside the result and not counted in the saving.</td></tr><tr><td>Measurement period</td><td>Matched windows of equal length in UTC, agreed before the change is deployed.</td></tr><tr><td>Service targets</td><td>Latency (for example a p95 limit) and error limits the change must hold, including at peak.</td></tr><tr><td>Rollback conditions</td><td>What triggers a reversal, how quickly, and who decides.</td></tr><tr><td>Approval</td><td>Who approves before deployment and what evidence they need.</td></tr><tr><td>Reconciliation</td><td>Which billing data confirms the result: your Cloud Billing export to BigQuery, using the detailed export for workload attribution, or Google’s FOCUS export where it carries what we need. Any charges we cannot attribute to the workload are listed, not folded in.</td></tr></tbody></table></div></div></section>
     <section class="sub-sec" id="receive" aria-labelledby="receive-t"><h2 id="receive-t">What you would receive</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><h3>A decision record</h3><p>A test and decision record linked to the original recommendation.</p></div><div class="s-card"><h3>The evidence</h3><p>Service checks, the named approval from your deployment process, and the rollback trigger and owner.</p></div><div class="s-card"><h3>The billed result</h3><p>Billed cost per successful order, request or job and any charges still awaiting attribution.</p></div></div><p style="margin-top:14px"><a class="textlink" href="decision-memory.html#readers">See the sample engineering and finance record →</a></p></section>
+    <section class="sub-sec" id="trust" aria-labelledby="trust-t"><h2 id="trust-t">What you can rely on, and what isn’t proven yet</h2>
+<div class="trust-grid">
+      <div class="trust-col">
+        <h3>Today</h3>
+        <ul>
+          <li><b>Agentless start.</b> Redacted exports and a browser-based assessment. Nothing to install.</li>
+          <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded. The prototype’s local intake check also rejects emails, IP addresses, keys and project IDs without repeating them.</li>
+          <li><b>You approve every change.</b> In the local prototype, nothing moves past review without a recorded approval label and an agreed rollback rule; live deployment execution is not enabled.</li>
+          <li><b>Fictional prototype demo.</b> See how engineering checks orders and finance tracks payback in the <a href="demo/">checkout story</a>.</li>
+          <li><b>Cooperative mode (opt-in prototype).</b> Local prototype supports shared team goals, anonymized aliases, cross-team lessons and recognition for safe holds—with rankings, points and team dollar comparisons omitted.</li>
+          <li><b>Scoped access.</b> Any later access would be read-only, limited to one workload and agreed with your security team first.</li>
+          <li><b>Methods in the open.</b> The calculations and the <a href="method.html">lab method</a> are published.</li>
+          <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>
+        </ul>
+      </div>
+      <div class="trust-stack">
+      <div class="trust-col open">
+        <h3>Not proven yet</h3>
+        <ul>
+          <li><b>No customer has used it.</b> Results come from a controlled GKE lab with synthetic traffic.</li>
+          <li><b>One cloud, one workload type.</b> Google Cloud and GKE only for now.</li>
+          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings. Node pools, disks and network costs would be added one layer at a time, each tested first, and their billing match is not yet confirmed.</li>
+          <li><b>A prototype, not a hosted product.</b> It runs locally with fictional or lab data. We have no paying customers and no production deployments, and we’re looking for design partners to test it with.</li>
+        </ul>
+      </div>
+      <div class="trust-col built">
+        <h3>Built in the prototype, untried by customers</h3>
+        <ul>
+          <li><b>Payback tracked month by month.</b> Each closed month is checked against the old cost and the accepted new cost. If savings fade or service slips, the claim is paused and earlier accepted months stay on record. Unfinished months stay open.</li>
+          <li><b>Work cost counted, not assumed.</b> Effort estimates keep staff time apart from cash cost, and missing effort shows as unknown, never $0. A planning-only hour budget suggests what to try first and never counts as saved money.</li>
+        </ul>
+      </div>
+      </div>
+    </div>
+    </section>
     <section class="sub-sec" id="how" aria-labelledby="how-t"><h2 id="how-t">How we would work</h2><p>The initial operating model is supervised and rules-based: people propose, test and approve every change. AI assistance is an area we will evaluate, and use only where it adds measurable value.</p></section>
 
   </div>
