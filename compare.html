@@ -39,6 +39,10 @@
 <tr><th scope="row">Check rush speed and missing or duplicate orders together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 <tr><th scope="row">Show what’s left to recover after implementation costs</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 <tr><th scope="row">Keep the original forecast, result and next review together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Start agentless with redacted exports (no cluster agent)</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">Native GCP</td><td data-brand="CAST AI">No* (agent)</td><td data-brand="CloudZero">Cloud access*</td></tr>
+<tr><th scope="row">Screen GKE plans before provisioning (boot disks, zone minimums, CUDs)</th><td data-brand="Verispan">Prototype</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Compare acting now vs. waiting for maintenance (12-month timing)</th><td data-brand="Verispan">Yes (demo)</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Opt-in cooperative mode (shared goals &amp; safe holds; no rankings)</th><td data-brand="Verispan">Prototype</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 <tr><th scope="row">Automatically resize running workloads</th><td data-brand="Verispan">No</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">Yes</td><td data-brand="CloudZero">No*</td></tr>
 </tbody></table>
 <p class="small" id="compare-note"><strong>Verispan is a supervised GKE pilot.</strong> Yes describes a demonstrated workflow. No* means we found no example of that specific feature in the vendor pages reviewed. Other capabilities may be available.</p>
@@ -46,7 +50,7 @@
 <div class="buyer-case">
   <div><p class="eyebrow">Inside a Verispan decision · Fictional example</p>
   <h2>Checkout passed. Payback is still $700 away.</h2>
-  <p>Engineering verified all 1.3 million orders. Finance compared the $1,300 benefit with $2,000 of work. Both teams know why they kept the change and when to review it.</p></div>
+  <p>Engineering verified all 1.3 million orders. Finance compared the $1,300 benefit with $2,000 of work. Both teams know why they kept the change, when to review it, and whether acting now beats waiting (<a href="demo/#cost-of-inaction">Try acting now vs. waiting →</a>).</p></div>
   <a class="btn primary" href="demo/">See the decision →</a>
 </div>
 <h3>What we checked</h3>

@@ -146,6 +146,9 @@
 <tr><th scope="row">Check rush speed and missing or duplicate orders together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 <tr><th scope="row">Show what’s left to recover after implementation costs</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 <tr><th scope="row">Keep the original forecast, result and next review together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Start agentless with redacted exports (no cluster agent)</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">Native GCP</td><td data-brand="CAST AI">No* (agent)</td><td data-brand="CloudZero">Cloud access*</td></tr>
+<tr><th scope="row">Compare acting now vs. waiting for maintenance (12-month timing)</th><td data-brand="Verispan">Yes (demo)</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Opt-in cooperative mode (shared goals &amp; safe holds; no rankings)</th><td data-brand="Verispan">Prototype</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
 </tbody></table>
 <p class="small" id="compare-note"><strong>Verispan is a supervised GKE pilot.</strong> Yes describes a demonstrated workflow. No* means we found no example of that specific feature in the vendor pages reviewed. Other capabilities may be available.</p>
       <a class="textlink" href="compare.html">Full comparison and sources →</a>
@@ -165,6 +168,7 @@
           <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded.</li>
           <li><b>You approve every change.</b> In the local prototype, nothing moves past review without a recorded approval label and an agreed rollback rule; live deployment execution is not enabled.</li>
           <li><b>Fictional prototype demo.</b> See how engineering checks orders and finance tracks payback in the <a href="demo/">checkout story</a>.</li>
+          <li><b>Cooperative mode (opt-in prototype).</b> Local prototype supports shared team goals, anonymized aliases, cross-team lessons and recognition for safe holds—with rankings, points and team dollar comparisons omitted.</li>
           <li><b>Scoped access.</b> Any later access would be read-only, limited to one workload and agreed with your security team first.</li>
           <li><b>Methods in the open.</b> The calculations and the <a href="method.html">lab method</a> are published.</li>
           <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>
@@ -248,6 +252,7 @@
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
       <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
       <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, what changed since the last check, and what would reopen it. In the local prototype, records live in an append-only local ledger alongside the published JSON format and Markdown/HTML briefs; hosted multi-tenant storage has not been built.</p></details>
+      <details><summary>Why offer an opt-in cooperative mode without leaderboards?</summary><p>Dollar leaderboards push teams to cut corners on reliability or guard turf. In the local prototype, Cooperative Mode is off by default and uses anonymized team aliases, shared goals, cross-team lessons and recognition when teams hold an unsafe change—while omitting team rankings, points and inter-team dollar comparisons.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
     </div>
   </div>
