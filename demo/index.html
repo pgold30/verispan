@@ -9,9 +9,9 @@
 <title>Live Demo (Fictional Data) · Verispan</title>
 <meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=48">
-<link rel="stylesheet" href="demo.css?v=1">
-<script defer src="demo.js?v=1"></script>
+<link rel="stylesheet" href="../styles.css?v=49">
+<link rel="stylesheet" href="demo.css?v=5">
+<script defer src="demo.js?v=2"></script>
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,19 +40,6 @@
       <p class="eyebrow">Read-only UI Prototype · GKE Verification Workspace</p>
       <h1>Verispan interactive prototype</h1>
       <p class="lead">Select a queued fictional recommendation to inspect its service checks, demand-adjusted billing bridge, append-only evidence chain, Decision Memory history, and sanitized engineering handoff brief.</p>
-      <div class="demo-actions">
-        <div class="filter-pills" role="group" aria-label="Filter queue by status">
-          <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All (4)</button>
-          <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Sandbox Verified</button>
-          <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">Held / Retest</button>
-          <button type="button" class="pill-btn" data-filter="evidence" aria-pressed="false">Needs Evidence</button>
-        </div>
-        <div class="csv-loader">
-          <label for="csv-input" class="btn ghost">Test local 4-column CSV (browser only)</label>
-          <input id="csv-input" type="file" accept=".csv,text/csv" class="vh">
-        </div>
-      </div>
-      <p id="csv-status" class="small" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -61,8 +48,20 @@
       <aside class="queue-col" aria-labelledby="queue-heading">
         <div class="s-card">
           <h2 id="queue-heading">Audit Register</h2>
-          <p class="small">Select a decision record to inspect full evidence and history.</p>
+          <p class="small">Pick a decision record to see its evidence and history.</p>
+          <div class="filter-pills" role="group" aria-label="Filter queue by status">
+            <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Sandbox verified</button>
+            <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">Held / retest</button>
+            <button type="button" class="pill-btn" data-filter="evidence" aria-pressed="false">Needs evidence</button>
+          </div>
           <ul id="audit-list" class="audit-list"></ul>
+          <div class="csv-box">
+            <label for="csv-input" class="btn ghost sm-btn">Try your own 4 totals (CSV)</label>
+            <input id="csv-input" type="file" accept=".csv,text/csv" class="vh">
+            <p class="small">Browser only. Nothing is uploaded.</p>
+            <p id="csv-status" class="small" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </aside>
 

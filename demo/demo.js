@@ -7,13 +7,13 @@
       filterGroup: "verified",
       statusText: "✓ Sandbox Eligible",
       statusClass: "ok",
-      title: "Checkout pod rightsizing (250m -> 150m CPU) at +30% order growth",
+      title: "Checkout pod rightsizing (250m → 150m CPU) at +30% order growth",
       scope: "northstar-commerce-demo · prod/checkout-api",
       owner: "payments-sre (declared)",
       verdict: "Proceed with matched-volume tracking; unit cost improved -$1.00 / 1k orders despite total invoice rising +$1,700 from +30% order volume.",
       worth: "Matched-volume benefit $1,300 vs $2,000 one-time effort (-$700 first period net; requires $700 more to reach payback).",
-      safe: "✓ Passed — 1,300,000 verified orders stored, 0 missing/duplicates, rush p95 132.1 ms (<= 350 ms limit).",
-      bill: "Gross invoice rose +$1,700 ($10,000 -> $11,700) because demand added +$3,000 while efficiency saved -$1,300.",
+      safe: "✓ Passed — 1,300,000 verified orders stored, 0 missing/duplicates, rush p95 132.1 ms (≤ 350 ms limit).",
+      bill: "Gross invoice rose +$1,700 ($10,000 → $11,700) because demand added +$3,000 while efficiency saved -$1,300.",
       bars: [
         { label: "Baseline ($10.00/1k)", pct: 100, valueText: "$10.00 / 1k", warn: false },
         { label: "Current ($9.00/1k)", pct: 90, valueText: "$9.00 / 1k (-10%)", warn: false },
@@ -29,8 +29,8 @@
         banner: "Matched prior forecast · $300.00 below $1,600.00 pre-decision forecast",
         decisionAndReason: "Assessed on Oct 08: Forecasted $1,600 matched-volume gross benefit for 1.3M orders.",
         expectedFinance: "$300.00 below forecast ($1,300 observed vs $1,600 frozen plan; Demand +$3,000, Efficiency -$1,300, Net -$700 after $2,000 work).",
-        expectedEng: "p95 132.1 ms <= 350 ms; zero order drops across 1.3M orders; Day-30 recheck stable on Nov 10.",
-        whatChanged: "Order volume rose +30% (1.0M -> 1.3M); efficiency held steady cleanly.",
+        expectedEng: "p95 132.1 ms ≤ 350 ms; zero order drops across 1.3M orders; Day-30 recheck stable on Nov 10.",
+        whatChanged: "Order volume rose +30% (1.0M → 1.3M); efficiency held steady cleanly.",
         revisitWhen: "Check Dec settled invoice for remaining $700 payback breakeven · Accountable: payments-sre."
       },
       chain: [
@@ -39,7 +39,7 @@
         { seq: 3, kind: "review (finance)", actor: "finops-advisory · 2026-10-10T09:15Z", digest: "sha256:c1829e3f...019d" },
         { seq: 4, kind: "recheck (day-30)", actor: "verispan-check · 2026-11-10T08:00Z", digest: "sha256:7d3b44a1...f772" }
       ],
-      handoff: "# Verispan Review Brief: ns-checkout-resize-002\n[FICTIONAL EXAMPLE — NORTHSTAR-COMMERCE-DEMO]\n\n- Verdict: Keep tracking payback ($700 remaining after $2,000 work).\n- Service Gate: PASS (132.1 ms rush p95 <= 350 ms; 1.3M orders).\n- Observed Decomposition: Demand +$3,000 | Efficiency -$1,300 | Gross Delta +$1,700.\n- Decision Memory Variance: -$300.00 vs frozen $1,600 plan."
+      handoff: "# Verispan Review Brief: ns-checkout-resize-002\n[FICTIONAL EXAMPLE — NORTHSTAR-COMMERCE-DEMO]\n\n- Verdict: Keep tracking payback ($700 remaining after $2,000 work).\n- Service Gate: PASS (132.1 ms rush p95 ≤ 350 ms; 1.3M orders).\n- Observed Decomposition: Demand +$3,000 | Efficiency -$1,300 | Gross Delta +$1,700.\n- Decision Memory Variance: -$300.00 vs frozen $1,600 plan."
     },
     {
       id: "ns-checkout-autoscale-001",
@@ -51,7 +51,7 @@
       owner: "platform-core (declared)",
       verdict: "Keep the fixed setup for now. Extended 1-hour quiet trace triggered Decision Memory: Worth retesting without claiming cash savings.",
       worth: "Not proven (~2.68% compute-only screening difference; unverified against bill).",
-      safe: "✓ Passed latency limit (rush p95 107.8 ms vs 110.8 ms baseline <= 350 ms; 4,170 orders/arm).",
+      safe: "✓ Passed latency limit (rush p95 107.8 ms vs 110.8 ms baseline ≤ 350 ms; 4,170 orders/arm).",
       bill: "Unknown (no BigQuery billing export attached; short test must never be annualized).",
       bars: [
         { label: "Fixed setup", pct: 100, valueText: "100% compute", warn: false },
@@ -171,6 +171,8 @@
   function renderQueue() {
     const list = document.getElementById("audit-list");
     clearNode(list);
+    const allBtn = document.querySelector('.pill-btn[data-filter="all"]');
+    if (allBtn) allBtn.textContent = `All (${state.records.length})`;
     const items = filteredRecords();
     if (!items.some((r) => r.id === state.selectedId) && items.length) {
       state.selectedId = items[0].id;
@@ -189,6 +191,10 @@
         state.selectedId = rec.id;
         renderQueue();
         renderDetail();
+        if (window.matchMedia("(max-width: 960px)").matches) {
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.getElementById("brief-card").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        }
       });
       li.appendChild(btn);
       list.appendChild(li);
@@ -263,7 +269,11 @@
       const tr = document.createElement("tr");
       tr.appendChild(el("td", "", String(c.seq)));
       tr.appendChild(el("td", "", c.kind));
-      tr.appendChild(el("td", "", c.actor));
+      const tdActor = document.createElement("td");
+      const parts = String(c.actor).split(" · ");
+      tdActor.appendChild(el("span", "chain-actor", parts[0]));
+      if (parts[1]) tdActor.appendChild(el("small", "chain-time", parts[1]));
+      tr.appendChild(tdActor);
       const tdHash = document.createElement("td");
       tdHash.appendChild(el("code", "", c.digest));
       tr.appendChild(tdHash);
