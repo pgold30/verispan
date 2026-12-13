@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg?v=36">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#pilot-example">Decision memory</a></li>
-        <li class="hide-sm"><a href="#fits">Compare</a></li>
+        <li class="hide-sm"><a href="compare.html">Compare</a></li>
         <li class="hide-sm"><a href="#trust">Trust</a></li>
         <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
@@ -47,7 +47,7 @@
       <p class="lead">Know which cloud changes are worth making, make them safely and prove what they saved. Engineering tests against service limits. Finance checks the bill.</p>
       <div class="ctas">
         <a class="btn primary" href="assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="demo/">Open the live demo (fictional data)</a>
+        <a class="btn ghost" href="demo/">Try the checkout demo</a>
       </div>
       <p class="small">Use sample data or a CSV that stays in your browser. No installation or cloud access needed · <a href="#film">Watch the 36-second film</a>.</p>
     </div>
@@ -97,7 +97,7 @@
         <source src="verispan-film.mp4?v=36" type="video/mp4">
         <a href="verispan-film.mp4?v=36">Watch the Verispan film</a>
       </video>
-      <figcaption id="film-caption"><a class="textlink" href="demo/">Open the live demo →</a> &nbsp; · &nbsp; <a href="film-transcript.txt?v=36">Read the transcript</a></figcaption>
+      <figcaption id="film-caption"><a class="textlink" href="demo/">Follow the checkout story →</a> &nbsp; · &nbsp; <a href="film-transcript.txt?v=36">Read the transcript</a></figcaption>
     </figure>
   </div>
 </section>
@@ -120,7 +120,7 @@
       <p class="eyebrow">Decision memory · Prototype</p>
       <h2 id="memory-title">Every cloud decision makes the next one better.</h2>
       <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
-      <div class="ctas"><a class="btn primary" href="decision-memory.html">Explore a decision record <span aria-hidden="true">→</span></a><a class="btn ghost" href="demo/#decision-memory">Open the live demo (fictional data)</a></div>
+      <div class="ctas"><a class="btn primary" href="decision-memory.html">Explore a decision record <span aria-hidden="true">→</span></a><a class="btn ghost" href="demo/#decision-memory">Try the checkout demo</a></div>
     </div>
     <div class="mini-record" role="group" aria-label="Sample decision record">
       <p class="mini-title">Turn on autoscaling for checkout <span class="pill ink">Previously evaluated</span></p>
@@ -137,27 +137,18 @@
 <section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
     <div class="fits" id="fits">
-      <p class="eyebrow">Compare approaches</p>
-      <h2 id="fits-title">One record for engineering and finance</h2>
-      <p class="lead">Keep FinOps Hub, Cloud Monitoring, Cloud Deploy and your billing export. Verispan connects what they each show into one decision your engineering and finance teams can both read.</p>
-      
-      <div class="tablewrap">
-        <table class="cmp" aria-describedby="compare-note">
-          <caption class="vh">Does the linked documentation show all three checks in one record?</caption>
-          <thead><tr><th scope="col">Tool</th><th scope="col">Use it to</th><th scope="col">All three in one record?</th></tr></thead>
-          <tbody>
-            <tr class="us"><th scope="row">Verispan <span>Lab pilot</span></th><td>Test a change and verify savings</td><td>✓ Yes</td></tr>
-            <tr><th scope="row"><a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/optimize-with-recommenders">GKE recommendations</a></th><td>Identify excess capacity</td><td aria-describedby="compare-note">No*</td></tr>
-            <tr><th scope="row"><a href="https://docs.cloud.google.com/deploy/docs/deploy-policy">Google Cloud Deploy</a></th><td>Approve and roll back releases</td><td aria-describedby="compare-note">No*</td></tr>
-            <tr><th scope="row"><a href="https://docs.cast.ai/reference/valuerealizationapi_runvaluerealizationtimelinereport">CAST AI</a></th><td>Compare actual and projected cluster costs</td><td aria-describedby="compare-note">No*</td></tr>
-            <tr><th scope="row"><a href="https://docs.perfectscale.io/api/public-api">PerfectScale</a></th><td>Automate workload sizing</td><td aria-describedby="compare-note">No*</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="compare-footer">
-        <p class="small" id="compare-note">* No matching record found in the linked docs. Other features may be available.</p>
-        <a class="textlink" href="compare.html">See what Verispan adds on top of your Google tools →</a>
-      </div>
+      <p class="eyebrow">Compare Verispan</p>
+      <h2 id="fits-title">Did the change work, and did it pay off?</h2>
+      <p class="lead">Verispan brings service checks and payback into one decision record. Engineering knows what to keep. Finance knows what to check on the next bill.</p>
+<table class="buyer" aria-describedby="compare-note"><caption class="vh">Checkout optimization features by product</caption><thead><tr><th scope="col">What you get</th><th scope="col">Verispan</th><th scope="col">Google FinOps Hub</th><th scope="col">CAST AI</th><th scope="col">CloudZero</th></tr></thead>
+<tbody>
+<tr><th scope="row">Estimate potential savings</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">Yes</td><td data-brand="CAST AI">Yes</td><td data-brand="CloudZero">Yes</td></tr>
+<tr><th scope="row">Check rush speed and missing or duplicate orders together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Show what’s left to recover after implementation costs</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+<tr><th scope="row">Keep the original forecast, result and next review together</th><td data-brand="Verispan">Yes</td><td data-brand="Google FinOps Hub">No*</td><td data-brand="CAST AI">No*</td><td data-brand="CloudZero">No*</td></tr>
+</tbody></table>
+<p class="small" id="compare-note"><strong>Verispan is a supervised GKE pilot.</strong> Yes describes a demonstrated workflow. No* means we found no example of that specific feature in the vendor pages reviewed. Other capabilities may be available.</p>
+      <a class="textlink" href="compare.html">Full comparison and sources →</a>
     </div>
   </div>
 </section>
@@ -173,7 +164,7 @@
           <li><b>Agentless start.</b> Redacted exports and a browser-based assessment. Nothing to install.</li>
           <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded.</li>
           <li><b>You approve every change.</b> In the local prototype, nothing moves past review without a recorded approval label and an agreed rollback rule; live deployment execution is not enabled.</li>
-          <li><b>Fictional prototype demo.</b> Explore the audit register, evidence hash chain and Decision Memory card in your browser using fictional data only.</li>
+          <li><b>Fictional prototype demo.</b> See how engineering checks orders and finance tracks payback in the <a href="demo/">checkout story</a>.</li>
           <li><b>Scoped access.</b> Any later access would be read-only, limited to one workload and agreed with your security team first.</li>
           <li><b>Methods in the open.</b> The calculations and the <a href="method.html">lab method</a> are published.</li>
           <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>

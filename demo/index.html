@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Live Demo (Fictional Data) · Verispan</title>
+<title>The $1,700 checkout question · Verispan</title>
 <meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=49">
-<link rel="stylesheet" href="demo.css?v=5">
-<script defer src="demo.js?v=2"></script>
+<link rel="stylesheet" href="story.css?v=1">
+<script defer src="story.js?v=1"></script>
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,9 +19,9 @@
 <header class="site"><div class="wrap">
   <a class="brand" href="../index.html" aria-label="Verispan, home"><img src="../logo.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
-    <li><a href="../index.html#how">How it works</a></li>
-    <li><a href="../decision-memory.html">Decision memory</a></li>
-    <li class="hide-sm"><a href="../compare.html">Compare</a></li>
+    <li><a href="../index.html#film">Film</a></li>
+    <li><a href="../compare.html">Compare</a></li>
+
     <li class="hide-sm"><a href="../index.html#trust">Trust</a></li>
     <li class="hide-sm"><a href="../team.html">Team</a></li>
     <li class="hide-sm"><a href="../index.html#faq">FAQ</a></li>
@@ -29,120 +29,57 @@
   </ul></nav>
 </div></header>
 
-<main id="main">
-  <section class="subhero demo-hero">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <span>Live Demo (Fictional Data)</span></nav>
-      <div class="demo-notice" role="note">
-        <strong>Demo with fictional data. No customer has used it.</strong>
-        <span>Sample workspace: <code>Northstar Commerce</code> (<code>northstar-commerce-demo</code>). Zero logins, zero network requests, and zero real credentials.</span>
+<main id="main" class="wrap story">
+  <div class="intro">
+    <p class="eyebrow">Northstar Commerce · Fictional demo</p>
+    <h1>The bill rose $1,700. Did the change work?</h1>
+    <p class="lead">The store cut the computing power behind checkout. Each order cost 10% less to process, and service held up. The team still needs <strong>$700 to break even.</strong></p>
+  </div>
+  <section class="bill" aria-labelledby="bill-title">
+    <div>
+      <p class="eyebrow">01 &nbsp; Finance</p>
+      <h2 id="bill-title">Where did the money go?</h2>
+      <p>Orders grew from 1 million to 1.3 million. At the old rate, that extra demand would have cost $3,000 more.</p>
+      <div class="toggle" role="group" aria-label="Compare billing periods" hidden>
+        <button aria-pressed="true" id="growth">Film · 30% growth</button>
+        <button aria-pressed="false" id="flat">What if orders stayed flat?</button>
       </div>
-      <p class="eyebrow">Read-only UI Prototype · GKE Verification Workspace</p>
-      <h1>Verispan interactive prototype</h1>
-      <p class="lead">Select a queued fictional recommendation to inspect its service checks, demand-adjusted billing bridge, append-only evidence chain, Decision Memory history, and sanitized engineering handoff brief.</p>
+    </div>
+    <div class="bill-chart" aria-live="polite" aria-atomic="true">
+      <div class="bill-row"><span>Previous bill</span><strong>$10,000</strong><i></i></div>
+      <div class="bill-row"><span id="old">1.3M orders at $10 per 1,000</span><strong id="before">$13,000</strong><i></i></div>
+      <div class="bill-row"><span id="new">1.3M orders at $9 per 1,000</span><strong id="after">$11,700</strong><i></i></div>
+      <p id="takeaway">$1,300 less than the old rate. The bill rose $1,700.</p>
     </div>
   </section>
-
-  <section class="block demo-workspace" aria-label="Audit Register and Decision Inspector">
-    <div class="wrap demo-grid">
-      <aside class="queue-col" aria-labelledby="queue-heading">
-        <div class="s-card">
-          <h2 id="queue-heading">Audit Register</h2>
-          <p class="small">Pick a decision record to see its evidence and history.</p>
-          <div class="filter-pills" role="group" aria-label="Filter queue by status">
-            <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All (4)</button>
-            <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Sandbox verified</button>
-            <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">Held / retest</button>
-            <button type="button" class="pill-btn" data-filter="evidence" aria-pressed="false">Needs evidence</button>
-          </div>
-          <ul id="audit-list" class="audit-list"></ul>
-          <div class="csv-box">
-            <label for="csv-input" class="btn ghost sm-btn">Try your own 4 totals (CSV)</label>
-            <input id="csv-input" type="file" accept=".csv,text/csv" class="vh">
-            <p class="small">Browser only. Nothing is uploaded.</p>
-            <p id="csv-status" class="small" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </aside>
-
-      <div class="detail-col" aria-live="polite">
-        <article class="s-card brief-card" id="brief-card">
-          <div class="brief-head">
-            <div>
-              <span id="brief-id" class="pill line"></span>
-              <span id="brief-status" class="pill"></span>
-            </div>
-            <span id="brief-owner" class="small"></span>
-          </div>
-          <h2 id="brief-title"></h2>
-          <p id="brief-verdict" class="verdict-banner"></p>
-
-          <div class="three-q" id="three-q">
-            <div class="q-box"><h3>Is it worth doing?</h3><p id="q-worth"></p></div>
-            <div class="q-box"><h3>Is it safe?</h3><p id="q-safe"></p></div>
-            <div class="q-box"><h3>Did the bill fall?</h3><p id="q-bill"></p></div>
-          </div>
-
-          <section class="bars-sec" aria-labelledby="bars-heading">
-            <h3 id="bars-heading">Before vs. After Verification Bars</h3>
-            <div id="bars-root" class="bars-root"></div>
-          </section>
-
-          <section class="axes-sec" aria-labelledby="axes-heading">
-            <h3 id="axes-heading">Independent Eligibility Gates</h3>
-            <div id="axes-root" class="axes-grid"></div>
-          </section>
-
-          <section class="memory-sec" id="decision-memory" aria-labelledby="mem-heading">
-            <div class="mem-head">
-              <div>
-                <h3 id="mem-heading">Last Time We Considered This (Decision Memory)</h3>
-                <p id="mem-banner" class="small"></p>
-              </div>
-              <div class="lens-switch" role="group" aria-label="Switch perspective">
-                <button type="button" class="lens-btn" data-lens="all" aria-pressed="true">Both</button>
-                <button type="button" class="lens-btn" data-lens="eng" aria-pressed="false">Engineering</button>
-                <button type="button" class="lens-btn" data-lens="fin" aria-pressed="false">Finance</button>
-              </div>
-            </div>
-            <dl id="mem-list" class="mem-list"></dl>
-          </section>
-
-          <section class="chain-sec" aria-labelledby="chain-heading">
-            <h3 id="chain-heading">Append-Only Evidence Chain</h3>
-            <div class="s-table"><div class="scroll">
-              <table>
-                <thead><tr><th scope="col">Seq</th><th scope="col">Event</th><th scope="col">Actor / Timestamp</th><th scope="col">SHA-256 Chain Digest</th></tr></thead>
-                <tbody id="chain-rows"></tbody>
-              </table>
-            </div></div>
-          </section>
-
-          <section class="handoff-sec" aria-labelledby="handoff-heading">
-            <div class="mem-head">
-              <h3 id="handoff-heading">Sanitized Engineering / Finance Handoff Brief (Markdown)</h3>
-              <button type="button" id="copy-handoff" class="btn ghost sm-btn">Copy Markdown Brief</button>
-            </div>
-            <pre id="handoff-preview" class="codewin handoff-pre" tabindex="0"></pre>
-            <p id="copy-status" class="small" role="status" aria-live="polite"></p>
-          </section>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing" aria-labelledby="close-title">
-    <div class="wrap">
-      <h2 id="close-title">Bring one real GKE recommendation to test.</h2>
-      <p>Start locally with redacted exports in 15 minutes. No agents or production cluster credentials required.</p>
-      <div class="ctas center-ctas">
-        <a class="btn light" href="../assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
-        <a class="btn ghost-light" href="../index.html">Back to Verispan home</a>
-      </div>
-    </div>
+  <div class="twoview">
+    <section aria-labelledby="eng"><p class="eyebrow">02 &nbsp; Engineering</p>
+      <h2 id="eng">Could checkout handle the rush?</h2>
+      <p class="big">1.3 million orders</p>
+      <p>Every order was recorded once. None went missing.</p>
+      <dl><div><dt>95% of orders finished within</dt><dd>132.1 ms</dd></div><div><dt>Agreed time limit</dt><dd>350 ms</dd></div></dl>
+      <p class="story-action"><strong>Keep the smaller setup.</strong> Both checks passed. Repeat the rush test if demand grows.</p>
+    </section>
+    <section id="decision-memory" aria-labelledby="memory"><p class="eyebrow">03 &nbsp; Decision Memory</p>
+      <h2 id="memory">Did the change pay for itself?</h2>
+      <p class="big">$700 left to recover</p>
+      <p>The team expected $1,600 in savings. The result fell $300 short of that forecast.</p>
+      <dl><div><dt>Benefit at 1.3 million orders</dt><dd>$1,300</dd></div><div><dt>One-time work cost</dt><dd>$2,000</dd></div></dl>
+      <p class="story-action"><strong>Check the next bill.</strong> Finance can pick up from this record and see when the work pays back.</p>
+    </section>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="copy" hidden>Copy team summary</button>
+    <a href="workspace.html">Open the detailed workspace →</a>
+    <a href="../index.html#film">Replay the film</a>
+  </div>
+  <p role="status" id="copied"></p>
+  <section class="proof"><div><p class="eyebrow">Separate Google Cloud lab · Synthetic orders</p>
+    <h2>22.7% lower compute cost</h2>
+    <p>Both setups stored 67,840 orders each. The reduction covers billed checkout pod compute per 1,000 orders before credits. <a href="../lab.html">See the lab results →</a></p></div>
+    <a class="btn primary" href="../assessment.html">Try your own numbers →</a>
   </section>
 </main>
-
 <footer class="site">
   <div class="wrap">
     <span><b class="brand-ink">Verispan</b> · Independent GKE pilot.</span>

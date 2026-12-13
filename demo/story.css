@@ -1,0 +1,35 @@
+.story{padding-block:44px}
+.story [hidden]{display:none}
+.story h1{font-size:clamp(2.15rem,4.2vw,3.25rem);letter-spacing:-.035em}
+.story h2{font-size:clamp(1.65rem,2.6vw,2rem);letter-spacing:-.025em}
+.story .lead{max-width:74ch}
+.bill,.twoview{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.bill,.twoview section,.proof{padding:30px;border-radius:20px}
+.bill{background:linear-gradient(120deg,#081c2c,#113642);color:#fff;align-items:center;gap:5%}
+.bill .eyebrow,.bill-chart p{color:#91f4d3}
+.toggle{display:flex;gap:6px;flex-wrap:wrap}
+.story button{font-family:inherit;cursor:pointer}
+.toggle button{font-size:.9rem;font-weight:600;color:white;background:transparent;border:1px solid #86a5ad;border-radius:22px;padding:11px 14px}
+.toggle button[aria-pressed=true]{background:#91f4d3;color:#082637;border-color:transparent}
+.toggle button:focus-visible{outline-color:white}
+.bill-row,.story dl div,.proof,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bill-row{flex-wrap:wrap;margin-bottom:13px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.bill-row i{flex:0 0 100%;height:9px;background:#31505f;border-radius:6px}
+.bill-row i:before{content:"";display:block;height:100%;background:#8fcaff;border-radius:6px;width:76.923%;transition:width .35s}
+.bill-row:nth-child(2) i:before{width:100%;background:#ffc477}
+.bill-row:nth-child(3) i:before{width:90%;background:#91f4d3}
+.flat .bill-row:nth-child(2) i:before{width:76.923%}
+.flat .bill-row:nth-child(3) i:before{width:69.231%}
+.bill-chart p,.story-action,.proof p:last-child{margin-bottom:0}
+.bill-chart p{font-weight:600;min-height:3.2em}
+.twoview section{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line)}
+.big{font-size:1.45rem;font-weight:700;color:var(--teal);margin:0}
+.story dl{margin:auto 0 20px}
+.story dl div{border-bottom:1px solid var(--line);padding:9px 0}
+.story dd{font-weight:700;white-space:nowrap;margin:0}
+.story-action{background:var(--teal-soft);padding:15px;border-radius:12px}
+.actions{margin:22px 0 0;flex-wrap:wrap;justify-content:start;gap:14px 26px}
+#copied{white-space:pre-line}
+.proof{background:var(--paper-2);gap:26px;margin-top:36px}
+.proof a.btn{flex:none}
+@media(max-width:880px){.bill,.twoview{grid-template-columns:1fr;gap:18px}.proof{align-items:start;flex-direction:column}.bill,.twoview section,.proof{padding:21px}.story{padding-block:26px}.bill-row{font-size:.88rem}.bill-chart p{min-height:0}.toggle button{font-size:.82rem;padding:10px}.story .eyebrow{font-size:.72rem}}

@@ -735,3 +735,29 @@ a[href="#lab-detail"],a[href="pilot-example.txt"]{display:inline-block;padding:1
   .creds img{width:52px;height:52px}
   .creds .cap{font-size:.72rem;overflow-wrap:anywhere}
 }
+
+/* Product comparison */
+.buyer-section{padding-block:36px 54px}
+.buyer{width:100%;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);line-height:1.35;margin-block:14px}
+.buyer th,.buyer td{padding:18px 12px;text-align:center}
+.buyer thead{background:var(--ink);color:white}
+.buyer th:first-child{width:38%;text-align:left;padding-left:22px}
+.buyer tbody th{font-weight:560}
+.buyer tbody tr+tr>*{border-top:1px solid var(--line)}
+.buyer td{color:var(--muted)}
+.buyer thead th:nth-child(2){background:var(--teal)}
+.buyer td:nth-child(2){background:var(--teal-soft);color:#105b52;font-weight:750}
+.buyer-case{display:flex;gap:32px;align-items:center;border-radius:16px;margin:32px 0;background:var(--teal-soft);padding:28px}
+.buyer-case h2{font-size:1.8rem}
+.buyer-case p:last-child{margin:0}
+.buyer-case a{flex:none}
+.vendor-links{padding-left:20px;line-height:2}
+@media(max-width:780px){
+ .buyer,.buyer tbody{display:block}
+ .buyer thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .buyer tbody tr{display:grid;grid-template-columns:1fr 1fr}
+ .buyer tbody th:first-child{width:auto;grid-column:1/-1;padding:14px;background:var(--paper-2)}
+ .buyer td{font-size:.92rem;padding:10px 4px}
+ .buyer td:before{content:attr(data-brand);display:block;font-size:.8rem;font-weight:600;color:var(--ink)}
+ .buyer-case{align-items:start;flex-direction:column;padding:20px;gap:16px}
+}
