@@ -1,7 +1,7 @@
 :root{
   --paper:#faf7f1; --paper-2:#f3eee5; --card:#fffdf9;
   --ink:#14202b; --ink-2:#3b4954; --muted:#5f6b74; --line:#e3dccf;
-  --teal:#0f6f6a; --teal-soft:#e3f1ef; --amber:#a35f00; --amber-soft:#fbefdc;
+  --teal:#0f6f6a; --teal-soft:#e3f1ef; --amber:#8a5200; --amber-soft:#fbefdc;
   --radius:14px; --max:1120px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -665,3 +665,39 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
 .sub-body>*,.sub-content,.codewin,.s-card{min-width:0}
 .codewin pre{max-width:100%}
 @media(max-width:900px){.sub-body{grid-template-columns:minmax(0,1fr)}}
+
+/* v41: UX audit pass */
+#partners{border-top:0}
+section.block{padding:76px 0}
+.people-label{margin:30px 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.faq-head{align-self:start}
+@media(min-width:901px){.faq-head{position:sticky;top:96px}}
+.textlink,.faq-head a,.cmp td a,.pilot a.textlink{display:inline-block}
+.textlink{padding-top:10px;padding-bottom:6px}
+.cmp td a{padding:11px 0}
+.lab-options button{min-height:44px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+a[href="#lab-detail"],a[href="pilot-example.txt"]{display:inline-block;padding:12px 0}
+@media(max-width:700px){section.block{padding:48px 0}}
+@media(max-width:640px){
+  .layers{grid-template-columns:1fr 1fr;gap:10px}
+  .layers>div{padding:14px 14px}
+  .layers h3{font-size:.95rem}
+  .layers p{font-size:.86rem}
+  .film .pitch{margin-inline:-20px}
+  .film .pitch video{border-radius:0;width:100%}
+  .drec-bar{display:grid;gap:10px}
+  .dseg{display:grid;gap:6px}
+  .dseg[aria-label="Choose a decision"]{grid-template-columns:1fr 1fr}
+  .dseg[aria-label="Choose a view"]{grid-template-columns:repeat(3,1fr)}
+  .dseg button{padding:9px 6px;font-size:.88rem}
+}
+@media(max-width:380px){.layers{grid-template-columns:1fr}}
+.cmp th a{display:inline-block;padding:11px 0}
+#how a[href*="#payback"],#how a[href="pilot-scope.html"],#how a[href="method.html"],#how a[href^="pilot-scope"],#how a[href^="method"]{display:inline-block;padding:12px 0}
+.faq-head .small a{display:inline-block;padding:12px 0}
+@media(max-width:640px){.layers>div:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:981px){.team-grid{align-items:stretch}.team-grid .person>.lead-person{flex:1}}
+@media(min-width:981px){.team-grid .creds{min-height:172px}}
+.crumbs a{display:inline-block;padding:14px 0 12px}
+@media(max-width:900px){.toc a{padding:11px 14px}}
