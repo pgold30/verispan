@@ -10,8 +10,9 @@
 <meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=49">
-<link rel="stylesheet" href="story.css?v=1">
+<link rel="stylesheet" href="story.css?v=2">
 <script defer src="story.js?v=1"></script>
+<script defer src="timing.js?v=1"></script>
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +31,7 @@
 </div></header>
 
 <main id="main" class="wrap story">
+  <div class="paper-brand">Verispan &nbsp; / &nbsp; Finance brief &nbsp; · &nbsp; Fictional example</div>
   <div class="intro">
     <p class="eyebrow">Northstar Commerce · Fictional demo</p>
     <h1>The bill rose $1,700. Did the change work?</h1>
@@ -70,10 +72,43 @@
   </div>
   <div class="actions">
     <button class="btn primary" id="copy" hidden>Copy team summary</button>
+    <a href="verispan-finance-brief.pdf" download>Download sample finance brief (PDF)</a>
     <a href="workspace.html">Open the detailed workspace →</a>
     <a href="../index.html#film">Replay the film</a>
   </div>
   <p role="status" id="copied"></p>
+  <section id="cost-of-inaction" class="timing" hidden>
+    <div>
+      <p class="eyebrow">Cost of inaction · Separate planning example</p>
+      <h2>What would waiting cost?</h2>
+      <p>A second change could cost less during planned maintenance. Compare both options over the next 12 months.</p>
+      <div class="timing-fields">
+        <label>Monthly benefit ($)<input id="monthly" required type="number" min="0" max="10000000" value="500"></label>
+        <label>Months to wait<input id="months" required type="number" min="1" max="11" value="3"></label>
+        <label>Work cost now ($)<input id="now" required type="number" min="0" max="10000000" value="2000"></label>
+        <label>Work cost later ($)<input id="later" required type="number" min="0" max="10000000" value="800"></label>
+      </div>
+      <p id="assumptions" class="paper-brand"></p>
+      <p class="small">Estimate only. Assumes steady demand and the same monthly benefit after either rollout. Count only costs that could actually fall.</p>
+      <button type="button" id="reset-timing">Reset example</button>
+    </div>
+    <div class="timing-result" aria-live="polite" aria-atomic="true">
+      <h3 id="timing-title"></h3>
+      <div id="timing-values">
+        <dl>
+          <div><dt>Benefit missed while waiting</dt><dd id="missed"></dd></div>
+          <div><dt id="offset-label"></dt><dd id="offset"></dd></div>
+        </dl>
+        <p class="net-caption">12-month benefit after work costs</p>
+        <dl>
+          <div><dt>Act now</dt><dd id="immediate"></dd></div>
+          <div><dt id="delay-label"></dt><dd id="delayed"></dd></div>
+        </dl>
+        <p id="timing-note"></p>
+      </div>
+    </div>
+    <div class="print-actions"><button id="print-brief" class="btn primary" type="button">Print or save finance brief</button> <span class="small">Includes the film’s checkout story and your separate scenario. Inputs stay in this browser.</span></div>
+  </section>
   <section class="proof"><div><p class="eyebrow">Separate Google Cloud lab · Synthetic orders</p>
     <h2>22.7% lower compute cost</h2>
     <p>Both setups stored 67,840 orders each. The reduction covers billed checkout pod compute per 1,000 orders before credits. <a href="../lab.html">See the lab results →</a></p></div>

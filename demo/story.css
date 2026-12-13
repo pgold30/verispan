@@ -33,3 +33,38 @@
 .proof{background:var(--paper-2);gap:26px;margin-top:36px}
 .proof a.btn{flex:none}
 @media(max-width:880px){.bill,.twoview{grid-template-columns:1fr;gap:18px}.proof{align-items:start;flex-direction:column}.bill,.twoview section,.proof{padding:21px}.story{padding-block:26px}.bill-row{font-size:.88rem}.bill-chart p{min-height:0}.toggle button{font-size:.82rem;padding:10px}.story .eyebrow{font-size:.72rem}}
+
+.paper-brand{display:none}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;border-block:1px solid var(--line);margin-top:36px;padding:34px 0}
+.timing-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.timing-fields label{font-weight:600;font-size:.94rem}
+.timing-fields input{display:block;margin-top:5px;width:100%;min-width:0;font:inherit;font-size:1rem;padding:11px;border:1px solid #8a999f;border-radius:9px;background:var(--card);color:var(--ink)}
+.timing-fields input[aria-invalid=true]{border:2px solid #9b4025}
+.timing .small{margin:14px 0 0}
+#reset-timing{background:none;border:0;color:var(--teal);padding:10px 0;text-decoration:underline;font-weight:600}
+.timing-result{background:var(--teal-soft);padding:26px;border-radius:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.timing-result h3{font:650 1.75rem/1.2 var(--serif);color:#095d55}
+.timing-result dl div{border-color:#c7dad7;flex-wrap:wrap}
+.net-caption{font-weight:700;margin:0}
+#timing-note{margin:0}
+.print-actions{grid-column:1/-1;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.print-actions .small{margin:0;flex:1;min-width:210px}
+#print-brief:disabled{opacity:.5;cursor:default}
+@media(max-width:880px){.timing{grid-template-columns:minmax(0,1fr)}.timing-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.timing-fields label{font-size:.81rem}.timing-result{padding:18px}}
+@page{size:A4;margin:14mm}
+@media print{
+ body.home{font-size:10pt;line-height:1.38;background:white;print-color-adjust:exact}
+ header.site,footer.site,.story .actions,.story .proof,.story .bill,.story #copied,.story .timing-fields,.story button,.story .print-actions{display:none}
+ .story{padding:0}
+ .paper-brand{display:block;font-weight:700;color:#105c58;margin:0 0 12pt}
+ .story h1{font-size:24pt}.story h2{font-size:15pt}.story .lead,.story .big{font-size:12pt}
+ .story .eyebrow{font-size:8pt}
+ .story .twoview,.story .timing{grid-template-columns:1fr 1fr;gap:12pt;margin-top:14pt}
+ .story .twoview section,.story .timing-result{padding:12pt;border-radius:8pt}
+ .story dl{margin-bottom:8pt}.story dl div{padding:5pt 0}
+ .story .story-action{padding:8pt}
+ .story .timing{padding:16pt 0}
+ .story .small{font-size:9pt}
+ .story .timing-result h3{font-size:15pt}
+ .story .intro:after{content:"Finance   /   Order growth added $3,000. Lower unit cost offset $1,300. The bill rose from $10,000 to $11,700.";display:block;padding:10pt 12pt;background:#102c3f;color:white;border-radius:6pt}
+}
