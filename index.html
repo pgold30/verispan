@@ -11,9 +11,9 @@
 <meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
@@ -28,7 +28,7 @@
         <li class="hide-sm"><a href="#fits">Compare</a></li>
         <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
-        <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a conversation</a></li>
+        <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
       </ul>
     </nav>
   </div>
@@ -38,15 +38,68 @@
 <section class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">Google Kubernetes Engine · Design partner pilot</p>
+      <p class="eyebrow">For teams running Google Kubernetes Engine</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
-      <p class="hero-diff">Is it worth doing? Is it safe? Did you actually save?</p>
-      <p class="lead">Verispan helps you choose which cloud changes are worth making, implement them safely and check what you saved on the bill. <strong>Sometimes the best decision is to skip an expensive project with little return.</strong></p>
-      <p class="small"><strong>Start agentless.</strong> Use redacted exports for the first review. No installation or cloud access required.</p>
+      <p class="lead">Which cloud changes are worth your team’s time? Verispan helps engineering test them safely and finance check what actually changed on the bill.</p>
       <div class="ctas">
         <a class="btn primary" href="assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
-        <a class="textlink" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation</a>
+        <a class="textlink" href="#pilot-example">Watch 33 seconds</a>
       </div>
+      <p class="small">Use sample data or a CSV that stays in your browser.<br>No installation or cloud access needed.</p>
+    </div>
+    <div class="lab-panel" id="benchmark">
+      <div class="lab-head"><strong>Checkout lab</strong><span>GKE · Synthetic orders</span></div>
+      <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
+        <button type="button" aria-pressed="true" aria-controls="resize">Resize</button>
+        <button type="button" aria-pressed="false" aria-controls="scale">Autoscale</button>
+        <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
+      </div>
+      <div id="decision" aria-live="polite" aria-atomic="true">
+        <div id="resize">
+          <h2>22.7% lower <span>billed pod compute per 1,000 orders before credits</span></h2>
+          <div class="meter">Original<i style="--fill:100%"></i><b>$0.00685</b></div>
+          <div class="meter">Smaller<i style="--fill:77.3%"></i><b>$0.00529</b></div>
+          <p><strong>Passed the lab checks.</strong> Both sizes stored all 67,840 orders. Worst p95 latency improved from 62.6 to 59.0 ms.</p>
+        </div>
+        <div id="scale">
+          <h2>2.7% lower <span>estimated pod compute in a five-minute test</span></h2>
+          <div class="meter">Fixed<i style="--fill:100%"></i><b>100%</b></div>
+          <div class="meter">Autoscale<i style="--fill:97.3%"></i><b>97.3%</b></div>
+          <p><strong>Keep the fixed setup for now.</strong> Both verified 4,170 orders. Test a longer quiet period before investing in automation.</p>
+        </div>
+        <div id="revert">
+          <h2>531.7 ms <span>checkout p95 exceeded the 350 ms limit in a rollback drill</span></h2>
+          <div class="meter">Delayed<i style="--fill:100%"></i><b>531.7 ms</b></div>
+          <div class="meter">Restored<i style="--fill:6.07%"></i><b>32.3 ms</b></div>
+          <p><strong>Rolled back.</strong> Google Cloud Deploy restored the previous release. No lost or duplicate orders across the three checks.</p>
+        </div>
+      </div>
+      <a href="#lab-detail">Test scope and billing notes →</a>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How the pilot works</p>
+    <h2 id="how-title">Three questions before you count the savings</h2>
+    <div class="three-steps">
+      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p>Compare the likely savings with the work involved. Sometimes the best decision is to skip a costly project with little return.</p><a href="#payback">Calculate payback →</a></div>
+      <div><b>02 &nbsp; Optimize</b><h3>Can we do it safely?</h3><p>Test peak traffic against your service limits. Agree who can approve the change and exactly when to roll it back.</p><a href="pilot-scope.html">See the pilot steps →</a></div>
+      <div><b>03 &nbsp; Verify</b><h3>Did we actually save?</h3><p>Compare billed cost per successful order at similar demand. Separate engineering gains from changes in discounts and credits.</p><a href="method.html">Check the method →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pilot-example" aria-labelledby="memory-title">
+  <div class="wrap memory-grid" id="different">
+    <div id="readers">
+      <p class="eyebrow" id="prototype">Decision memory · Prototype example</p>
+      <h2 id="memory-title">When the same idea comes back, pick up where you left off.</h2>
+      <p>Suppose the team suggests autoscaling checkout again. One shared record explains why you waited and what would change the decision.</p>
+      <p><strong>Engineering</strong> can see that both setups passed. Repeat the test over a full traffic cycle, including quiet hours.</p>
+      <p><strong>Finance</strong> can see that the 2.7% estimate is still unverified. Compare the longer run’s billed savings with implementation costs before funding the work.</p>
+      <a class="textlink" href="record-format.html">Explore a decision record →</a>
     </div>
     <figure class="pitch">
       <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-poster.jpg" aria-label="Verispan in 33 seconds. Silent video with on-screen text.">
@@ -56,70 +109,13 @@
       <figcaption>33 seconds · Fictional retailer followed by a real GKE lab test · <a href="pitch-transcript.txt">Transcript</a></figcaption>
     </figure>
   </div>
-  <div class="wrap">
-    <div class="proof-strip" aria-label="Controlled checkout test">
-      <div><strong>79.24% lower</strong><span>Pod charges before credits</span></div>
-      <div><strong>24,000</strong><span>Synthetic orders stored across both runs</span></div>
-      <div><strong>16.2 → 16.1 ms</strong><span>Rush checkout time at the 95th percentile</span></div>
-    </div>
-    <p class="scope-note">Controlled GKE lab · One short, matched test of smaller checkout pods. The percentage applies only to those pods. <a href="#matched-test">See the costs and limits →</a></p>
-
-  </div>
-</section>
-
-<section class="block alt" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <p class="eyebrow">How the proposed pilot works</p>
-    <h2 id="how-title">Would you approve the change before a sales rush?</h2>
-    <p>In <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud">Flexera’s 2026 survey</a>, 85% of respondents identified managing cloud spend as a challenge. It ranked first for the fourth year running.</p>
-    <p><b>Here’s what would stop a rollout.</b> In a separate lab test we deliberately slowed checkout. The time to finish 95% of requests reached 531.7 ms, above the agreed 350 ms limit. Google Cloud Deploy restored the previous release. We measured 32.3 ms after rollback, with no lost or duplicate orders across the three checks.</p>
-    <p class="lead"><b>What if the change works but barely saves money?</b> In a separate five-minute test, fixed and autoscaling checkout each verified 4,170 orders. Autoscaling cut estimated pod compute cost by just 2.7%. We’d keep the fixed setup until a longer test justifies the effort. <a href="#payback">Check your break-even point →</a></p>
-    <ol class="steps">
-      <li><span class="who">Verispan</span><h3>Agentless review</h3><p>Share one recommendation with redacted workload metrics and billing data.</p></li>
-      <li><span class="who">Together</span><h3>Agree the rules</h3><p>Baseline, service targets, rollback triggers.</p></li>
-      <li><span class="who">Verispan</span><h3>Test the change</h3><p>Run it against the targets, including a rush.</p></li>
-      <li><span class="who">Your team</span><h3>Approve</h3><p>Your team decides in its own pipeline and keeps control of rollback.</p></li>
-      <li><span class="who">Together</span><h3>Monitor</h3><p>Watch targets and rollback triggers.</p></li>
-      <li><span class="who">Verispan</span><h3>Reconcile</h3><p>Check the saving against billed charges.</p></li>
-    </ol>
-    <p class="after"><b>One month later (proposed):</b> re-check the saving and reopen the decision if extra replicas, changed prices or expired credits have eroded it. The lab has not run a sustained 30-day rollout, so this step is untested.</p>
-  </div>
-</section>
-
-<section class="block" id="different" aria-labelledby="diff-title">
-  <div class="wrap">
-    <p class="eyebrow">Where it fits</p>
-    <h2 id="diff-title">From a FinOps Hub recommendation to a decision</h2>
-    <p class="lead">FinOps Hub shows opportunities, estimates savings and lets teams review and apply recommendations. Verispan takes one of those opportunities through a workload test, records your team’s decision, and ties the result to a specific cost on the bill.</p>
-    <p class="small">Use your existing metrics and rollout tools, including Cloud Deploy if you already use it. <a href="https://docs.cloud.google.com/billing/docs/how-to/finops-hub">Google Cloud FinOps Hub</a> · <a href="https://docs.cloud.google.com/deploy/docs/promote-release">Cloud Deploy approvals</a></p>
-
-    <div class="demo" id="pilot-example" aria-labelledby="pilot-example-title">
-      <div class="demo-head"><h3 id="pilot-example-title">Pilot example · Smaller checkout pods</h3></div>
-      <p>A sizing recommendation is the starting point. The pilot checks whether checkout can handle the same rush and whether billed cost per order falls.</p>
-      <div class="demo-body even">
-        <div class="explain">
-          <h4>Engineering gets a rollout decision</h4>
-          <p><strong>67,840 of 67,840 orders stored</strong> in each configuration. The worst test-cycle p95 moved from <strong>62.6 ms to 59.0 ms</strong>.</p>
-          <p>The customer-facing record includes the agreed service targets, the person who approved the change, and what would trigger a return to the previous configuration.</p>
-        </div>
-        <div class="explain">
-          <h4>Finance gets a cost comparison</h4>
-          <p><strong>$0.00685 → $0.00529 per 1,000 verified orders.</strong> Billed checkout pod compute fell <strong>22.7% before credits</strong> in the matched lab run.</p>
-          <p>Finance gets the scope and what was excluded. Shared cluster charges sit outside this saving. The record shows pending when the required billing lines are still missing.</p>
-        </div>
-      </div>
-      <p class="small" style="margin:16px 0 0">Example deliverable using matched synthetic runs in a 5.2-hour Google Cloud lab. The approval fields describe the proposed pilot.</p>
-      <div class="ctas"><a class="btn ghost" href="pilot-example.txt" download>Download the sample record</a><a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a></div>
-    </div>
-
-  </div>
 </section>
 
 <section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
     <div class="fits" id="fits">
       <p class="eyebrow">Compare approaches</p>
-      <h2 id="fits-title">Can we change it safely? Did we save?</h2>
+      <h2 id="fits-title">One record for engineering and finance</h2>
       <p class="lead">Verispan puts the service test, named approval and billed cost per order in one record for each change.</p>
       <div class="tablewrap">
         <table class="cmp" aria-describedby="compare-note">
@@ -142,94 +138,16 @@
   </div>
 </section>
 
-<section class="block" id="prototype" aria-labelledby="proto-title">
-  <div class="wrap">
-    <p class="eyebrow">Working prototype</p>
-    <h2 id="proto-title">What the record looks like in the lab prototype</h2>
-    <div class="proto-top">
-    <figure class="record" aria-labelledby="rec-title" style="margin:0">
-      <div class="rh"><b id="rec-title">Sample pilot record</b><span class="small">Lab data · checkout service</span></div>
-      <ol>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Change tested</div><div class="d">Smaller checkout pods, from a GKE sizing suggestion</div></div><span class="pill ok">✓ Tested</span></li>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Service checks</div><div class="d">67,840 of 67,840 orders stored. Worst p95 62.6 → 59.0 ms</div></div><span class="pill ok">✓ Passed</span></li>
-        <li><span class="dot wait" aria-hidden="true">…</span><div><div class="k">Approval and rollback</div><div class="d">Recorded by your team in its own pipeline, with a named owner</div></div><span class="pill wait">… Your team</span></li>
-        <li><span class="dot" aria-hidden="true">✓</span><div><div class="k">Billed comparison</div><div class="d">$0.00685 → $0.00529 per 1,000 orders. −22.7% before credits</div></div><span class="pill ok">✓ Billed</span></li>
-      </ol>
-      <p class="rnote">Pod compute only. Shared cluster charges are reported separately.</p>
-    </figure>
-    <div class="proto-side">
-      <p class="lead">One register, four evidence checks per change. Demo view with fictional data.</p>
-      <p>Engineering sees what changed and what was checked. Finance sees what the bill confirmed, after the same change.</p>
-      <p class="small">The full register below keeps one row like this for every change.</p>
-    </div>
-    </div>
-      <figure class="proto">
-        <div class="frame" tabindex="0" role="region" aria-label="Screenshot of the demo register. Scroll to see more."><img src="prototype-demo.png?v=3" width="1280" height="2490" loading="lazy" alt="Screenshot of the Verispan audit and savings register demo with fictional data: four summary counts, a table ranking four candidate changes by payback with a Day 7 and Day 30 follow-up, a budget investigation, and a register of four changes where each row shows four evidence steps: service check, approval, rollback and billing"></div>
-        <figcaption><b>Working lab prototype.</b> The register ranks candidate changes, records who approved each one, how it performed and what billing confirmed, and flags a saving that fades after a month. This is the demo view with fictional data. No customer has used it yet. <a href="prototype-demo.png?v=3">Open the full-size screenshot</a>.</figcaption>
-      </figure>
-  </div>
-</section>
-
-<section class="block alt" id="benchmark" aria-labelledby="bench-title">
-  <div class="wrap">
-    <p class="eyebrow">Benchmark</p>
-    <h2 id="bench-title">What we tested before talking to customers</h2>
-    <p><span class="lab-badge"><img src="logo.svg" width="16" height="16" alt=""> Controlled Google Cloud lab</span></p>
-
-    <div class="stats">
-      <div class="stat"><span class="tag">Lab scale</span><div class="v">240,150</div><div class="l">synthetic checkouts verified in the database</div><p class="s">Across the lab experiments and the rollback check.</p></div>
-      <div class="stat"><span class="tag">Modeled</span><div class="v">22.5%</div><div class="l">lower modeled pod compute cost per 1,000 orders</div><p class="s">Rightsizing experiment. A modeled figure from measured usage.</p></div>
-      <div class="stat"><span class="tag">Billed, before credits</span><div class="v">22.7%</div><div class="l">lower billed pod compute cost before credits</div><p class="s">A separate follow-on run, read from billing data.</p></div>
-    </div>
-    <p class="caveat"><span aria-hidden="true">ⓘ</span><span>Both percentages apply to the tested pod compute only, not to a whole cloud bill. They come from a controlled lab with synthetic traffic. Customer results remain to be validated.</span></p>
-
-    <div class="demo" id="decision" aria-labelledby="demo-title">
-      <div class="demo-head">
-        <div>
-          <p class="eyebrow" style="margin-bottom:.4em">Approval decision, step by step</p>
-          <h3 id="demo-title">Would this change be approved?</h3>
-        </div>
-        <fieldset class="seg">
-          <legend>Choose a lab outcome</legend>
-          <input type="radio" name="outcome" id="o-held" value="held" checked>
-          <label for="o-held"><span aria-hidden="true">⏸</span> Rush test held</label>
-          <input type="radio" name="outcome" id="o-pass" value="passed">
-          <label for="o-pass"><span aria-hidden="true">✓</span> Rightsizing passed</label>
-        </fieldset>
-      </div>
-
-      <div class="demo-body">
-        <div aria-live="polite" id="result">
-          <!-- filled by script; default content for no-JS -->
-          <div class="status held"><span class="sym" aria-hidden="true">⏸</span><span>Held: not approved for deployment<small>Initial combined configuration</small></span></div>
-          <p>Rush p95 reached 509 ms against a 350 ms lab limit.</p>
-        </div>
-        <aside class="explain" aria-label="What p95 means">
-          <h4>What is p95?</h4>
-          <p>Line up every request in the rush test from fastest to slowest. The p95 is the time that 95 out of 100 requests beat. It shows how the slowest few customers experience a busy moment, which an average hides.</p>
-          <h4>Why a rush test?</h4>
-          <p>A cheaper setup can look fine on a quiet day and still slow checkout at peak. The rush test checks the agreed limit when it matters most.</p>
-        </aside>
-      </div>
-      <p class="illus">Historical lab illustration using sample data. Not a customer result.</p>
-    </div>
-
-    <p class="more"><a class="textlink" href="method.html">How the lab was run: protocol, gates and run log <span aria-hidden="true">→</span></a></p>
-
-
-
-  </div>
-</section>
-
 <section class="block" id="lab-detail" aria-labelledby="labdetail-title">
   <div class="wrap">
     <p class="eyebrow">Lab detail</p>
     <h2 id="labdetail-title">What the lab numbers mean</h2>
-    <p class="lead">Check the scope of the lab result, then use your own numbers to decide if a project is worth testing.</p>
+    <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
+    <p>Each tab above shows a separate experiment. The p95 time is how long it took 95% of requests to finish. The rollback drill used a deliberate delay. <a href="method.html">Read the test method →</a></p>
     <div id="matched-test" class="matched-note">
       <h3>What the 79.24% measures</h3>
       <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
-      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test below used a different configuration.</p>
+      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test above used a different configuration.</p>
     </div>
     <div class="calc" id="payback" aria-labelledby="calc-title">
       <div>
@@ -281,118 +199,21 @@
   </div>
 </section>
 
-<section class="block alt" id="readers" aria-labelledby="readers-title">
-  <div class="wrap">
-    <p class="eyebrow">Who it is for</p>
-    <h2 id="readers-title">One record, three readers</h2>
-    <p class="lead">The same record answers different questions for different people.</p>
-    <div class="aud">
-      <article class="c">
-        <h3>Platform engineers</h3>
-        <p class="sub">What was tested, and what rolls back.</p>
-        <ul>
-          <li>A peak-load test against your service targets before anyone approves.</li>
-          <li>Your pipeline approves. You keep the rollback.</li>
-          <li>The lab method, run log and limits are public.</li>
-        </ul>
-        <a class="textlink" href="method.html">Read the lab method <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="c">
-        <h3>Finance and audit</h3>
-        <p class="sub">Evidence you can file. <span class="pill wait">… Hypothesis</span></p>
-        <ul>
-          <li>Who approved the change, what was checked, what the bill confirmed.</li>
-          <li>Before and after per successful order, with credits shown separately.</li>
-          <li>The same fields every time, in a published draft format.</li>
-        </ul>
-        <a class="textlink" href="record-format.html">See the record format <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="c">
-        <h3>Investors</h3>
-        <p class="sub">Stage and direction.</p>
-        <ul>
-          <li>Concept stage: tested in a lab on one GKE workload, no customers yet.</li>
-          <li>The expansion path and trust ladder below are labelled exploring.</li>
-          <li>Pricing is a hypothesis we are testing in interviews.</li>
-        </ul>
-        <a class="textlink" href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20investor%20memo">Ask for the investor memo <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-
-    <div class="road" id="roadmap">
-      <h3>Where it could go</h3>
-      <p class="small"><b>Exploring, not built.</b> The pilot covers the first rungs only.</p>
-      <div class="road-grid">
-        <div>
-          <h4>Expansion path</h4>
-          <ol class="path">
-            <li><span class="pill ok">✓ Tested in lab</span><b>GKE rightsizing with a verified record.</b> One workload, pod compute.</li>
-            <li><span class="pill wait">… Exploring</span><b>Other cost changes.</b> For example Spot, commitments, scheduling and storage, each with the same approval and bill check.</li>
-            <li><span class="pill wait">… Exploring</span><b>Other clouds.</b> Using the FOCUS billing format where it carries what we need.</li>
-            <li><span class="pill wait">… Exploring</span><b>AI spend.</b> Cost per task and model choice, with the same record.</li>
-          </ol>
-        </div>
-        <div>
-          <h4>Trust ladder</h4>
-          <ol class="path">
-            <li><span class="pill ok">✓ In the pilot</span><b>Read-only.</b> Assess and recommend. Nothing changes.</li>
-            <li><span class="pill ok">✓ Tested in lab</span><b>Approve each change.</b> Your team approves in its own pipeline and keeps rollback.</li>
-            <li><span class="pill wait">… Exploring</span><b>Opt-in automation for low-risk change types.</b> Only after a number of verified successes agreed with you, with rollback ready and a named owner.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block partners" id="partners" aria-labelledby="partners-title">
-  <div class="wrap grid">
-    <figure class="hero-img side"><img src="evidence.jpg" width="1600" height="840" loading="lazy" alt="Illustration: an arc links three points, the first marked with a check, above a stack of signed records."></figure>
-    <div>
-      <p class="eyebrow">Design partners</p>
-      <h2 id="partners-title">Help shape it from the first workload.</h2>
-      <p class="lead">We are looking for GKE teams with a cost recommendation they want to validate on a real workload.</p>
-      <div class="two">
-        <div><h3>You get</h3><ul><li>A say in what gets built and what doesn't</li><li>A pilot on one workload, on terms agreed together</li><li>The approval record and reconciled cost summary to keep</li></ul></div>
-        <div><h3>We ask for</h3><ul><li>Redacted usage and cost data for one workload</li><li>A platform lead and a finance or FinOps contact</li><li>About an hour a week of their time during the pilot</li></ul></div>
-      </div>
-      <div class="ctas"><a class="btn primary" href="mailto:loschi.pablo@gmail.com?subject=Verispan%20design%20partner">Ask about being a design partner <span aria-hidden="true">→</span></a></div>
-    </div>
-  </div>
-</section>
-
 <section class="block alt pilot" id="pilot" aria-labelledby="pilot-title">
-  <div class="wrap grid">
+  <div class="wrap grid" id="partners">
     <div>
-      <p class="eyebrow">Pilot</p>
-      <h2 id="pilot-title">Bring one workload. Agree what success means.</h2>
-      <p class="lead">Bring one GKE workload and one recommendation you want to validate, such as a sizing suggestion from FinOps Hub.</p>
-      <p>Start with existing exports. Your team decides whether to test or deploy. The final record shows service results, approval and the cost change supported by billing.</p>
+      <p class="eyebrow">Supervised GKE pilot</p>
+      <h2 id="pilot-title">Bring one recommendation you’re unsure about.</h2>
+      <p>Start with redacted exports for one workload. Your team controls testing and deployment. We agree on the cost baseline, service targets and rollback rules together.</p>
       <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
-      <p class="small">No sales pitch: we want to hear how your team decides on cost changes today. Slots are Monday to Friday, 14:00–18:00 Berlin time, shown in your time zone. Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20conversation">Write to Pablo Loschi</a>.</p>
     </div>
-    <div>
-      <h3 class="list-h">Success criteria we would agree first</h3>
-    <ul class="criteria" aria-label="Success criteria to agree">
-      <li><b>Cost baseline</b><span>Which costs count, the unit (for example cost per 1,000 orders), and the period it is measured over.</span></li>
-      <li><b>Service targets</b><span>The latency and error limits a change must hold, including under a rush test.</span></li>
-      <li><b>Rollback conditions</b><span>What triggers a reversal, how fast, and who makes the call.</span></li>
-      <li><b>Approval</b><span>Who approves a change before deployment, and what evidence they need to see.</span></li>
-      <li><b>Reconciliation</b><span>How the result is confirmed once billing data arrives.</span></li>
-    </ul>
+    <div class="review-summary">
+      <h3>Free assessment</h3>
+      <p>Use aggregate costs and order counts to see whether higher spend came from more orders or a higher cost per order. <a href="assessment.html">Try the sample →</a></p>
+      <h3>What a full review adds</h3>
+      <p>A workload test, an approval history and a billing comparison. Your team gets a written decision, the evidence behind it and a reason to revisit it.</p>
+      <a href="pilot-example.txt">Read a sample review →</a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="access wide" aria-labelledby="access-title">
-        <h3 id="access-title">Optional Google Cloud access</h3>
-        <p class="small" style="margin-top:0">The initial review needs no permissions. For ongoing checks, your security team can approve scoped access to existing data.</p>
-        <table>
-          <tr><td><code>roles/container.viewer</code></td><td>Read the cluster and workload configuration</td></tr>
-          <tr><td><code>roles/monitoring.viewer</code></td><td>Read CPU, memory and latency metrics</td></tr>
-          <tr><td><code>roles/bigquery.dataViewer</code><br><code>roles/bigquery.jobUser</code></td><td>Run queries in an agreed project with read access to a scoped billing view</td></tr>
-        </table>
-        <p class="small" style="margin:10px 0 0"><b>What leaves your project:</b> aggregated usage and cost figures for the pilot workload. No application data or customer records.</p>
-      </div>
   </div>
 </section>
 
@@ -472,16 +293,14 @@
       <p class="small">Still unsure? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask us directly</a>.</p>
     </div>
     <div class="faq">
-      <details><summary>Is Verispan a product I can install?</summary><p>Not yet. Verispan is an early-stage concept. The method has been tested in a controlled Google Cloud lab with a working prototype of the approval and savings record. No customer has used it, and a first pilot is how we would test it with a real workload.</p></details>
+      <details><summary>What can we use today?</summary><p>The free assessment runs in your browser. We’re inviting design partners to try a supervised review of one GKE workload. The prototype has been tested in a controlled lab. Customer outcomes remain unproven.</p></details>
       <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a Google Cloud recommendation you want to evaluate. FinOps Hub finds and ranks the opportunity. We do not replace it. We test the change against your workload’s service targets, record the approval in your rollout process and check the scoped cost change once the billing export covers it.</p></details>
       <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
       <details><summary>Do we need to install an agent?</summary><p>No. Start with redacted exports of configuration, usage and costs. If a check needs more evidence, such as counts of missing orders, your team can provide aggregate results. We flag anything we cannot verify. Live tests and deployments require separate approval.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
-      <details><summary>Can finance use the data in a FOCUS format?</summary><p>Partly. The lab prototype can export cost lines as a CSV whose period, currency and charge-category columns use <a href="https://focus.finops.org/" target="_blank" rel="noreferrer">FOCUS</a> v1.5 column names. The cost columns are custom, because our figures are before credits, while billed cost in Google’s FOCUS export already includes credits. Verispan is not FOCUS-certified.</p></details>
       <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
-      <details><summary>Do you use AI to make changes?</summary><p>Not in the initial model. AI assistance is an area we will evaluate, and use only where it adds measurable value and stays inside the same approval and rollback rules.</p></details>
     </div>
   </div>
 </section>
@@ -500,45 +319,24 @@
 
 <footer class="site">
   <div class="wrap">
-    <span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span>
+    <span><b style="color:var(--ink)">Verispan</b> · Independent GKE pilot.</span>
     <span>Lab figures come from a controlled Google Cloud lab with synthetic traffic. Customer results remain to be validated.</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  var states = {
-    held: {
-      cls:'held', sym:'⏸', title:'Held: not approved for deployment', sub:'Initial combined configuration',
-      chart:'<div class="chart" role="img" aria-label="Rush p95 509 milliseconds, above the 350 millisecond limit">'
-        +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="bar held" style="width:84.8%">509 ms</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
-        +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
-      verdicts:[['Service verdict','Held','held'],['Financial verdict','Not started: nothing was deployed','']],
-      checks:[['✕','Rush p95: 509 ms against a 350 ms lab limit. Over the limit by 159 ms.']],
-      decision:'<b>What it means for approval:</b> the change is not put forward for approval. It stays held until the configuration is revised and the rush test passes again. The customer would see the failed check in the record, not a deployment request.'
-    },
-    passed: {
-      cls:'passed', sym:'✓', title:'Passed: ready to put forward for approval', sub:'Rightsizing setup',
-      chart:'<div class="chart" role="img" aria-label="Rush p95 within the 350 millisecond limit">'
-        +'<div class="row"><span class="lbl">Rush p95</span><div class="track"><div class="zone" style="width:58.3%">Within limit</div><div class="limit" style="left:58.3%"><span>Limit 350 ms</span></div></div></div>'
-        +'<div class="axis" aria-hidden="true"><span>0</span><span>120</span><span>240</span><span>360</span><span>480</span><span>600 ms</span></div></div>',
-      verdicts:[['Service verdict','Eligible for review','passed'],['Financial verdict','Billing pending: no saving is counted until billed charges arrive','pending']],
-      checks:[['✓','Rush p95 stayed within the 350 ms lab limit.'],['✓','The rightsizing setup passed its lab checks.']],
-      decision:'<b>What it means for approval:</b> the change would go to the customer for a decision, with the test record attached. Nothing is deployed until they approve, and the agreed rollback condition applies once it is live.'
-    }
-  };
-  var out = document.getElementById('result');
-  function render(key){
-    var s = states[key];
-    var checks = s.checks.map(function(c){return '<li><span class="m" aria-hidden="true">'+c[0]+'</span><span><span class="vh">'+(c[0]==='✓'?'Passed: ':'Failed: ')+'</span>'+c[1]+'</span></li>';}).join('');
-    out.innerHTML = '<div class="status '+s.cls+'"><span class="sym" aria-hidden="true">'+s.sym+'</span><span>'+s.title+'<small>'+s.sub+'</small></span></div>'
-      + '<dl class="verdicts">'+s.verdicts.map(function(v){return '<div class="v '+v[2]+'"><dt>'+v[0]+'</dt><dd>'+v[1]+'</dd></div>';}).join('')+'</dl>'
-      + s.chart + '<ul class="checks">'+checks+'</ul><p class="decision">'+s.decision+'</p>';
+  const options = document.querySelector('.lab-options');
+  const buttons = options.querySelectorAll('button');
+  function selectTest(active){
+    buttons.forEach(button=>{
+      button.setAttribute('aria-pressed', String(button===active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button!==active;
+    });
   }
-  document.querySelectorAll('input[name="outcome"]').forEach(function(r){
-    r.addEventListener('change', function(){ render(r.value); });
-  });
-  render(document.querySelector('input[name="outcome"]:checked').value);
+  buttons.forEach(button=>button.addEventListener('click',()=>selectTest(button)));
+  selectTest(buttons[0]);
+  options.hidden=false;
   function payback(spend,rate,cost){
     if (![spend,rate,cost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||rate>100) return null;
     const monthly=spend*rate/100;
