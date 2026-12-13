@@ -6,11 +6,23 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>The $1,700 checkout question · Verispan</title>
-<meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
+<title>The $1,700 checkout question · Verispan demo</title>
+<meta name="description" content="A fictional store’s bill rose $1,700 while each order got 10% cheaper. See what engineering and finance each check, and why $700 is still to recover. Fictional data.">
+<meta property="og:site_name" content="Verispan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The $1,700 checkout question · Verispan demo">
+<meta property="og:description" content="A fictional store’s bill rose $1,700 while each order got 10% cheaper. See what engineering and finance each check, and why $700 is still to recover. Fictional data.">
+<meta property="og:url" content="https://pgold30.github.io/verispan/demo/">
+<meta property="og:image" content="https://pgold30.github.io/verispan/social/card-demo.png">
+<meta property="og:image:alt" content="Verispan demo card: the bill rose $1,700, checkout held at 132 ms and $700 is still to recover. Fictional example.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The $1,700 checkout question · Verispan demo">
+<meta name="twitter:description" content="A fictional store’s bill rose $1,700 while each order got 10% cheaper. See what engineering and finance each check, and why $700 is still to recover. Fictional data.">
+<meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-demo.png">
+<meta name="twitter:image:alt" content="Verispan demo card: the bill rose $1,700, checkout held at 132 ms and $700 is still to recover. Fictional example.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=52">
-<link rel="stylesheet" href="story.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=53">
+<link rel="stylesheet" href="story.css?v=4">
 <script defer src="story.js?v=1"></script>
 <script defer src="timing.js?v=1"></script>
 </head>
@@ -67,16 +79,14 @@
       <p class="big">$700 left to recover</p>
       <p>The team expected $1,600 in savings. The result fell $300 short of that forecast.</p>
       <dl><div><dt>Benefit at 1.3 million orders</dt><dd>$1,300</dd></div><div><dt>One-time work cost</dt><dd>$2,000</dd></div></dl>
-      <p class="story-action"><strong>Check the next bill.</strong> <a href="monthly.html">See what happens next month →</a></p>
+      <p class="story-action"><strong>Check the next bill.</strong> The first month ended $700 short of payback.</p>
     </section>
   </div>
-  <div class="actions">
-    <button class="btn primary" id="copy" hidden>Copy team summary</button>
-    <a href="verispan-finance-brief.pdf" download>Download November brief (PDF)</a>
-    <a href="monthly.html">Try the monthly CFO report →</a>
-    <a href="workspace.html">Open the detailed workspace →</a>
-    <a href="../index.html#film">Replay the film</a>
-  </div>
+  <section class="next-step" aria-labelledby="next-t">
+    <div><p class="eyebrow">Next</p><h2 id="next-t">Did it pay off next month?</h2><p>Follow the same change into December. See what finance and engineering do next.</p></div>
+    <a class="btn primary" href="monthly.html">See the December bill <span aria-hidden="true">→</span></a>
+  </section>
+  <p class="secondary-links">More from this demo: <button type="button" class="linklike" id="copy" hidden>Copy team summary</button><a href="verispan-finance-brief.pdf" download>November brief (PDF)</a><a href="#cost-of-inaction">Compare acting now with waiting</a><a href="workspace.html">Detailed workspace</a><a href="../index.html#film">Replay the film</a></p>
   <p role="status" id="copied"></p>
   <section id="cost-of-inaction" class="timing" hidden>
     <div>
