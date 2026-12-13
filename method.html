@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="How the controlled GKE lab measured service checks, order integrity and billed pod compute, and what the results do not show.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=53">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=58">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
   </div>
 </div></section>
 <div class="wrap sub-body">
-  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and gates</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and gates</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a><a href="#capacity">Capacity vs. bill</a></nav>
   <div class="sub-content">
     <section class="sub-sec" id="setups" aria-labelledby="setups-t"><h2 id="setups-t">Setups compared</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><span class="pill line tag">Original</span><h3>250m CPU, 256Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill tag">Rightsized</span><h3>150m CPU, 160Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill amber tag">Combined</span><h3>150m CPU, 160Mi memory</h3><p>Plus autoscaling and scheduled work. 2 to 8 copies.</p></div></div></section>
     <section class="sub-sec" id="traffic" aria-labelledby="traffic-t"><h2 id="traffic-t">Traffic and gates</h2><div class="cards"><div class="s-card"><h3>Each run</h3><p>Quiet (8 orders/s for 120 s), rush (48 orders/s for 310 s), recovery (14 orders/s for 70 s): 16,820 orders.</p></div><div class="s-card"><h3>Order</h3><p>Six runs in reverse order (original, rightsized, combined, combined, rightsized, original) to balance out drift.</p></div><div class="s-card"><h3>Gates a setup had to pass</h3><p>Zero errors, duplicates or skipped requests; rush p95 at or below 350 ms; every confirmed order found in the database.</p></div></div></section>
@@ -51,6 +51,48 @@
     <section class="sub-sec" id="cost" aria-labelledby="cost-t"><h2 id="cost-t">Cost result</h2><div class="cards"><div class="s-card"><span class="big">−22.5%</span><p>Modeled pod compute per 1,000 orders: $0.000721 → $0.000559.</p></div><div class="s-card"><span class="big">−22.7%</span><p>Billed pod compute before credits, 5.2-hour check: $0.4647 → $0.3590.</p></div><div class="s-card"><span class="big amber">−15.0%</span><p>Combined setup, modeled. Less than rightsizing alone, because on a rush-heavy profile scaling up and cooling down offset the quiet-hour savings.</p></div></div><div class="s-card amber" style="margin-top:16px"><h3>Shared costs: 46.9% could not be attributed</h3><p>In the 5.2-hour billing window, 46.9% of the cluster’s spend (cluster management, monitoring, networking) could not be attributed to the tested workloads. That is why a workload saving should never be scaled up to a whole bill.</p></div></section>
     <section class="sub-sec" id="limits" aria-labelledby="limits-t"><h2 id="limits-t">Limits</h2><ul class="ticks open"><li>Synthetic traffic and a single small storefront; real workloads behave differently.</li><li>Modeled costs use list prices for one region; discounts and credits were excluded.</li><li>Zero failures in 33,640 orders per setup bounds the true failure rate below about 0.009% (one-sided 95%), assuming failures are independent, which real failures may not be.</li></ul></section>
 
+    <section class="sub-sec capacity" id="capacity" aria-labelledby="capacity-t">
+      <p class="eyebrow">Fictional example · Local prototype</p>
+      <h2 id="capacity-t">30% less capacity requested. Why is the bill unchanged?</h2>
+      <p class="lede">Pods can ask for less CPU while the machines underneath stay the same, and you pay for the machines. In every case below, demand and rates are equal, service checks pass and requested CPU is 30% lower. Choose what happened to the machines.</p>
+      <div class="cap" data-cap>
+        <div class="dseg cap-tabs" role="group" aria-label="What happened to the machines" hidden></div>
+        <div class="cap-cases" aria-live="polite">
+          <article class="cap-case" id="cap-same" data-label="Same machines" aria-labelledby="cap-same-t">
+            <h3 id="cap-same-t">Same machines</h3>
+            <p class="cap-fact">Paid machine-hours did not change. The freed room is available to other workloads.</p>
+            <p class="cap-out"><b class="zero">$0</b><span>off the bill in this example. Capacity was freed, not money.</span></p>
+            <dl class="cap-checks">
+              <div><dt>Engineering checks</dt><dd>Whether workloads can safely fit on fewer machines.</dd></div>
+              <div><dt>Finance checks</dt><dd>Nothing to count yet. Estimated capacity value is never added to billed savings.</dd></div>
+            </dl>
+            <p class="cap-next"><b>Next action</b> Test whether other workloads can move onto the freed room.</p>
+          </article>
+          <article class="cap-case" id="cap-fewer" data-label="Fewer paid hours" aria-labelledby="cap-fewer-t">
+            <h3 id="cap-fewer-t">Fewer paid hours</h3>
+            <p class="cap-fact">A dedicated pool used 24 fewer paid machine-hours in the month.</p>
+            <p class="cap-out"><b>$1.50</b><span>less per 1,000 successful orders, shown by the fictional matched bill after credits. The 24 hours alone don’t prove a dollar figure.</span></p>
+            <dl class="cap-checks">
+              <div><dt>Engineering checks</dt><dd>Service checks still pass at equal demand.</dd></div>
+              <div><dt>Finance checks</dt><dd>The matched bill for the same orders. Only a complete bill counts.</dd></div>
+            </dl>
+            <p class="cap-next"><b>Next action</b> Record the saving once the month’s bill is complete.</p>
+          </article>
+          <article class="cap-case" id="cap-commit" data-label="Spending commitment" aria-labelledby="cap-commit-t">
+            <h3 id="cap-commit-t">Spending commitment</h3>
+            <p class="cap-fact">Capacity use fell, but a minimum spending commitment kept the scoped net charge flat.</p>
+            <p class="cap-out"><b class="zero">$0</b><span>reduction this period. The commitment is still paid.</span></p>
+            <dl class="cap-checks">
+              <div><dt>Engineering checks</dt><dd>Nothing more on service: the checks passed.</dd></div>
+              <div><dt>Finance checks</dt><dd>Whether the freed commitment can cover other eligible usage.</dd></div>
+            </dl>
+            <p class="cap-next"><b>Next action</b> Ask finance if the commitment can cover other eligible usage.</p>
+          </article>
+        </div>
+      </div>
+      <p class="cap-rule"><b>Incomplete evidence stays pending.</b> If costs are shared or the bill is incomplete, the result is pending, and unknown never equals zero.</p>
+      <p class="small">Fictional numbers from the local prototype. This example does not connect to a cluster, and it is not the 22.7% lab result or the Northstar story.</p>
+    </section>
   </div>
 </div>
 <section class="closing" aria-labelledby="close-title">
@@ -67,4 +109,5 @@
     <span>Lab figures come from a controlled Google Cloud lab with synthetic traffic. Customer results remain to be validated.</span>
   </div>
 </footer>
+<script src="capacity.js?v=1" defer></script>
 </body></html>

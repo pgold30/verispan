@@ -823,3 +823,49 @@ ol.sources li{break-inside:avoid;margin:4px 0}
 h2.h3like{font-family:var(--font);font-size:1.15rem;font-weight:700;letter-spacing:0;margin:0 0 8px}
 .strengths h2.h3like{font-size:1.1rem}
 #sources{margin-top:30px}
+
+/* v54: capacity example (method.html#capacity) */
+.capacity .cap{margin-top:20px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;box-shadow:0 22px 44px -32px rgba(20,32,43,.4)}
+.cap-tabs{padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+.cap-tabs[hidden]{display:none}
+.cap-tabs button[aria-pressed="true"]::before{content:"✓ "}
+.cap-case{padding:24px 26px}
+.cap-case h3{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.65rem);margin:0 0 6px;letter-spacing:-.01em}
+.cap-fact{margin:0;color:var(--ink-2)}
+.cap-out{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:16px 0 18px}
+.cap-out b{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.cap-out b.zero{color:var(--amber)}
+.cap-out span{flex:1 1 16rem;color:var(--ink);font-weight:600}
+.cap-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.cap-checks>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.cap-checks dt{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.cap-checks dd{margin:0;color:var(--ink-2);font-size:.97rem}
+.cap-next{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+.cap-next b{display:inline-block;margin-right:8px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.cap.js .cap-case{display:none}
+.cap.js .cap-case.on{display:block}
+.cap:not(.js) .cap-case+.cap-case{border-top:1px solid var(--line)}
+.cap-rule{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--amber-soft);border:1px solid #ecd5ab;color:var(--ink);max-width:none}
+@media(max-width:640px){.cap-checks{grid-template-columns:1fr}.cap-case{padding:20px 18px}.cap-tabs{padding:12px 14px}.cap-tabs button{flex:1 1 auto}.cap-out b{font-size:2.2rem}}
+
+/* v55: pilot-scope evidence kinds, compare links and notes */
+.evid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.evid3>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.evid3 h3{margin:8px 0 6px;font-size:1.04rem}
+.evid3 p{margin:0;color:var(--ink-2);font-size:.95rem}
+.trust-result{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:var(--teal-soft);color:var(--ink);max-width:none}
+table.buyer td[data-brand="Verispan"] a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.proto-note{margin:14px 0 0;color:var(--ink-2);font-size:.95rem}
+.proto-note .pill{margin-right:8px}
+@media(max-width:820px){.evid3{grid-template-columns:1fr}}
+@media(max-width:700px){.cards[style*="repeat(3"]{grid-template-columns:1fr!important}}
+
+@media(max-width:820px){
+  .evid3{gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+  .evid3>div{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 16px;background:transparent}
+  .evid3>div:first-child{border-top:0}
+  .evid3 h3{display:inline;margin:0 0 0 6px;font-size:1rem}
+  .evid3 p{margin-top:5px;font-size:.92rem}
+  .trust-result{margin-top:14px;padding:12px 16px}
+}
+.sub-sec>p.cap-rule,.sub-sec>p.trust-result{max-width:none}

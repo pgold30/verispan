@@ -54,7 +54,7 @@
 @page{size:A4;margin:14mm}
 @media print{
  body.home{font-size:10pt;line-height:1.38;background:white;print-color-adjust:exact}
- header.site,footer.site,.story .actions,.story .secondary-links,.story .next-step,.story .proof,.story .bill,.story #copied,.story .timing-fields,.story button,.story .print-actions{display:none}
+ header.site,footer.site,.story .actions,.story .secondary-links,.story .next-step,.story .nextbill,.story .proof,.story .bill,.story #copied,.story .timing-fields,.story button,.story .print-actions{display:none}
  .story{padding:0}
  .paper-brand{display:block;font-weight:700;color:#105c58;margin:0 0 12pt}
  .story h1{font-size:24pt}.story h2{font-size:15pt}.story .lead,.story .big{font-size:12pt}
