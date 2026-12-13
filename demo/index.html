@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Live Demo (Fictional Data) · Verispan</title>
+<meta name="description" content="Read-only interactive prototype demo of Verispan using fictional Northstar Commerce GKE data. Runs locally in your browser with zero uploads or cloud credentials.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=48">
+<link rel="stylesheet" href="demo.css?v=1">
+<script defer src="demo.js?v=1"></script>
+</head>
+<body class="home sub">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html" aria-label="Verispan, home"><img src="../logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul>
+    <li><a href="../index.html#how">How it works</a></li>
+    <li><a href="../decision-memory.html">Decision memory</a></li>
+    <li class="hide-sm"><a href="../compare.html">Compare</a></li>
+    <li class="hide-sm"><a href="../index.html#trust">Trust</a></li>
+    <li class="hide-sm"><a href="../team.html">Team</a></li>
+    <li class="hide-sm"><a href="../index.html#faq">FAQ</a></li>
+    <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main">
+  <section class="subhero demo-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <span>Live Demo (Fictional Data)</span></nav>
+      <div class="demo-notice" role="note">
+        <strong>Demo with fictional data. No customer has used it.</strong>
+        <span>Sample workspace: <code>Northstar Commerce</code> (<code>northstar-commerce-demo</code>). Zero logins, zero network requests, and zero real credentials.</span>
+      </div>
+      <p class="eyebrow">Read-only UI Prototype · GKE Verification Workspace</p>
+      <h1>Verispan interactive prototype</h1>
+      <p class="lead">Select a queued fictional recommendation to inspect its service checks, demand-adjusted billing bridge, append-only evidence chain, Decision Memory history, and sanitized engineering handoff brief.</p>
+      <div class="demo-actions">
+        <div class="filter-pills" role="group" aria-label="Filter queue by status">
+          <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All (4)</button>
+          <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Sandbox Verified</button>
+          <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">Held / Retest</button>
+          <button type="button" class="pill-btn" data-filter="evidence" aria-pressed="false">Needs Evidence</button>
+        </div>
+        <div class="csv-loader">
+          <label for="csv-input" class="btn ghost">Test local 4-column CSV (browser only)</label>
+          <input id="csv-input" type="file" accept=".csv,text/csv" class="vh">
+        </div>
+      </div>
+      <p id="csv-status" class="small" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block demo-workspace" aria-label="Audit Register and Decision Inspector">
+    <div class="wrap demo-grid">
+      <aside class="queue-col" aria-labelledby="queue-heading">
+        <div class="s-card">
+          <h2 id="queue-heading">Audit Register</h2>
+          <p class="small">Select a decision record to inspect full evidence and history.</p>
+          <ul id="audit-list" class="audit-list"></ul>
+        </div>
+      </aside>
+
+      <div class="detail-col" aria-live="polite">
+        <article class="s-card brief-card" id="brief-card">
+          <div class="brief-head">
+            <div>
+              <span id="brief-id" class="pill line"></span>
+              <span id="brief-status" class="pill"></span>
+            </div>
+            <span id="brief-owner" class="small"></span>
+          </div>
+          <h2 id="brief-title"></h2>
+          <p id="brief-verdict" class="verdict-banner"></p>
+
+          <div class="three-q" id="three-q">
+            <div class="q-box"><h3>Is it worth doing?</h3><p id="q-worth"></p></div>
+            <div class="q-box"><h3>Is it safe?</h3><p id="q-safe"></p></div>
+            <div class="q-box"><h3>Did the bill fall?</h3><p id="q-bill"></p></div>
+          </div>
+
+          <section class="bars-sec" aria-labelledby="bars-heading">
+            <h3 id="bars-heading">Before vs. After Verification Bars</h3>
+            <div id="bars-root" class="bars-root"></div>
+          </section>
+
+          <section class="axes-sec" aria-labelledby="axes-heading">
+            <h3 id="axes-heading">Independent Eligibility Gates</h3>
+            <div id="axes-root" class="axes-grid"></div>
+          </section>
+
+          <section class="memory-sec" id="decision-memory" aria-labelledby="mem-heading">
+            <div class="mem-head">
+              <div>
+                <h3 id="mem-heading">Last Time We Considered This (Decision Memory)</h3>
+                <p id="mem-banner" class="small"></p>
+              </div>
+              <div class="lens-switch" role="group" aria-label="Switch perspective">
+                <button type="button" class="lens-btn" data-lens="all" aria-pressed="true">Both</button>
+                <button type="button" class="lens-btn" data-lens="eng" aria-pressed="false">Engineering</button>
+                <button type="button" class="lens-btn" data-lens="fin" aria-pressed="false">Finance</button>
+              </div>
+            </div>
+            <dl id="mem-list" class="mem-list"></dl>
+          </section>
+
+          <section class="chain-sec" aria-labelledby="chain-heading">
+            <h3 id="chain-heading">Append-Only Evidence Chain</h3>
+            <div class="s-table"><div class="scroll">
+              <table>
+                <thead><tr><th scope="col">Seq</th><th scope="col">Event</th><th scope="col">Actor / Timestamp</th><th scope="col">SHA-256 Chain Digest</th></tr></thead>
+                <tbody id="chain-rows"></tbody>
+              </table>
+            </div></div>
+          </section>
+
+          <section class="handoff-sec" aria-labelledby="handoff-heading">
+            <div class="mem-head">
+              <h3 id="handoff-heading">Sanitized Engineering / Finance Handoff Brief (Markdown)</h3>
+              <button type="button" id="copy-handoff" class="btn ghost sm-btn">Copy Markdown Brief</button>
+            </div>
+            <pre id="handoff-preview" class="codewin handoff-pre" tabindex="0"></pre>
+            <p id="copy-status" class="small" role="status" aria-live="polite"></p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title">Bring one real GKE recommendation to test.</h2>
+      <p>Start locally with redacted exports in 15 minutes. No agents or production cluster credentials required.</p>
+      <div class="ctas center-ctas">
+        <a class="btn light" href="../assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
+        <a class="btn ghost-light" href="../index.html">Back to Verispan home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span><b class="brand-ink">Verispan</b> · Independent GKE pilot.</span>
+    <span>Fictional Northstar Commerce workspace only. No customer has used this tool in production.</span>
+  </div>
+</footer>
+</body>
+</html>

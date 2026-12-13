@@ -47,9 +47,9 @@
       <p class="lead">Know which cloud changes are worth making, make them safely and prove what they saved. Engineering tests against service limits. Finance checks the bill.</p>
       <div class="ctas">
         <a class="btn primary" href="assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
-        <a class="textlink" href="#film">Watch the 58-second film</a>
+        <a class="btn ghost" href="demo/">Open the live demo (fictional data)</a>
       </div>
-      <p class="small">Use sample data or a CSV that stays in your browser.<br>No installation or cloud access needed.</p>
+      <p class="small">Use sample data or a CSV that stays in your browser. No installation or cloud access needed · <a href="#film">Watch the 58-second film</a>.</p>
     </div>
     <div class="lab-panel" id="benchmark">
       <div class="lab-head"><strong>Checkout lab</strong><span>GKE · Synthetic orders</span></div>
@@ -120,7 +120,7 @@
       <p class="eyebrow">Decision memory · Prototype</p>
       <h2 id="memory-title">Every cloud decision makes the next one better.</h2>
       <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
-      <div class="ctas"><a class="btn primary" href="decision-memory.html">Explore a decision record <span aria-hidden="true">→</span></a></div>
+      <div class="ctas"><a class="btn primary" href="decision-memory.html">Explore a decision record <span aria-hidden="true">→</span></a><a class="btn ghost" href="demo/#decision-memory">Open the live demo (fictional data)</a></div>
     </div>
     <div class="mini-record" role="group" aria-label="Sample decision record">
       <p class="mini-title">Turn on autoscaling for checkout <span class="pill ink">Previously evaluated</span></p>
@@ -172,7 +172,8 @@
         <ul>
           <li><b>Agentless start.</b> Redacted exports and a browser-based assessment. Nothing to install.</li>
           <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded.</li>
-          <li><b>You approve every change.</b> Nothing deploys without a named approval and an agreed rollback rule.</li>
+          <li><b>You approve every change.</b> In the local prototype, nothing moves past review without a recorded approval label and an agreed rollback rule; live deployment execution is not enabled.</li>
+          <li><b>Fictional prototype demo.</b> Explore the audit register, evidence hash chain and Decision Memory card in your browser using fictional data only.</li>
           <li><b>Scoped access.</b> Any later access would be read-only, limited to one workload and agreed with your security team first.</li>
           <li><b>Methods in the open.</b> The calculations and the <a href="method.html">lab method</a> are published.</li>
           <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>
@@ -255,7 +256,7 @@
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
       <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
-      <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, and what would reopen it. The record is a plain JSON file with a <a href="record-format.html">published format</a>, so your team keeps it. Hosted storage has not been built.</p></details>
+      <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, what changed since the last check, and what would reopen it. In the local prototype, records live in an append-only local ledger alongside the published JSON format and Markdown/HTML briefs; hosted multi-tenant storage has not been built.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
     </div>
   </div>
