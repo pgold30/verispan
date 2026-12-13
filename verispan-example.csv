@@ -1,0 +1,2 @@
+schema,origin,period_hours,prior_verified,current_verified,prior_usd,current_usd,prior_credits_usd,current_credits_usd,rush_limit_ms,rush_p95_ms,missing,duplicates,errors,change_cost_usd
+v1,example,720,1000000,1300000,10000,11700,0,0,350,180,0,0,0,2000
