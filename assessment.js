@@ -91,7 +91,21 @@ function assess(d){
     basis:(credits?'After credits':'Before credits')+' at '+num(d.current_verified)+' orders, before implementation costs.',
     scope:'Assumes comparable periods and traffic. '+(missing.length?'Service evidence is incomplete. ':'')+(credits?'':'Credits unconfirmed. ')+ 'This is an estimate, not a verified saving.'};
 }
-if(typeof module!=='undefined')module.exports={assess,parseAssessment,full,compact,example};
+function icsText(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){const out=[];let rest=line;while(rest.length>73){out.push(rest.slice(0,73));rest=' '+rest.slice(73)}out.push(rest);return out.join('\r\n')}
+function icsReminder(date,headline,revisit,now){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Choose a valid date.');
+  const start=date.replace(/-/g,'');
+  const end=new Date(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10)+1)).toISOString().slice(0,10).replace(/-/g,'');
+  const stamp=(now||new Date()).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Verispan//Assessment//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:reassess-'+start+'-'+stamp+'@verispan','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,
+    'SUMMARY:'+icsText('Reassess your cloud change'),
+    'DESCRIPTION:'+icsText('Result then: '+headline+'\nReassess when: '+revisit+'\nThis was a self-check estimate, not a verified saving. Check your own billing before counting it.'),
+    'END:VEVENT','END:VCALENDAR'];
+  return lines.map(icsFold).join('\r\n')+'\r\n';
+}
+if(typeof module!=='undefined')module.exports={assess,parseAssessment,full,compact,example,icsReminder};
 if(typeof document!=='undefined'){
   const el=k=>document.getElementById(k);
   let version=0;
@@ -122,6 +136,17 @@ if(typeof document!=='undefined'){
   el('slow').onclick=()=>demo(true);
   el('open').onclick=()=>el('file').click();
   el('reset').onclick=()=>{clear();el('sample').focus()};
+  function defaultDate(){const d=new Date();d.setDate(d.getDate()+30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  el('remind').value=defaultDate();
+  el('remindbtn').onclick=()=>{
+    try{
+      const text=icsReminder(el('remind').value,el('headline').textContent,el('revisit').textContent);
+      const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));
+      const a=document.createElement('a');a.href=url;a.download='verispan-reassess.ics';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      el('remindnote').textContent='Saved to your downloads. The file never left this tab.';
+    }catch(err){el('remindnote').textContent=err.message}
+  };
   el('print').onclick=()=>window.print();
   el('file').onchange=async e=>{
     const file=e.target.files[0];

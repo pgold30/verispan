@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -107,7 +107,7 @@
     <p class="eyebrow">How the pilot works</p>
     <h2 id="how-title">Three questions before you count the savings</h2>
     <div class="three-steps">
-      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p>Compare the likely savings with the work involved. Sometimes the best decision is to skip a costly project with little return.</p><a href="#payback">Calculate payback →</a></div>
+      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p>Compare the likely savings with the work involved. Sometimes the best decision is to skip a costly project with little return.</p><a href="lab.html#payback">Calculate payback →</a></div>
       <div><b>02 &nbsp; Optimize</b><h3>Can we do it safely?</h3><p>Test peak traffic against your service limits. Agree who can approve the change and exactly when to roll it back.</p><a href="pilot-scope.html">See the pilot steps →</a></div>
       <div><b>03 &nbsp; Verify</b><h3>Did we actually save?</h3><p>Compare billed cost per successful order at similar demand. Separate engineering gains from changes in discounts and credits.</p><a href="method.html">Check the method →</a></div>
     </div>
@@ -236,59 +236,12 @@
     <p class="eyebrow">Lab detail</p>
     <h2 id="labdetail-title">What the lab numbers mean</h2>
     <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
-    <p>Each tab above shows a separate experiment. The p95 time is how long it took 95% of requests to finish. The rollback drill used a deliberate delay. <a href="method.html">Read the test method →</a></p>
-    <div id="matched-test" class="matched-note">
-      <h3>What the 79.24% measures</h3>
-      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
-      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test above used a different configuration.</p>
+    <div class="layers">
+      <div><h3>What the 79.24% measures</h3><p>A short, separate test of billed pod charges, with the arithmetic and the credit caveat.</p><a class="textlink" href="lab.html#matched-test">Read the explanation →</a></div>
+      <div><h3>Will the change pay for itself?</h3><p>Try a payback calculator with a fictional example. Inputs stay in your browser.</p><a class="textlink" href="lab.html#payback">Open the calculator →</a></div>
+      <div><h3>More lab results</h3><p>Routing and sizing experiments, each a separate run with its own scope.</p><a class="textlink" href="lab.html#more-lab">See the experiments →</a></div>
     </div>
-    <div class="calc" id="payback" aria-labelledby="calc-title">
-      <div>
-        <p class="eyebrow">Business case · USD</p>
-        <h3 id="calc-title">Will the change pay for itself?</h3>
-        <p class="small">Edit this fictional example. Include only monthly charges that could fall after discounts, commitments and credits.</p>
-        <label for="spend" class="flabel">Eligible monthly spend</label>
-        <div class="money"><span aria-hidden="true">$</span><input id="spend" type="number" min="0" max="1000000000" step="any" value="10000"></div>
-        <label for="reduction" class="flabel">Expected reduction</label>
-        <div class="money"><span aria-hidden="true">%</span><input id="reduction" type="number" min="0" max="100" step="any" value="5"></div>
-        <label for="effort" class="flabel">One-time work and fees</label>
-        <div class="money"><span aria-hidden="true">$</span><input id="effort" type="number" min="0" max="1000000000" step="any" value="8000"></div>
-      </div>
-      <div class="calc-out">
-        <div aria-live="polite" aria-atomic="true">
-          <h3 id="c-verdict">Outside a one-year payback</h3>
-          <div class="row"><span>Monthly savings</span><b id="c-month">$500</b></div>
-          <div class="row"><span>First year after costs</span><b id="c-year">−$2,000</b></div>
-          <div class="row"><span>Payback</span><b id="c-time">16 months</b></div>
-        </div>
-        <p id="calc-note" class="small">Assumes stable usage and savings from day one. Service targets still need to pass. Inputs stay in your browser.</p>
-        <a class="textlink" href="assessment.html">Check a change with your own CSV →</a>
-      </div>
-    </div>
-    <details class="more-lab" id="more-lab">
-      <summary><span>More lab results: routing and sizing</span><span class="small">Two separate experiments</span></summary>
-      <p class="small" style="margin:14px 0 0">These runs used different setups from the headline figures above, so their numbers are not comparable with them.</p>
-    <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
-      <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
-      <p>We ran the same checkout rush twice. The second time, we asked Kubernetes to prefer the nearby catalog.* Checkout sped up, and every order was stored.</p>
-      <figure class="hero-img side" aria-label="Open full-size routing test results">
-        <a href="lab-routing.png"><img src="lab-routing.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. With same-zone preference, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
-      </figure>
-      <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
-      <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
-    </div>
-
-    <div class="demo" id="sizing-demo" aria-labelledby="sizing-demo-title">
-      <div class="demo-head"><h3 id="sizing-demo-title">A smaller checkout passed the rush</h3></div>
-      <p>Google Kubernetes Engine suggested smaller resource requests. Verispan checked what the cluster would allow, then replayed the same rush against both configurations.</p>
-      <div class="stats">
-        <div class="stat"><div class="v">2,400 / 2,400</div><div class="l">orders stored</div><p class="s">1,200 per run, with zero missing or duplicate orders.</p></div>
-        <div class="stat"><div class="v">15.3 → 15.8 ms</div><div class="l">checkout p95</div><p class="s">95% of requests finished within these times.</p></div>
-        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 verified orders using Google Cloud list rates.</p></div>
-      </div>
-      <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
-    </div>
-    </details>
+    <p class="small" style="margin-top:18px">The p95 time is how long it took 95% of requests to finish. The rollback drill used a deliberate delay. <a href="method.html">Read the test method →</a></p>
   </div>
 </section>
 
@@ -460,23 +413,7 @@
   buttons.forEach(button=>button.addEventListener('click',()=>selectTest(button)));
   selectTest(buttons[0]);
   options.hidden=false;
-  function payback(spend,rate,cost){
-    if (![spend,rate,cost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||rate>100) return null;
-    const monthly=spend*rate/100;
-    const year=Math.round((12*monthly-cost)*100)/100;
-    const months=monthly>0?cost/monthly:null;
-    return {monthly,year,months,verdict:monthly===0?"No projected savings":year<0?"Outside a one-year payback":year===0?"Break-even in year one":"Worth a service test"};
-  }
-  const inputs=['spend','reduction','effort'].map(k=>document.getElementById(k));
-  const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
-  function calc(){
-    const x=payback(...inputs.map(e=>e.valueAsNumber));
-    document.getElementById('c-verdict').textContent=x?x.verdict:'Check amounts and enter a rate from 0 to 100%';
-    document.getElementById('c-month').textContent=x?dollars.format(x.monthly):'–';
-    document.getElementById('c-year').textContent=x?dollars.format(x.year):'–';
-    document.getElementById('c-time').textContent=!x?'–':x.months===null?'None':x.months===0?'Immediate':x.months<0.1?'<0.1 month':x.months>1200?'>100 years':Number(x.months.toFixed(1))+(x.months===1?' month':' months');
-  }
-  inputs.forEach(e=>e.addEventListener('input',calc));calc();
+
 })();
 </script>
 <script>

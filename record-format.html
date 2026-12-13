@@ -2,126 +2,122 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verified savings record, draft v0.1 | Verispan</title><meta name="robots" content="noindex">
-<meta property="og:title" content="Verified savings record, draft format">
-<meta property="og:description" content="A draft format for one cloud cost change: what changed, what was checked, who approved, and what the bill confirmed.">
-<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<title>The verified savings record · Verispan</title><meta name="robots" content="noindex">
+<meta property="og:title" content="The verified savings record · Verispan">
+<meta property="og:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=32">
-<style>.codeblock{background:#14202B;color:#eef2f4;border-radius:12px;padding:18px 20px;overflow:auto;font:.84rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:520px}.codeblock:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.doc table code{font-size:.84rem}</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=40">
 </head>
-<body>
+<body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
-  <nav class="top" aria-label="Main"><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#readers">Who it is for</a></li><li class="hide-sm"><a href="index.html#pilot">Pilot</a></li></ul></nav>
+  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#pilot-example">Decision memory</a></li>
+    <li class="hide-sm"><a href="index.html#fits">Compare</a></li>
+    <li class="hide-sm"><a href="index.html#trust">Trust</a></li>
+    <li class="hide-sm"><a href="index.html#team">Team</a></li>
+    <li class="hide-sm"><a href="index.html#faq">FAQ</a></li>
+    <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
+  </ul></nav>
 </div></header>
-<main id="main" class="doc">
-  <p class="eyebrow">Open draft · v0.1</p>
-  <h1>The verified savings record</h1>
-  <p class="lead">One cost change, one record: what changed, what was checked, who approved it, and what the bill confirmed. This is our draft of the fields, published so finance, audit and engineering teams can react to it.</p>
-  <p class="note"><b>Status.</b> A draft from an early-stage concept, not a standard. It is not FOCUS-certified. It uses FOCUS v1.5 column names where the meaning matches, and the FOCUS <code>x_</code> prefix for custom fields. Feedback is welcome: <a href="mailto:loschi.pablo@gmail.com?subject=Verified%20savings%20record%20feedback">write to Pablo Loschi</a>.</p>
-
-  <h2>Why a record</h2>
-  <p>A saving is easy to claim and hard to defend. Months later, someone asks who approved the change, whether the service held at peak, and whether the bill agrees. A record keeps the answers with the number, in the same shape every time.</p>
-
-  <h2>The fields</h2>
-  <table>
-    <tr><th>Section</th><th>What it holds</th><th>Naming</th></tr>
-    <tr><td>change</td><td>Title, workload, the recommendation it came from, what was changed.</td><td>Custom</td></tr>
-    <tr><td>windows</td><td>Matched baseline and candidate periods of equal length, in UTC. Start is inclusive and end is exclusive.</td><td><code>ChargePeriodStart</code>, <code>ChargePeriodEnd</code></td></tr>
-    <tr><td>serviceChecks</td><td>The targets agreed up front (for example a p95 latency limit), the measured results including at peak, and a verdict: passed, held or failed.</td><td>Custom</td></tr>
-    <tr><td>approval</td><td>The decision, the named approver, the system that recorded it, and when.</td><td>Custom</td></tr>
-    <tr><td>rollback</td><td>What triggers a reversal, who owns it, and whether it was verified.</td><td>Custom</td></tr>
-    <tr><td>cost</td><td>Currency, category, the cost basis (before or after credits), baseline and candidate cost per unit of verified output, and the change.</td><td><code>BillingCurrency</code>, <code>ChargeCategory</code>; basis and amounts use <code>x_</code> names</td></tr>
-    <tr><td>excluded</td><td>Shared cluster charges and other tools' charges, listed beside the result and not counted in it.</td><td>Custom</td></tr>
-    <tr><td>financialState</td><td>billing pending, reconciled, or reopened.</td><td>Custom</td></tr>
-    <tr><td>followUp</td><td>A check some weeks later that the saving has lasted.</td><td>Custom</td></tr>
-  </table>
-
-  <h2>Where FOCUS fits, and where it does not</h2>
-  <ul>
-    <li><b>Same names.</b> The period, currency and category fields use FOCUS column names, so a finance team can join the record to its billing data.</li>
-    <li><b>Different cost.</b> In Google's FOCUS export, billed cost and effective cost already include credits. Our lab figures are before credits, with the after-credits figure beside them. So the record states its basis in <code>x_CostBasis</code> and does not put these figures in <code>BilledCost</code>.</li>
-    <li><b>Not certified.</b> The record describes a change and its evidence. It is not a billing dataset, so FOCUS conformance does not apply to it.</li>
-  </ul>
-
-  <h2>An illustrative record</h2>
-  <p>Built from the lab figures on this site. Windows, times, approver and the rollback trigger are placeholders. It is not customer data.</p>
-  <pre class="codeblock" tabindex="0" aria-label="Example verified savings record in JSON, scrollable">{
-  &quot;recordVersion&quot;: &quot;0.1-draft&quot;,
-  &quot;recordId&quot;: &quot;example-checkout-rightsizing-001&quot;,
-  &quot;note&quot;: &quot;Illustrative record. The cost and service figures come from the lab results shown on the Verispan site. Windows, times, approver and the rollback trigger are placeholders. Not customer data.&quot;,
-  &quot;change&quot;: {
-    &quot;title&quot;: &quot;Smaller checkout pods&quot;,
-    &quot;workload&quot;: &quot;checkout service (GKE)&quot;,
-    &quot;source&quot;: &quot;GKE sizing suggestion&quot;,
-    &quot;description&quot;: &quot;CPU request lowered from 250m to 150m&quot;
+<main id="main">
+<section class="subhero"><div class="wrap subhero-grid single">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Verified savings record</span></nav>
+    <p class="eyebrow">Open draft · v0.1</p>
+    <h1>The verified savings record</h1>
+    <p class="lead">One cost change, one record: what changed, what was checked, who approved it, and what the bill confirmed. This is our draft of the fields, published so finance, audit and engineering teams can react to it.</p>
+    <div class="facts"><span class="pill amber">Draft, not a standard</span><span class="pill line">Not FOCUS-certified</span><span class="pill line">FOCUS v1.5 names where they match</span><span class="pill line">Lab example, not customer data</span></div>
+  </div>
+</div></section>
+<div class="wrap sub-body">
+  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#why">Why a record</a><a href="#fields">The fields</a><a href="#focus">FOCUS</a><a href="#example">Example</a><a href="#learn">Feedback</a></nav>
+  <div class="sub-content">
+    <section class="sub-sec" id="why" aria-labelledby="why-t"><h2 id="why-t">Why a record</h2><p>A saving is easy to claim and hard to defend. Months later, someone asks who approved the change, whether the service held at peak, and whether the bill agrees. A record keeps the answers with the number, in the same shape every time.</p><div class="cards two"><div class="s-card"><h3>Engineering reads</h3><p>The change, the service checks, the named approval and the rollback owner.</p></div><div class="s-card"><h3>Finance and audit read</h3><p>The matched windows, the cost basis, what was excluded and whether billing agrees.</p></div></div><p class="small" style="margin-top:16px"><b>Status.</b> A draft from an early-stage concept, not a standard. It is not FOCUS-certified. It uses FOCUS v1.5 column names where the meaning matches, and the FOCUS <code>x_</code> prefix for custom fields. Feedback is welcome: <a href="mailto:loschi.pablo@gmail.com?subject=Verified%20savings%20record%20feedback">write to Pablo Loschi</a>.</p></section>
+    <section class="sub-sec" id="fields" aria-labelledby="fields-t"><h2 id="fields-t">The fields</h2><div class="anatomy"><div><h3>Engineering</h3><p>What was done and held.</p><span class="pill">change</span><span class="pill">serviceChecks</span><span class="pill">approval</span><span class="pill">rollback</span></div><div><h3>Finance and audit</h3><p>What it cost and what the bill says.</p><span class="pill">windows</span><span class="pill">cost</span><span class="pill">excluded</span><span class="pill">financialState</span></div><div><h3>Both</h3><p>Whether it lasted.</p><span class="pill">followUp</span></div></div><div class="s-table"><div class="scroll"><table><thead><tr><th scope="col">Section</th><th scope="col">What it holds</th><th scope="col">Naming</th></tr></thead><tbody><tr><td><code>change</code></td><td>Title, workload, the recommendation it came from, what was changed.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>windows</code></td><td>Matched baseline and candidate periods of equal length, in UTC. Start is inclusive and end is exclusive.</td><td><code>ChargePeriodStart</code> <code>ChargePeriodEnd</code></td></tr><tr><td><code>serviceChecks</code></td><td>The targets agreed up front (for example a p95 latency limit), the measured results including at peak, and a verdict: passed, held or failed.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>approval</code></td><td>The decision, the named approver, the system that recorded it, and when.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>rollback</code></td><td>What triggers a reversal, who owns it, and whether it was verified.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>cost</code></td><td>Currency, category, the cost basis (before or after credits), baseline and candidate cost per unit of verified output, and the change.</td><td><code>BillingCurrency</code> <code>ChargeCategory</code><br><span class="small">Basis and amounts use <code>x_</code> names</span></td></tr><tr><td><code>excluded</code></td><td>Shared cluster charges and other tools’ charges, listed beside the result and not counted in it.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>financialState</code></td><td>billing pending, reconciled, or reopened.</td><td><span class="pill line">Custom</span></td></tr><tr><td><code>followUp</code></td><td>A check some weeks later that the saving has lasted.</td><td><span class="pill line">Custom</span></td></tr></tbody></table></div></div></section>
+    <section class="sub-sec" id="focus" aria-labelledby="focus-t"><h2 id="focus-t">Where FOCUS fits, and where it does not</h2><div class="cards"><div class="s-card"><span class="pill tag">Same names</span><p>The period, currency and category fields use FOCUS column names, so a finance team can join the record to its billing data.</p></div><div class="s-card"><span class="pill amber tag">Different cost</span><p>In Google’s FOCUS export, billed cost and effective cost already include credits. Our lab figures are before credits, with the after-credits figure beside them. So the record states its basis in <code>x_CostBasis</code> and does not put these figures in <code>BilledCost</code>.</p></div><div class="s-card"><span class="pill line tag">Not certified</span><p>The record describes a change and its evidence. It is not a billing dataset, so FOCUS conformance does not apply to it.</p></div></div></section>
+    <section class="sub-sec" id="example" aria-labelledby="example-t"><h2 id="example-t">An illustrative record</h2><p>Built from the lab figures on this site. Windows, times, approver and the rollback trigger are placeholders. It is not customer data.</p><div class="s-card reads" style="margin-top:18px"><h3>How the example reads</h3><div class="row"><span>Change</span><span>Smaller checkout pods <span class="pill line">Lab example</span></span></div><div class="row"><span>Service checks</span><span><span class="pill">Passed</span> 67,840 of 67,840 orders stored. Worst p95 62.6 → 59.0 ms against a 350 ms limit.</span></div><div class="row"><span>Approval</span><span><span class="pill">Approved</span> A named person in the customer’s own pipeline (placeholder).</span></div><div class="row"><span>Rollback</span><span><span class="pill">Verified</span> Trigger: p95 above target for 5 minutes. Owner: the workload owner.</span></div><div class="row"><span>Cost</span><span>$0.00685 → $0.00529 per 1,000 verified orders, about 22.7% lower, <b>before credits</b>.</span></div><div class="row"><span>State</span><span><span class="pill">Reconciled</span> <span class="pill line">Day-30 check pending</span></span></div></div><div class="codewin"><div class="codewin-bar"><span>record-example.json</span><span><a href="record-example.json">Download the example</a> · <a href="record.schema.json">Download the draft JSON Schema</a></span></div><pre tabindex="0" aria-label="Example verified savings record in JSON, scrollable">{
+  <span class="k">"recordVersion"</span>: <span class="s">"0.1-draft"</span>,
+  <span class="k">"recordId"</span>: <span class="s">"example-checkout-rightsizing-001"</span>,
+  <span class="k">"note"</span>: <span class="s">"Illustrative record. The cost and service figures come from the lab results shown on the Verispan site. Windows, times, approver and the rollback trigger are placeholders. Not customer data."</span>,
+  <span class="k">"change"</span>: {
+    <span class="k">"title"</span>: <span class="s">"Smaller checkout pods"</span>,
+    <span class="k">"workload"</span>: <span class="s">"checkout service (GKE)"</span>,
+    <span class="k">"source"</span>: <span class="s">"GKE sizing suggestion"</span>,
+    <span class="k">"description"</span>: <span class="s">"CPU request lowered from 250m to 150m"</span>
   },
-  &quot;windows&quot;: {
-    &quot;convention&quot;: &quot;UTC, start inclusive, end exclusive, equal length&quot;,
-    &quot;baseline&quot;: {
-      &quot;ChargePeriodStart&quot;: &quot;2026-12-11T00:00:00Z&quot;,
-      &quot;ChargePeriodEnd&quot;: &quot;2026-12-11T01:00:00Z&quot;
+  <span class="k">"windows"</span>: {
+    <span class="k">"convention"</span>: <span class="s">"UTC, start inclusive, end exclusive, equal length"</span>,
+    <span class="k">"baseline"</span>: {
+      <span class="k">"ChargePeriodStart"</span>: <span class="s">"2026-12-11T00:00:00Z"</span>,
+      <span class="k">"ChargePeriodEnd"</span>: <span class="s">"2026-12-11T01:00:00Z"</span>
     },
-    &quot;candidate&quot;: {
-      &quot;ChargePeriodStart&quot;: &quot;2026-12-11T02:00:00Z&quot;,
-      &quot;ChargePeriodEnd&quot;: &quot;2026-12-11T03:00:00Z&quot;
+    <span class="k">"candidate"</span>: {
+      <span class="k">"ChargePeriodStart"</span>: <span class="s">"2026-12-11T02:00:00Z"</span>,
+      <span class="k">"ChargePeriodEnd"</span>: <span class="s">"2026-12-11T03:00:00Z"</span>
     }
   },
-  &quot;serviceChecks&quot;: {
-    &quot;targets&quot;: {
-      &quot;p95LatencyMsMax&quot;: 350
+  <span class="k">"serviceChecks"</span>: {
+    <span class="k">"targets"</span>: {
+      <span class="k">"p95LatencyMsMax"</span>: <span class="n">350</span>
     },
-    &quot;result&quot;: {
-      &quot;worstP95MsBaseline&quot;: 62.6,
-      &quot;worstP95MsCandidate&quot;: 59.0,
-      &quot;outcomesStored&quot;: 67840,
-      &quot;outcomesExpected&quot;: 67840
+    <span class="k">"result"</span>: {
+      <span class="k">"worstP95MsBaseline"</span>: <span class="n">62.6</span>,
+      <span class="k">"worstP95MsCandidate"</span>: <span class="n">59.0</span>,
+      <span class="k">"outcomesStored"</span>: <span class="n">67840</span>,
+      <span class="k">"outcomesExpected"</span>: <span class="n">67840</span>
     },
-    &quot;verdict&quot;: &quot;passed&quot;
+    <span class="k">"verdict"</span>: <span class="s">"passed"</span>
   },
-  &quot;approval&quot;: {
-    &quot;decision&quot;: &quot;approved&quot;,
-    &quot;approver&quot;: &quot;named person in the customer&#x27;s own pipeline&quot;,
-    &quot;system&quot;: &quot;customer deployment pipeline&quot;,
-    &quot;recordedAt&quot;: &quot;2026-12-11T01:30:00Z&quot;
+  <span class="k">"approval"</span>: {
+    <span class="k">"decision"</span>: <span class="s">"approved"</span>,
+    <span class="k">"approver"</span>: <span class="s">"named person in the customer's own pipeline"</span>,
+    <span class="k">"system"</span>: <span class="s">"customer deployment pipeline"</span>,
+    <span class="k">"recordedAt"</span>: <span class="s">"2026-12-11T01:30:00Z"</span>
   },
-  &quot;rollback&quot;: {
-    &quot;trigger&quot;: &quot;p95 above target for 5 minutes&quot;,
-    &quot;owner&quot;: &quot;workload owner&quot;,
-    &quot;verified&quot;: true
+  <span class="k">"rollback"</span>: {
+    <span class="k">"trigger"</span>: <span class="s">"p95 above target for 5 minutes"</span>,
+    <span class="k">"owner"</span>: <span class="s">"workload owner"</span>,
+    <span class="k">"verified"</span>: <span class="b">true</span>
   },
-  &quot;cost&quot;: {
-    &quot;BillingCurrency&quot;: &quot;USD&quot;,
-    &quot;ChargeCategory&quot;: &quot;Usage&quot;,
-    &quot;x_CostBasis&quot;: &quot;before credits&quot;,
-    &quot;unit&quot;: &quot;per 1,000 verified orders&quot;,
-    &quot;baseline&quot;: 0.00685,
-    &quot;candidate&quot;: 0.00529,
-    &quot;changePercent&quot;: -22.7,
-    &quot;creditsShownSeparately&quot;: true,
-    &quot;rounding&quot;: &quot;Unit costs are rounded to 5 decimals; changePercent is computed from the unrounded billed values.&quot;
+  <span class="k">"cost"</span>: {
+    <span class="k">"BillingCurrency"</span>: <span class="s">"USD"</span>,
+    <span class="k">"ChargeCategory"</span>: <span class="s">"Usage"</span>,
+    <span class="k">"x_CostBasis"</span>: <span class="s">"before credits"</span>,
+    <span class="k">"unit"</span>: <span class="s">"per 1,000 verified orders"</span>,
+    <span class="k">"baseline"</span>: <span class="n">0.00685</span>,
+    <span class="k">"candidate"</span>: <span class="n">0.00529</span>,
+    <span class="k">"changePercent"</span>: <span class="n">-22.7</span>,
+    <span class="k">"creditsShownSeparately"</span>: <span class="b">true</span>,
+    <span class="k">"rounding"</span>: <span class="s">"Unit costs are rounded to 5 decimals; changePercent is computed from the unrounded billed values."</span>
   },
-  &quot;excluded&quot;: {
-    &quot;sharedClusterCharges&quot;: &quot;reported separately&quot;,
-    &quot;otherToolCharges&quot;: &quot;listed beside the result, not counted&quot;
+  <span class="k">"excluded"</span>: {
+    <span class="k">"sharedClusterCharges"</span>: <span class="s">"reported separately"</span>,
+    <span class="k">"otherToolCharges"</span>: <span class="s">"listed beside the result, not counted"</span>
   },
-  &quot;financialState&quot;: &quot;reconciled&quot;,
-  &quot;followUp&quot;: {
-    &quot;dayThirtyCheck&quot;: &quot;pending&quot;
+  <span class="k">"financialState"</span>: <span class="s">"reconciled"</span>,
+  <span class="k">"followUp"</span>: {
+    <span class="k">"dayThirtyCheck"</span>: <span class="s">"pending"</span>
   }
-}</pre>
-  <p><a href="record-example.json">Download the example</a> · <a href="record.schema.json">Download the draft JSON Schema</a></p>
+}</pre></div></section>
+    <section class="sub-sec" id="learn" aria-labelledby="learn-t"><h2 id="learn-t">What we want to learn</h2><ul class="ticks open"><li>Which fields would finance and audit teams actually ask for, and which are missing?</li><li>Does a record like this belong in a change ticket, a pull request or a ledger?</li><li>How long should it be kept, and who needs to sign it?</li></ul></section>
 
-  <h2>What we want to learn</h2>
-  <ul>
-    <li>Which fields would finance and audit teams actually ask for, and which are missing?</li>
-    <li>Does a record like this belong in a change ticket, a pull request or a ledger?</li>
-    <li>How long should it be kept, and who needs to sign it?</li>
-  </ul>
-
-  <p style="margin-top:2.5em"><a class="btn ghost" href="index.html#readers">← Back to the site</a></p>
+  </div>
+</div>
+<section class="closing" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">Tell us which field is missing.</h2>
+    <p>A short note from a finance, audit or engineering lead is the most useful feedback we can get.</p>
+    <div class="ctas" style="justify-content:center"><a class="btn light" href="mailto:loschi.pablo@gmail.com?subject=Verified%20savings%20record%20feedback">Write to Pablo</a><a class="btn ghost-light" href="index.html">Back to the site</a></div>
+  </div>
+</section>
 </main>
-<footer class="site"><div class="wrap"><span><b style="color:var(--ink)">Verispan</b> is a working name for an early-stage venture concept.</span><span>Customer results remain to be validated.</span></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <span><b style="color:var(--ink)">Verispan</b> · Independent GKE pilot.</span>
+    <span>Lab figures come from a controlled Google Cloud lab with synthetic traffic. Customer results remain to be validated.</span>
+  </div>
+</footer>
 </body></html>

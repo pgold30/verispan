@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {compact,full,example,parseAssessment,assess}=require('../assessment.js');
+const {compact,full,example,parseAssessment,assess,icsReminder}=require('../assessment.js');
 const sample=parseAssessment(full+'\n'+example);
 test('public templates match the parser and preloaded scenario',()=>{
   assert.equal(fs.readFileSync(__dirname+'/../verispan-template.csv','utf8').trim(),compact);
@@ -45,4 +45,14 @@ test('every result says when to reassess',()=>{
   assert.match(assess({...sample,rush_p95_ms:351}).revisit,/failed check is fixed/);
   assert.match(assess(parseAssessment(compact+'\n"10",20,5,8\n')).revisit,/missing service evidence/);
   assert.match(assess({...sample,change_cost_usd:100}).revisit,/full traffic cycle/);
+});
+
+test('calendar reminder is a valid, escaped, local-only file',()=>{
+  const x=icsReminder('2027-01-31','Charges rose $1,700; each order cost 10% less.','If volume reaches 2,000,000, re-run.',new Date('2026-12-13T10:00:00Z'));
+  assert.match(x,/^BEGIN:VCALENDAR\r\n/);assert.match(x,/END:VCALENDAR\r\n$/);
+  assert.match(x,/DTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201/);
+  assert.match(x.replace(/\r\n /g,''),/rose \$1\\,700\\; each/);
+  for(const line of x.split('\r\n'))assert.ok(line.length<=75);
+  assert.throws(()=>icsReminder('31/01/2027','a','b'),/valid date/);
+  assert.doesNotMatch(x,/https?:/);
 });
