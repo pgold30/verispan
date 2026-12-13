@@ -1,54 +1,35 @@
-Verispan • Google Cloud recommends. Verispan verifies.
-Product film transcript (58 seconds, silent, on-screen text only)
+Verispan | Did the checkout change work?
+36 seconds, silent. All information appears on screen.
 
-00:00  The problem
-A cloud recommendation arrives: "Reduce compute for the checkout workload. Estimated saving: up to 5% of eligible spend."
-Your cloud provider found a saving. Should you implement it?
-Three questions follow: Is it worth doing? (Prevent) Can we do it safely? (Optimize) Did it actually save money? (Verify)
+00:00   Northstar Commerce · Fictional demo
+Cost per order fell. So why did the bill go up by $1,700?
+Two bars compare the previous $10,000 bill with the new $11,700 bill.
 
-00:06  Prevent: count the work, not just the saving
-Illustrative example, not a customer result.
-Eligible monthly spend $10,000. Expected reduction 5%. Annual benefit $6,000. Implementation cost $8,000. First-year net benefit minus $2,000.
-Decision: keep the current configuration for now.
-Why: the work costs more than the first-year benefit.
-A better option: make the change during planned maintenance, when the work is cheaper.
-Reconsider when eligible spend passes about $13,400 a month.
-Work avoided is not counted as a realized saving.
+00:04.6   Finance
+Orders rose 30%. Unit cost fell 10%, from $10 to $9 per 1,000 orders.
+At the old rate, the extra orders would have added $3,000 to the bill.
+Lower unit cost offset $1,300 of that increase. The bill rose $1,700.
+At the old rate, those orders would have cost $13,000.
 
-00:15  Optimize: test it against your service limit first
-Controlled Google Kubernetes Engine lab with synthetic orders. The delay was added on purpose to test the rollback.
-Checkout p95 is how long 95% of requests took. The limit is 350 ms.
-Original release: 28.7 ms, passed.
-New release: 531.7 ms, failed the check. Too slow, do not keep it.
-Previous release restored: 32.3 ms, passed. A rollback was approved and the check passed again.
-Every order was stored. No missing or duplicate orders across the three checks.
+00:10.6   Engineering
+Could checkout handle the rush? An animated grid fills as orders arrive.
+95% finished within 132.1 milliseconds, inside the 350 millisecond limit.
+All 1.3 million orders were stored. None were missing or duplicated.
 
-00:25  Verify: check the bill, not the estimate
-A separate controlled GKE lab experiment. Billed pod compute per 1,000 verified orders, before credits.
-Original: $0.00685. Smaller pods: $0.00529.
-67,840 orders were stored in each setup. Worst p95 improved from 62.6 ms to 59.0 ms.
-Verified result: about 22.7% lower billed pod compute in this lab test.
-Checkout pods only, before credits. Not a customer result, not a whole-bill figure, and lab credits are not cash savings.
+00:16.3   Decision Memory
+Did the change pay for itself? The team reduced checkout capacity.
+The original forecast was $1,600. The benefit at equal volume was $1,300,
+or $300 less than forecast. The work cost $2,000.
+That leaves $700 to break even. Recheck the next bill.
 
-00:35  Decision memory: every cloud decision makes the next one better
-Remember what worked, what failed, what you saved and when to reconsider.
-A new recommendation returns: turn on autoscaling for checkout.
-Previously evaluated. Last time we considered this:
-Decision: deferred, keep the fixed setup for now.
-Evidence: both setups passed service checks, 4,170 orders verified in each.
-Return: estimated compute reduction was 2.7% in a short test. Limited.
-Reassess: after a longer quiet-period test.
-A fictional change in conditions: quiet hours grow from 6 to 14 a day. Worth reopening: evidence has arrived.
-Also remembered: resize verified, combined change rolled back, cluster project not worth it.
-Prototype. Lab results and a fictional change in conditions.
+00:23   Separate controlled Google Kubernetes Engine lab · Synthetic orders
+Each configuration stored 67,840 orders. Worst p95 latency improved
+from 62.6 to 59.0 milliseconds. Both configurations passed.
+Billed pod compute per 1,000 verified orders fell from $0.00685 to
+$0.00529 before credits, about 22.7%. This figure covers checkout pod
+compute only. It does not measure a customer's total bill or cash savings.
 
-00:48  One decision, two views of the same evidence
-Decision record: smaller checkout pods. Verified in a controlled GKE lab.
-Engineering: what changed (checkout pods resized smaller); service results (all 67,840 orders stored, p95 62.6 to 59.0 ms); approval and rollback (named approval and rollback rule on file); next action (repeat across a full traffic cycle).
-Finance: expected versus verified (modeled 22.5%, billed about 22.7%); cost per 1,000 orders ($0.00685 to $0.00529); implementation cost (entered by your team); still uncertain (pod compute only, before credits, one lab workload).
-Same record, same evidence. No spreadsheet reconciliation between teams.
-
-00:54  Close
+00:30.8   Verispan
 Google Cloud recommends. Verispan verifies.
-Know what to change. Prove what it saved.
-Try the free assessment.
+Worth doing? Safe to run? Did it pay off?
+Try the live demo at https://pgold30.github.io/verispan/demo/
