@@ -75,7 +75,15 @@ function assess(d){
   }else if(!missing.length&&net>0&&d.change_cost_usd!=null&&d.change_cost_usd<=net){
     explanation='At the same order volume, '+money(net-d.change_cost_usd)+' remains after '+money(d.change_cost_usd)+' in one-time costs. Confirm the cause before claiming savings.';
   }
-  return {headline,explanation,service,quality,gap,
+  let revisit='Re-run after one full traffic cycle, including quiet hours, before you count this as a saving.';
+  if(failed)revisit='After the failed check is fixed and a retest passes. Keep the healthy version until then.';
+  else if(missing.length)revisit='Once the missing service evidence is added. Until then, treat the result as unconfirmed.';
+  else if(net!=null&&net>0&&d.change_cost_usd>net){
+    const orders=d.change_cost_usd/net*d.current_verified;
+    const p=Math.pow(10,Math.floor(Math.log10(orders))-1);
+    revisit='If volume per period reaches about '+num(Math.ceil(orders/p)*p)+' verified orders, the benefit would cover the one-time cost.';
+  }
+  return {headline,explanation,service,quality,gap,revisit,
     source:(d.origin==='example'?'Fictional sample':d.origin==='lab'?'Synthetic lab data':'Your CSV · Self-reported')+(d.period_hours?' · '+num(d.period_hours)+' hours per period':''),
     unit:money(a*1000)+' → '+money(b*1000),
     volume:num(d.prior_verified)+' → '+num(d.current_verified)+' verified orders. Before credits.',
@@ -90,7 +98,7 @@ if(typeof document!=='undefined'){
   function show(d,mode){
     version++;
     const values=assess(d);
-    for(const [k,v] of Object.entries(values))el(k).textContent=v;
+    for(const [k,v] of Object.entries(values)){const n=el(k);if(n)n.textContent=v}
     for(const k of ['sample','slow','open'])el(k).setAttribute('aria-pressed',String(mode===k));
     el('service').classList.toggle('warn',values.service!=='Checks passed');
     el('error').hidden=true;

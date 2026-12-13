@@ -7,11 +7,14 @@
 <meta name="description" content="Start an agentless review of one GKE workload with redacted exports. Bring a Google Cloud cost recommendation and get the service checks, approval record and billed cost comparison in one place.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Verispan | Google Cloud recommends. Verispan verifies.">
-<meta property="og:description" content="Test a Google Cloud change under peak traffic, agree when to roll back and verify savings against your bill.">
-<meta property="og:image" content="https://pgold30.github.io/verispan/evidence.jpg">
+<meta property="og:description" content="Know which Google Cloud changes are worth making, test them safely and verify what they saved. Every cloud decision makes the next one better.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
+<meta property="og:image:alt" content="Verispan decision record: a recommendation, service checks, a named approval and the billed result.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pgold30.github.io/verispan/verispan-film-poster.jpg">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,8 +27,9 @@
     <nav class="top" aria-label="Main">
       <ul>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#pilot-example">Example</a></li>
+        <li><a href="#pilot-example">Decision memory</a></li>
         <li class="hide-sm"><a href="#fits">Compare</a></li>
+        <li class="hide-sm"><a href="#trust">Trust</a></li>
         <li class="hide-sm"><a href="#team">Team</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
         <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
@@ -40,10 +44,10 @@
     <div>
       <p class="eyebrow">For teams running Google Kubernetes Engine</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
-      <p class="lead">Which cloud changes are worth your team’s time? Verispan helps engineering test them safely and finance check what actually changed on the bill.</p>
+      <p class="lead">Know which cloud changes are worth making, make them safely and prove what they saved. Engineering tests against service limits. Finance checks the bill.</p>
       <div class="ctas">
         <a class="btn primary" href="assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
-        <a class="textlink" href="#pilot-example">Watch 33 seconds</a>
+        <a class="textlink" href="#film">Watch the 58-second film</a>
       </div>
       <p class="small">Use sample data or a CSV that stays in your browser.<br>No installation or cloud access needed.</p>
     </div>
@@ -79,6 +83,25 @@
   </div>
 </section>
 
+<section class="film" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="film-head">
+      <div>
+        <p class="eyebrow">58 seconds · No sound needed</p>
+        <h2 id="film-title">One recommendation: questioned, tested, verified and remembered.</h2>
+      </div>
+      <p class="small">Lab results are from a controlled GKE lab. The first example and the change in conditions are fictional.</p>
+    </div>
+    <figure class="pitch">
+      <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-film-poster.jpg" aria-describedby="film-caption" aria-label="Verispan product film, 58 seconds. Silent, with on-screen text.">
+        <source src="verispan-film.mp4" type="video/mp4">
+        <a href="verispan-film.mp4">Watch the Verispan film</a>
+      </video>
+      <figcaption id="film-caption">Plays silently when it scrolls into view, unless your device prefers reduced motion or data saving. <a href="film-transcript.txt">Read the transcript</a></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="block alt" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">How the pilot works</p>
@@ -92,22 +115,84 @@
 </section>
 
 <section class="block" id="pilot-example" aria-labelledby="memory-title">
-  <div class="wrap memory-grid" id="different">
-    <div id="readers">
-      <p class="eyebrow" id="prototype">Decision memory · Prototype example</p>
-      <h2 id="memory-title">When the same idea comes back, pick up where you left off.</h2>
-      <p>Suppose the team suggests autoscaling checkout again. One shared record explains why you waited and what would change the decision.</p>
-      <p><strong>Engineering</strong> can see that both setups passed. Repeat the test over a full traffic cycle, including quiet hours.</p>
-      <p><strong>Finance</strong> can see that the 2.7% estimate is still unverified. Compare the longer run’s billed savings with implementation costs before funding the work.</p>
-      <a class="textlink" href="record-format.html">Explore a decision record →</a>
+  <div class="wrap" id="different">
+    <div class="dm-head">
+      <p class="eyebrow" id="prototype">Decision memory · Prototype</p>
+      <h2 id="memory-title">Every cloud decision makes the next one better.</h2>
+      <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
     </div>
-    <figure class="pitch">
-      <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-poster.jpg" aria-label="Verispan in 33 seconds. Silent video with on-screen text.">
-        <source src="verispan-pilot.mp4" type="video/mp4">
-        <a href="verispan-pilot.mp4">Watch the pilot video</a>
-      </video>
-      <figcaption>33 seconds · Fictional retailer followed by a real GKE lab test · <a href="pitch-transcript.txt">Transcript</a></figcaption>
-    </figure>
+    <div class="drec" id="readers" data-lens="all">
+      <div class="drec-bar" hidden>
+        <div class="dseg" role="group" aria-label="Choose a decision">
+          <button type="button" data-pick="autoscale" aria-pressed="true">Autoscaling</button>
+          <button type="button" data-pick="resize" aria-pressed="false">Smaller pods</button>
+          <button type="button" data-pick="rollback" aria-pressed="false">Rollback drill</button>
+          <button type="button" data-pick="prevent" aria-pressed="false">Not worth it yet</button>
+        </div>
+        <div class="dseg" role="group" aria-label="Choose a view">
+          <button type="button" data-lens-btn="all" aria-pressed="true">Both teams</button>
+          <button type="button" data-lens-btn="eng" aria-pressed="false">Engineering</button>
+          <button type="button" data-lens-btn="fin" aria-pressed="false">Finance</button>
+        </div>
+      </div>
+      <div class="drec-body" aria-live="polite">
+      <div class="drec-panel" data-panel="autoscale">
+        <div class="drec-title"><h3>Turn on autoscaling for checkout</h3><span class="chip ink">Previously evaluated</span><span class="chip line">Lab result · prototype</span></div>
+        <dl>
+          <div data-l="all"><dt>Last time</dt><dd>Deferred. Keep the fixed setup for now.</dd></div>
+          <div data-l="eng"><dt>Service checks</dt><dd>Both setups passed. 4,170 orders were verified in each.</dd></div>
+          <div data-l="fin"><dt>Expected benefit</dt><dd>2.7% lower estimated pod compute in a five-minute test.</dd></div>
+          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
+          <div data-l="fin"><dt>Financial verification</dt><dd>Not verified. A short-test estimate with no billed comparison yet.</dd></div>
+          <div data-l="all"><dt>Decision and reason</dt><dd>Keep the fixed setup. The estimated return is limited.</dd></div>
+          <div data-l="all"><dt>Reassess when</dt><dd>After a longer quiet-period test, or when quiet hours grow.</dd></div>
+        </dl>
+      </div>
+      <div class="drec-panel" data-panel="resize" hidden>
+        <div class="drec-title"><h3>Resize checkout pods smaller</h3><span class="chip">Eligible for approval review</span><span class="chip line">Lab result · prototype</span></div>
+        <dl>
+          <div data-l="all"><dt>Last time</dt><dd>First evaluation.</dd></div>
+          <div data-l="eng"><dt>Service checks</dt><dd>All 67,840 orders were stored in each setup. Worst p95 improved from 62.6 to 59.0 ms.</dd></div>
+          <div data-l="fin"><dt>Expected benefit</dt><dd>22.5% lower modeled pod compute cost per 1,000 orders.</dd></div>
+          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
+          <div data-l="fin"><dt>Financial verification</dt><dd>About 22.7% lower billed pod compute per 1,000 orders, before credits. Checkout pods only.</dd></div>
+          <div data-l="all"><dt>Decision and reason</dt><dd>Eligible for review. It passed every lab check.</dd></div>
+          <div data-l="all"><dt>Reassess when</dt><dd>After a full traffic cycle, and against your own rates and credits.</dd></div>
+        </dl>
+      </div>
+      <div class="drec-panel" data-panel="rollback" hidden>
+        <div class="drec-title"><h3>Release a new checkout version</h3><span class="chip amber">Rolled back</span><span class="chip line">Lab result · prototype</span></div>
+        <dl>
+          <div data-l="all"><dt>Last time</dt><dd>First evaluation. The version was deliberately slow, to test the safety net.</dd></div>
+          <div data-l="eng"><dt>Service checks</dt><dd>p95 531.7 ms against a 350 ms limit: failed. After rollback, 32.3 ms: passed. No lost or duplicate orders.</dd></div>
+          <div data-l="fin"><dt>Expected benefit</dt><dd>No saving expected. This tested the rollback, not a cost change.</dd></div>
+          <div data-l="all"><dt>Implementation effort</dt><dd>Entered by your team. Not assumed here.</dd></div>
+          <div data-l="fin"><dt>Financial verification</dt><dd>Nothing to verify. No saving is claimed.</dd></div>
+          <div data-l="all"><dt>Decision and reason</dt><dd>Rolled back. Cloud Deploy restored the previous release.</dd></div>
+          <div data-l="all"><dt>Reassess when</dt><dd>After the cause of the delay is fixed and the check passes again.</dd></div>
+        </dl>
+      </div>
+      <div class="drec-panel" data-panel="prevent" hidden>
+        <div class="drec-title"><h3>Chase a 5% saving on $10,000 a month</h3><span class="chip amber">Not worth it yet</span><span class="chip line">Illustrative example</span></div>
+        <dl>
+          <div data-l="all"><dt>Last time</dt><dd>First evaluation.</dd></div>
+          <div data-l="eng"><dt>Service checks</dt><dd>Not run. The decision came before any testing.</dd></div>
+          <div data-l="fin"><dt>Expected benefit</dt><dd>$6,000 a year (5% of $10,000, over 12 months).</dd></div>
+          <div data-l="all"><dt>Implementation effort</dt><dd>$8,000 of engineering work.</dd></div>
+          <div data-l="fin"><dt>Financial verification</dt><dd>No saving counted. Avoided work is not a realized saving. First-year net: −$2,000.</dd></div>
+          <div data-l="all"><dt>Decision and reason</dt><dd>Keep the current configuration for now. The work costs more than the first year returns.</dd></div>
+          <div data-l="all"><dt>Reassess when</dt><dd>Eligible spend passes about $13,400 a month (break-even is $13,334), or the work gets cheaper.</dd></div>
+        </dl>
+      </div>
+      </div>
+      <p class="drec-note">Sample records. Three come from a controlled GKE lab with synthetic orders, the fourth is an illustrative example. No customer has used this yet.</p>
+    </div>
+    <div class="dm-points">
+      <div><h3>Engineering stops repeating work</h3><p>See what was tested, what failed and which evidence would change the answer before starting again.</p></div>
+      <div><h3>Finance keeps the evidence</h3><p>Expected and verified savings stay side by side, with the effort and the uncertainty still attached.</p></div>
+      <div><h3>Everyone sees when to reconsider</h3><p>Each record says what would reopen the decision, so a deferred idea can return at the right time.</p></div>
+    </div>
+    <p style="margin-top:26px"><a class="textlink" href="record-format.html">Explore the record format →</a></p>
   </div>
 </section>
 
@@ -116,7 +201,15 @@
     <div class="fits" id="fits">
       <p class="eyebrow">Compare approaches</p>
       <h2 id="fits-title">One record for engineering and finance</h2>
-      <p class="lead">Verispan puts the service test, named approval and billed cost per order in one record for each change.</p>
+      <p class="lead">Keep FinOps Hub, Cloud Monitoring, Cloud Deploy and your billing export. Verispan connects what they each show into one decision your engineering and finance teams can both read.</p>
+      <div class="layers">
+        <div><h3>Prioritize by return</h3><p>Weigh the saving against the work before anyone starts.</p></div>
+        <div><h3>Implement safely</h3><p>Test against your service limits. Agree who approves and when to roll back.</p></div>
+        <div><h3>Find an alternative</h3><p>When a change fails, record why and what to try instead.</p></div>
+        <div><h3>Attribute the saving</h3><p>Compare billed cost per order at similar demand. Credits and discounts stay separate.</p></div>
+        <div><h3>Remember the decision</h3><p>Keep what worked, what failed and when to reconsider.</p></div>
+        <div><h3>Share accountability</h3><p>One record for engineering and finance, with estimates kept apart from verified results.</p></div>
+      </div>
       <div class="tablewrap">
         <table class="cmp" aria-describedby="compare-note">
           <caption class="vh">Does the linked documentation show all three checks in one record?</caption>
@@ -199,7 +292,36 @@
   </div>
 </section>
 
-<section class="block alt pilot" id="pilot" aria-labelledby="pilot-title">
+<section class="block alt" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <p class="eyebrow">Trust and maturity</p>
+    <h2 id="trust-title">What you can rely on today, and what isn’t proven yet.</h2>
+    <div class="trust-grid">
+      <div class="trust-col">
+        <h3>Today</h3>
+        <ul>
+          <li><b>Agentless start.</b> Redacted exports and a browser-based assessment. Nothing to install.</li>
+          <li><b>No cloud credentials</b> for the free tool. It runs in your browser and your CSV is not uploaded.</li>
+          <li><b>You approve every change.</b> Nothing deploys without a named approval and an agreed rollback rule.</li>
+          <li><b>Scoped access.</b> Any later access would be read-only, limited to one workload and agreed with your security team first.</li>
+          <li><b>Methods in the open.</b> The calculations and the <a href="method.html">lab method</a> are published.</li>
+          <li><b>Estimates stay labelled.</b> Modeled, estimated and billed figures are never blended.</li>
+        </ul>
+      </div>
+      <div class="trust-col open">
+        <h3>Not proven yet</h3>
+        <ul>
+          <li><b>No customer has used it.</b> Results come from a controlled GKE lab with synthetic traffic.</li>
+          <li><b>One cloud, one workload type.</b> Google Cloud and GKE only for now.</li>
+          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings.</li>
+          <li><b>A prototype, not a hosted product.</b> We’re looking for design partners to test it with.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pilot" id="pilot" aria-labelledby="pilot-title">
   <div class="wrap grid" id="partners">
     <div>
       <p class="eyebrow">Supervised GKE pilot</p>
@@ -208,16 +330,16 @@
       <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read the pilot scope</a></div>
     </div>
     <div class="review-summary">
-      <h3>Free assessment</h3>
-      <p>Use aggregate costs and order counts to see whether higher spend came from more orders or a higher cost per order. <a href="assessment.html">Try the sample →</a></p>
-      <h3>What a full review adds</h3>
+      <h3>Free · in your browser</h3>
+      <p>Use aggregate costs and order counts to see whether higher spend came from more orders or a higher cost per order, and when to reassess. Your CSV never leaves your browser. <a href="assessment.html">Try the sample →</a></p>
+      <h3>Full review · starts with a conversation</h3>
       <p>A workload test, an approval history and a billing comparison. Your team gets a written decision, the evidence behind it and a reason to revisit it.</p>
       <a href="pilot-example.txt">Read a sample review →</a>
     </div>
   </div>
 </section>
 
-<section class="block" id="team" aria-labelledby="team-title">
+<section class="block alt" id="team" aria-labelledby="team-title">
   <div class="wrap">
     <p class="eyebrow">Who is behind it</p>
     <h2 id="team-title">Five people, three disciplines</h2>
@@ -285,7 +407,7 @@
   </div>
 </section>
 
-<section class="block alt" id="faq" aria-labelledby="faq-title">
+<section class="block" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="faq-head">
       <p class="eyebrow">Questions</p>
@@ -300,6 +422,7 @@
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria.</p></details>
       <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill.</p></details>
+      <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, and what would reopen it. The record is a plain JSON file with a <a href="record-format.html">published format</a>, so your team keeps it. Hosted storage has not been built.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
     </div>
   </div>
@@ -369,26 +492,37 @@
 })();
 </script>
 <script>
+(function(){
+  const rec=document.getElementById('readers'); if(!rec) return;
+  const picks=[...rec.querySelectorAll('[data-pick]')], lenses=[...rec.querySelectorAll('[data-lens-btn]')], panels=[...rec.querySelectorAll('.drec-panel')];
+  function pick(id){picks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===id)));panels.forEach(p=>p.hidden=p.dataset.panel!==id);}
+  function lens(v){rec.dataset.lens=v;lenses.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lensBtn===v)));}
+  picks.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
+  lenses.forEach(b=>b.addEventListener('click',()=>lens(b.dataset.lensBtn)));
+  rec.querySelector('.drec-bar').hidden=false;
+})();
+</script>
+<script>
 (function startPilotFilm() {
   const film = document.getElementById('pilot-film');
+  if (!film) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || navigator.connection?.saveData) return;
-  function start() {
-    if (motion.matches || film.played.length || !film.paused) return;
-    film.muted = true;
-    film.play().catch(() => { /* Browser policy can require the visible play control. */ });
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
-        observer.disconnect();
-        start();
-      }
-    }, {threshold: 0.5});
-    observer.observe(film);
-  } else {
-    start();
-  }
+  if (motion.matches || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+  let touched = false, started = false, auto = false;
+  ['pointerdown','keydown'].forEach(t => film.addEventListener(t, () => { touched = true; }));
+  film.addEventListener('play', () => { if (!auto) touched = true; });
+  const observer = new IntersectionObserver(entries => {
+    const e = entries[entries.length - 1];
+    if (e.intersectionRatio >= 0.5 && !started && !touched) {
+      started = true;
+      auto = true;
+      film.muted = true;
+      film.play().catch(() => { /* A browser may require the visible play control. */ }).finally(() => { auto = false; });
+    } else if (e.intersectionRatio < 0.15 && !film.paused && !touched) {
+      film.pause();
+    }
+  }, {threshold: [0, 0.15, 0.5]});
+  observer.observe(film);
 })();
 </script>
 </body>

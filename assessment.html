@@ -10,8 +10,8 @@
 <meta name="description" content="Compare cost per verified order before and after one GKE change. Try a sample or open a redacted CSV in your browser.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=34">
-<link rel="stylesheet" href="assessment.css">
-<script defer src="assessment.js"></script>
+<link rel="stylesheet" href="assessment.css?v=3">
+<script defer src="assessment.js?v=2"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -42,6 +42,7 @@
 <article><h3>Service checks</h3><strong id="service"></strong><p id="quality"></p></article>
 <article><h3>At equal volume</h3><strong id="delta"></strong><p id="basis"></p></article>
 </div>
+<p class="reassess"><b>Reassess when:</b> <span id="revisit"></span></p>
 <p class="small" id="scope"></p>
 <div class="actions"><button id="print">Print / save PDF</button><button id="reset">Clear results</button></div>
 </section>

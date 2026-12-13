@@ -518,3 +518,62 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
   .home nav.top a{font-size:.85rem}
 }
 @media(max-width:365px){.home nav.top li:nth-child(2){display:none}}
+
+/* v36: film band, decision memory record, layers, trust */
+.film{padding:clamp(40px,6vw,64px) 0;background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.film-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;margin-bottom:22px}
+.film-head h2{max-width:22em;margin:0;font-size:clamp(1.55rem,3.2vw,2.2rem)}
+.film-head .small{max-width:26em;margin:0}
+.film .pitch video{box-shadow:0 22px 50px -28px #14202bb0}
+.dm-head{max-width:46rem;margin-bottom:28px}
+.dm-head h2{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06}
+.drec{border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 22px 44px -32px rgba(20,32,43,.4);overflow:hidden}
+.drec-bar{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+.drec-bar[hidden]{display:none}
+.dseg{display:flex;flex-wrap:wrap;gap:6px}
+.dseg button{font:inherit;font-size:.92rem;font-weight:650;padding:9px 15px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+.dseg button:hover{border-color:var(--ink-2)}
+.dseg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.drec-panel{padding:24px 26px 14px}
+.drec-panel[hidden]{display:none}
+.drec-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.drec-title h3{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.8rem);margin:0 8px 0 0;letter-spacing:-.01em}
+.drec .chip{display:inline-flex;align-items:center;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.drec .chip.ink{background:var(--ink);color:#fff}
+.drec .chip.amber{background:var(--amber-soft);color:var(--amber)}
+.drec .chip.line{background:transparent;border:1.5px solid var(--line);color:var(--ink-2)}
+.drec dl{margin:16px 0 0;display:grid;grid-template-columns:minmax(150px,210px) 1fr}
+.drec dl>div{display:contents}
+.drec dt,.drec dd{margin:0;padding:13px 0;border-top:1px solid var(--line)}
+.drec dt{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);padding-right:18px;padding-top:16px}
+.drec dd{font-size:1.02rem;color:var(--ink)}
+.drec[data-lens="eng"] [data-l="fin"],.drec[data-lens="fin"] [data-l="eng"]{display:none}
+.drec-note{margin:0;padding:12px 26px 18px;font-size:.86rem;color:var(--muted)}
+.dm-points{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}
+.dm-points h3{font-size:1.1rem;margin:0 0 6px}
+.dm-points p{margin:0;color:var(--ink-2);font-size:.98rem}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 30px}
+.layers>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.layers h3{font-size:1.02rem;margin:0 0 6px;color:var(--teal)}
+.layers p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.trust-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:26px;align-items:stretch}
+.trust-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.trust-col h3{margin:0 0 12px;font-size:1.15rem;color:var(--teal)}
+.trust-col.open h3{color:var(--amber)}
+.trust-col ul{list-style:none;margin:0;padding:0}
+.trust-col li{position:relative;padding:9px 0 9px 28px;border-top:1px solid var(--line);font-size:.98rem;color:var(--ink-2)}
+.trust-col li:first-child{border-top:0}
+.trust-col li::before{content:"✓";position:absolute;left:0;top:9px;font-weight:700;color:var(--teal)}
+.trust-col.open li::before{content:"○";color:var(--amber)}
+.trust-col li b{color:var(--ink)}
+@media(max-width:900px){.dm-points,.layers{grid-template-columns:1fr;gap:16px}.trust-grid{grid-template-columns:1fr}.layers{margin:20px 0 24px}}
+@media(max-width:640px){
+  .drec-bar{padding:14px 16px}
+  .drec-panel{padding:20px 18px 8px}
+  .drec dl{grid-template-columns:1fr}
+  .drec dt{border-top:1px solid var(--line);padding:14px 0 0}
+  .drec dd{border-top:0;padding:4px 0 12px}
+  .drec-note{padding:10px 18px 16px}
+  .dseg button{flex:1 1 auto;text-align:center}
+}
+@media print{.film video,.drec-bar{display:none}}

@@ -55,3 +55,6 @@ body,body main.wrap{padding:0;background:white;font-size:12px}
 .summary{grid-template-columns:repeat(3,1fr)}
 .offer{break-inside:avoid}
 }
+.reassess{margin:16px 24px 6px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.98rem}
+.reassess b{color:var(--teal)}
+@media print{.reassess{border-color:#999}}

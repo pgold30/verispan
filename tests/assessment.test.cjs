@@ -38,3 +38,11 @@ test('no network APIs, storage or raw HTML injection in assessment code',()=>{
   assert.doesNotMatch(fs.readFileSync(__dirname+'/../assessment.js','utf8'),/fetch\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest|\.innerHTML/);
   assert.match(fs.readFileSync(__dirname+'/../assessment.html','utf8'),/connect-src 'none'/);
 });
+
+test('every result says when to reassess',()=>{
+  const x=assess(sample);
+  assert.match(x.revisit,/volume per period reaches about 2,000,000 verified orders/);
+  assert.match(assess({...sample,rush_p95_ms:351}).revisit,/failed check is fixed/);
+  assert.match(assess(parseAssessment(compact+'\n"10",20,5,8\n')).revisit,/missing service evidence/);
+  assert.match(assess({...sample,change_cost_usd:100}).revisit,/full traffic cycle/);
+});
