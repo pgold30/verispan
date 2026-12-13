@@ -1,0 +1,35 @@
+Verispan | The next bill
+42 seconds, silent. All information appears on screen. Fictional Northstar Commerce demo.
+
+00:00   Payback
+The change worked. Did it pay for itself?
+November benefit: $1,212 and rising to $1,300, against $2,000 of work.
+
+00:04   Service check
+Engineering checked every order.
+1.3 million orders were recorded once. 95% finished within 132.1 ms, against an agreed limit of 350 ms. Zero lost or duplicated.
+
+00:12   Finance
+Finance checked the bill. Same 1.3 million orders.
+At $10 per 1,000 orders the bill would have been $13,000. At $9 per 1,000 it was $11,700.
+The benefit was $1,300 against $2,000 of work, so $700 was still short.
+
+00:20   Forecast and Decision Memory
+What we expected: $1,600. What we measured: $1,300, which is $300 below forecast.
+Carry forward: $700 left to recover.
+
+00:27   Monthly review
+One December, three possibilities.
+Savings held: $11,700 bill, $1,300 monthly benefit, +$600 ahead overall.
+Savings faded: $12,740 bill, $260 monthly benefit, -$440 still to recover.
+Bill incomplete: pending, no new result.
+
+00:36   Next action
+When savings fade, who acts? Benefit fell 80%, from $1,300 to $260.
+Finance: keep payback open. Engineering: check rates and usage.
+
+00:40   Closing
+Google Cloud recommends. Verispan verifies.
+Try the three outcomes: pgold30.github.io/verispan/demo/monthly.html
+
+All figures are fictional. No customer has used this.

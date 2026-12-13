@@ -78,3 +78,6 @@
 .secondary-links a,.secondary-links .linklike{margin-left:14px;white-space:nowrap}
 .secondary-links .linklike{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer;min-height:44px}
 @media(max-width:800px){.next-step{flex-direction:column;align-items:stretch;padding:22px}.next-step .btn{justify-content:center}.secondary-links a,.secondary-links .linklike{display:inline-block;margin:0 14px 0 0}}
+.nextbill{margin:22px 0 0}
+.nextbill video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#081928;box-shadow:0 18px 42px -26px #08192880}
+.nextbill figcaption{margin-top:10px;font-size:.95rem;color:var(--muted)}

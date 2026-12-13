@@ -22,7 +22,7 @@
 <meta name="twitter:image:alt" content="Verispan demo card: the bill rose $1,700, checkout held at 132 ms and $700 is still to recover. Fictional example.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=53">
-<link rel="stylesheet" href="story.css?v=4">
+<link rel="stylesheet" href="story.css?v=5">
 <script defer src="story.js?v=1"></script>
 <script defer src="timing.js?v=1"></script>
 </head>
@@ -86,6 +86,13 @@
     <div><p class="eyebrow">Next</p><h2 id="next-t">Did it pay off next month?</h2><p>Follow the same change into December. See what finance and engineering do next.</p></div>
     <a class="btn primary" href="monthly.html">See the December bill <span aria-hidden="true">→</span></a>
   </section>
+  <figure class="nextbill">
+    <video id="nextbill" controls muted playsinline preload="none" width="1280" height="720" poster="../verispan-next-bill-poster.jpg?v=1" aria-describedby="nextbill-cap" aria-label="The next bill, 42 seconds. Silent. A fictional store follows its checkout change into December, with three possible outcomes.">
+      <source src="../verispan-next-bill.mp4?v=1" type="video/mp4">
+      <a href="../verispan-next-bill.mp4?v=1">Watch the film</a>
+    </video>
+    <figcaption id="nextbill-cap"><strong>Watch the follow-up · 42 seconds, no sound.</strong> One December, three possible outcomes. Fictional data. <a href="../next-bill-transcript.txt?v=1">Read the transcript</a></figcaption>
+  </figure>
   <p class="secondary-links">More from this demo: <button type="button" class="linklike" id="copy" hidden>Copy team summary</button><a href="verispan-finance-brief.pdf" download>November brief (PDF)</a><a href="#cost-of-inaction">Compare acting now with waiting</a><a href="workspace.html">Detailed workspace</a><a href="../index.html#film">Replay the film</a></p>
   <p role="status" id="copied"></p>
   <section id="cost-of-inaction" class="timing" hidden>
