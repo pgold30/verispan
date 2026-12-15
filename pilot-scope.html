@@ -74,7 +74,7 @@
         <ul>
           <li><b>No customer has used it.</b> Results come from a controlled GKE lab with synthetic traffic.</li>
           <li><b>One cloud, one workload type.</b> Google Cloud and GKE only for now.</li>
-          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings. Node pools, disks and network costs would be added one layer at a time, each tested first, and their billing match is not yet confirmed.</li>
+          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings. Offline checks for node pools, disks and network costs exist in the prototype, but their match to a customer’s bill is not yet confirmed.</li>
           <li><b>Not established:</b> production sign-off, automatic reports, live monitoring and customer results.</li>
           <li><b>A prototype, not a hosted product.</b> It runs locally with fictional or lab data. We have no paying customers and no production deployments, and we’re looking for design partners to test it with.</li>
         </ul>
@@ -84,6 +84,7 @@
         <ul>
           <li><b>Payback tracked month by month.</b> Each closed month is checked against the old and the accepted new cost. If savings fade or service slips, the claim pauses and earlier accepted months stay on record.</li>
           <li><b>Work cost counted, not assumed.</b> Staff time and cash stay apart, and missing effort shows as unknown, never $0. <a href="compare.html#proto-adds">What else the prototype adds →</a></li>
+          <li><b>GKE settings screened before launch.</b> About a dozen offline checks, such as disks, logging and load balancers, flag a setting before you deploy it.</li>
           <li><b>Manual billing refresh.</b> You refresh an export by hand and review one billing revision. A failed service check suspends the change even while the bill is pending.</li>
         </ul>
       </div>
