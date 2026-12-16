@@ -907,3 +907,31 @@ table.buyer td[data-brand="Verispan"] a{color:var(--teal);font-weight:700;text-d
   .team-mini .tm-col:nth-child(1) .creds .cap{font-size:.68rem}
   .team-mini .creds .cap .exp{font-size:.6rem}
 }
+
+/* v66: use the width — compare teaser, status labels, prototype band */
+.stg{display:inline-block;font-size:.72rem;font-weight:650;letter-spacing:.03em;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
+table.buyer td[data-brand="Verispan"] .stg{display:block;margin:3px 0 0;padding:0;background:none;border-radius:0;color:#3f7d75;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:lowercase}
+.fits{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.fits-copy .lead{max-width:none}
+.fits-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.fits-card h3{margin:0 0 6px;font-size:1.15rem}
+.fits-card ul{list-style:none;margin:0;padding:0}
+.fits-card li{padding:13px 0;border-top:1px solid var(--line);font-size:.97rem;line-height:1.45;color:var(--ink-2)}
+.fits-card li:first-child{border-top:0}
+.fits-card li b{color:var(--ink)}
+.fits-card li .stg{margin-left:4px}
+.commit-note{max-width:none;display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin-top:22px}
+.commit-note p{margin:0;flex:1 1 360px;color:var(--ink-2);font-size:.95rem}
+.commit-note a{font-weight:650;white-space:nowrap}
+@media(max-width:900px){.fits{grid-template-columns:1fr;gap:26px}.commit-note{align-items:flex-start}}
+
+/* v68: sub-page banners use the full width — copy left, "at a glance" card right */
+@media(min-width:901px){
+  .subhero .subhero-grid.single>div{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);column-gap:56px;align-items:start}
+  .subhero .subhero-grid.single>div>*{grid-column:1}
+  .subhero .subhero-grid.single>div>.facts{grid-column:2;grid-row:1/span 4;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;max-width:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+  .subhero .subhero-grid.single>div>.facts:before{content:"At a glance";font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .subhero .subhero-grid.single>div>.facts .pill{white-space:normal}
+}
+@media(max-width:900px){.fits-card{display:none}}
+@media(max-width:640px){.commit-note{padding:14px 16px;gap:8px 12px}.commit-note p{flex-basis:100%;font-size:.92rem}.commit-note a{white-space:normal}}

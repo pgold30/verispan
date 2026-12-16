@@ -19,7 +19,7 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=65">
+<link rel="stylesheet" href="styles.css?v=69">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -152,10 +152,21 @@
 <section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
     <div class="fits" id="fits">
-      <p class="eyebrow">Compare Verispan</p>
-      <h2 id="fits-title">Where it fits next to your Google Cloud tools.</h2>
-      <p class="lead">FinOps Hub, CAST AI and CloudZero find savings and report on them well, and CAST AI can resize workloads automatically. Verispan adds one record that ties the service checks, the payback and the next action together. See what we could and couldn’t confirm in their public documentation.</p>
-      <div class="ctas"><a class="btn ghost" href="compare.html">See the comparison <span aria-hidden="true">→</span></a></div>
+      <div class="fits-copy">
+        <p class="eyebrow">Compare Verispan</p>
+        <h2 id="fits-title">Where it fits next to your Google Cloud tools.</h2>
+        <p class="lead">FinOps Hub, CAST AI and CloudZero find savings and report on them well, and CAST AI can resize workloads automatically. Verispan adds one record that ties the service checks, the payback and the next action together. See what we could and couldn’t confirm in their public documentation.</p>
+        <div class="ctas"><a class="btn ghost" href="compare.html">See the comparison <span aria-hidden="true">→</span></a></div>
+      </div>
+      <aside class="fits-card" aria-labelledby="fits-card-t">
+        <h3 id="fits-card-t">What Verispan adds</h3>
+        <ul>
+          <li><b>Safety checked together.</b> Rush speed and missing or duplicate orders, before approval. <span class="stg">in pilot</span></li>
+          <li><b>An approval on record.</b> Who approved the change and the rollback rule. <span class="stg">prototype</span></li>
+          <li><b>Worth doing, first.</b> Acting now compared with cheaper work later. <span class="stg">prototype</span></li>
+          <li><b>Followed to the bill.</b> Realized versus potential savings, month by month. <span class="stg">sample</span></li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
@@ -169,7 +180,7 @@
       <div><h3>You approve every change</h3><p>Any later access is read-only and limited to one workload. Nothing ships without your recorded approval and a rollback rule.</p><a href="pilot-scope.html#trust">What a pilot covers →</a></div>
       <div><h3>Lab evidence has limits</h3><p>Controlled GKE lab runs on one workload: each result states its scope, before credits, with synthetic traffic. Not customer savings.</p><a href="lab.html#lab-results">See each result’s scope →</a></div>
     </div>
-    <p class="small commit-note"><strong>Prototype today.</strong> Beyond the browser assessment, Verispan runs as a local prototype with fictional or lab data. We have no paying customers and no production deployments. <a href="pilot-scope.html#trust">Full list of what is built and what is not proven →</a></p>
+    <div class="commit-note"><span class="pill amber">Prototype today</span><p>Beyond the browser assessment, Verispan runs as a local prototype with fictional or lab data. We have no paying customers and no production deployments.</p><a href="pilot-scope.html#trust">What is built and what is not proven →</a></div>
   </div>
 </section>
 
