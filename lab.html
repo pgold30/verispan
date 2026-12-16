@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verispan lab results and payback calculator</title>
-<meta name="description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta name="description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verispan lab results and payback calculator">
-<meta property="og:description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta property="og:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/lab.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verispan lab results and payback calculator">
-<meta name="twitter:description" content="Three separate GKE lab experiments with their scope: resize (22.7% lower billed pod compute before credits), autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta name="twitter:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=65">
@@ -38,11 +38,49 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Lab detail</span></nav>
     <p class="eyebrow">Controlled Google Cloud lab · detail</p>
     <h1>What the lab numbers mean</h1>
-    <p class="lead">The headline figures, the arithmetic behind them, a payback calculator you can edit, and the extra experiments, each with its own scope. Further down: a 24-hour node and disk test.</p>
+    <p class="lead">A 24-hour run on the node and disk layer, the matched pod-compute results behind it, a payback calculator you can edit, and the extra experiments, each with its own scope.</p>
     <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Scope stated per result</span><span class="pill line">Before credits</span><span class="pill amber">Not a customer result</span></div>
   </div>
 </div></section>
-<section class="block" style="padding-top:36px" id="lab-detail" aria-labelledby="labdetail-title">
+<section class="block" style="padding-top:36px" id="layer2" aria-labelledby="layer2-title">
+  <div class="wrap">
+    <p class="eyebrow">Controlled Google Cloud lab · nodes and disks</p>
+    <h2 id="layer2-title">A 24-hour day, run two ways: 67.6% lower compute and boot-disk cost</h2>
+    <p class="lead">The longest and broadest run in the lab. It covers node and boot-disk cost for one workload, not pod compute alone. Controlled GKE lab, synthetic traffic, charges from Google’s billing export before credits, and not a customer invoice.</p>
+
+    <div class="matched-note" id="diurnal-result">
+      <h3>A day-shaped load, run two ways</h3>
+      <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other, with about 112,800 synthetic orders scheduled in each. The fixed setup kept three nodes running all day. The flexible setup ran only the nodes the load needed, with its boot disk and scaling tuned and checked against the same service limits. Many teams already run a check like this: compare a fixed pool with a right-sized one over a full day.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 for the fixed setup, $2.50 for the flexible one.</p></div>
+      <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 for the fixed setup, $3.72 for the flexible one.</p></div>
+      <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">The fixed setup reached 14.02 ms. Both stayed far inside the service limit.</p></div>
+    </div>
+    <p class="small">The fixed setup stored 112,783 unique orders and the flexible one 112,777. Neither stored a duplicate. A controlled lab with synthetic traffic, before credits. Not a customer result and not a whole-bill figure.</p>
+
+    <h3 style="margin:34px 0 0">Why Verispan checks the bill</h3>
+    <div class="evidence-trio" id="billing-defaults">
+      <article id="hyperdisk-default" aria-labelledby="hyperdisk-default-t">
+        <p class="eyebrow">Billing default · Billing export</p>
+        <h3 id="hyperdisk-default-t">A default ate about 75% of an expected saving</h3>
+        <p>A boot-disk default added performance charges that the recommendation did not show. Checked against Google’s billing export, the saving over the alternative disk shrank to about a quarter of the list-price estimate.</p>
+      </article>
+      <article id="estimate-rule" aria-labelledby="estimate-rule-t">
+        <p class="eyebrow">How we estimate</p>
+        <h3 id="estimate-rule-t">Never assume credits</h3>
+        <p>In the lab, a free tier can make a real charge look like $0. Customer estimates never assume trial credits or an unspent free tier, and each one is checked against the customer’s own bill.</p>
+      </article>
+      <article id="more-defaults" aria-labelledby="more-defaults-t">
+        <p class="eyebrow">More in the lab</p>
+        <h3 id="more-defaults-t">Six more billing defaults tested</h3>
+        <p>We also measured network, load-balancer, storage and image-registry defaults against the bill. We share those results, the settings and the method in a <a href="pilot-scope.html">pilot or design-partner conversation</a>.</p>
+      </article>
+    </div>
+    <p class="small">All figures are controlled GKE lab measurements on synthetic workloads. None is a customer result. <a href="method.html#standards">How this sits among FinOps standards →</a></p>
+  </div>
+</section>
+<section class="block alt" id="lab-detail" aria-labelledby="labdetail-title">
   <div class="wrap">
     <h2 id="labdetail-title" class="vh">Lab detail</h2>
     <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
@@ -103,9 +141,9 @@
       <p class="small" style="margin:14px 0 0">These runs used different setups from the headline figures above, so their numbers are not comparable with them.</p>
     <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
       <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
-      <p>We ran the same checkout rush twice. The second time, we asked Kubernetes to prefer the nearby catalog.* Checkout sped up, and every order was stored.</p>
+      <p>We ran the same checkout rush twice. The second time, we made one routing change so checkout stayed close to its catalog.* Checkout sped up, and every order was stored.</p>
       <figure class="hero-img side" aria-label="Open full-size routing test results">
-        <a href="lab-routing.png"><img src="lab-routing.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. With same-zone preference, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
+        <a href="lab-routing-v2.png"><img src="lab-routing-v2.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. After one routing change, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
       </figure>
       <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
       <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
@@ -122,44 +160,6 @@
       <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
     </div>
     </details>
-  </div>
-</section>
-<section class="block alt" id="layer2" aria-labelledby="layer2-title">
-  <div class="wrap">
-    <p class="eyebrow">Controlled Google Cloud lab · nodes and disks</p>
-    <h2 id="layer2-title">Beyond pod compute: a 24-hour node and disk test</h2>
-    <p class="lead">One run went a layer past the headline figure. The same limits apply: controlled GKE lab, synthetic traffic, charges from Google’s billing export before credits, and not a customer invoice.</p>
-
-    <div class="matched-note" id="diurnal-result">
-      <h3>A day-shaped load, run two ways</h3>
-      <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other, with about 112,800 synthetic orders scheduled in each. One setup kept a fixed node pool. The other was a flexible setup, tuned and checked against the same service limits.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 for the fixed setup, $2.50 for the flexible one.</p></div>
-      <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 for the fixed setup, $3.72 for the flexible one.</p></div>
-      <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">The fixed setup reached 14.02 ms. Both stayed far inside the service limit.</p></div>
-    </div>
-    <p class="small">The fixed setup stored 112,783 unique orders and the flexible one 112,777. Neither stored a duplicate. A controlled lab with synthetic traffic, before credits. Not a customer result and not a whole-bill figure.</p>
-
-    <h3 style="margin:34px 0 0">Why Verispan checks the bill</h3>
-    <div class="evidence-trio" id="billing-defaults">
-      <article id="hyperdisk-default" aria-labelledby="hyperdisk-default-t">
-        <p class="eyebrow">Billing default · Billing export</p>
-        <h3 id="hyperdisk-default-t">A default ate about 75% of an expected saving</h3>
-        <p>A boot-disk default added performance charges that the recommendation did not show. Checked against Google’s billing export, the saving over the alternative disk shrank to about a quarter of the list-price estimate.</p>
-      </article>
-      <article id="estimate-rule" aria-labelledby="estimate-rule-t">
-        <p class="eyebrow">How we estimate</p>
-        <h3 id="estimate-rule-t">Never assume credits</h3>
-        <p>In the lab, a free tier can make a real charge look like $0. Customer estimates never assume trial credits or an unspent free tier, and each one is checked against the customer’s own bill.</p>
-      </article>
-      <article id="more-defaults" aria-labelledby="more-defaults-t">
-        <p class="eyebrow">More in the lab</p>
-        <h3 id="more-defaults-t">Six more billing defaults tested</h3>
-        <p>We also measured network, load-balancer, storage and image-registry defaults against the bill. We share those results, the settings and the method in a <a href="pilot-scope.html">pilot or design-partner conversation</a>.</p>
-      </article>
-    </div>
-    <p class="small">All figures are controlled GKE lab measurements on synthetic workloads. None is a customer result. <a href="method.html#standards">How this sits among FinOps standards →</a></p>
   </div>
 </section>
 <section class="closing" aria-labelledby="close-title">

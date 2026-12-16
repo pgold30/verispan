@@ -51,7 +51,7 @@
     <section class="sub-sec" id="receive" aria-labelledby="receive-t"><h2 id="receive-t">What you would receive</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><h3>A decision record</h3><p>A test and decision record linked to the original recommendation.</p></div><div class="s-card"><h3>The evidence</h3><p>Service checks, the named approval from your deployment process, and the rollback trigger and owner.</p></div><div class="s-card"><h3>The billed result</h3><p>Billed cost per successful order, request or job and any charges still awaiting attribution.</p></div></div><p style="margin-top:14px"><a class="textlink" href="decision-memory.html#readers">See the sample engineering and finance record →</a></p></section>
     <section class="sub-sec" id="trust" aria-labelledby="trust-t"><h2 id="trust-t">What you can rely on, and what isn’t proven yet</h2>
 <div class="evid3">
-      <div><span class="pill">Controlled lab</span><h3>What was measured</h3><p>22.7% lower billed pod compute per 1,000 verified orders before credits, on synthetic traffic. <a href="lab.html#resize-result">See the experiment →</a></p></div>
+      <div><span class="pill">Controlled lab</span><h3>What was measured</h3><p>67.6% lower compute and boot-disk cost over a 24-hour run, and 22.7% lower billed pod compute per 1,000 verified orders in a matched resize test. Both before credits, on synthetic traffic. <a href="lab.html#layer2">See the experiments →</a></p></div>
       <div><span class="pill amber">Fictional</span><h3>What is illustrated</h3><p>The Northstar story and node-pool example are invented. <a href="method.html#capacity">See the node-pool example →</a></p></div>
       <div><span class="pill line">Design partner</span><h3>What we would test with you</h3><p>One workload, an agreed baseline and service limits, then billing matched after the month closes.</p></div>
     </div>
@@ -74,7 +74,7 @@
         <ul>
           <li><b>No customer has used it.</b> Results come from a controlled GKE lab with synthetic traffic.</li>
           <li><b>One cloud, one workload type.</b> Google Cloud and GKE only for now.</li>
-          <li><b>Pod compute only.</b> Not a whole-bill figure. Lab credits are not cash savings. Offline checks for node pools, disks and network costs exist in the prototype, but their match to a customer’s bill is not yet confirmed.</li>
+          <li><b>Compute and disks, not the whole bill.</b> Lab results cover pod compute, or node and boot-disk cost. Lab credits are not cash savings. Offline checks for network costs exist in the prototype, but their match to a customer’s bill is not yet confirmed.</li>
           <li><b>Not established:</b> production sign-off, automatic reports, live monitoring and customer results.</li>
           <li><b>A prototype, not a hosted product.</b> It runs locally with fictional or lab data. We have no paying customers and no production deployments, and we’re looking for design partners to test it with.</li>
         </ul>

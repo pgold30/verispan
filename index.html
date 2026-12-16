@@ -57,14 +57,22 @@
       <p class="small">The demo uses fictional data. The assessment runs in your browser, so a CSV never leaves your device · <a href="#film">Watch the 36-second film</a>.</p>
     </div>
     <div class="lab-panel" id="benchmark">
-      <div class="lab-head"><strong>Controlled lab</strong><span>5.2-hour GKE run · synthetic orders</span></div>
+      <div class="lab-head"><strong>Controlled lab</strong><span>GKE lab runs · synthetic orders</span></div>
       <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
-        <button type="button" aria-pressed="true" aria-controls="resize">Resize</button>
+        <button type="button" aria-pressed="true" aria-controls="day">24-hour</button>
+        <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
         <button type="button" aria-pressed="false" aria-controls="scale">Autoscale</button>
         <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
       </div>
       <div id="decision" aria-live="polite" aria-atomic="true">
-        <div id="resize">
+        <div id="day">
+          <h2>67.6% lower <span>compute and boot-disk cost over a 24-hour day-shaped load, before credits</span></h2>
+          <div class="meter">Fixed<i style="--fill:100%"></i><b>$7.72</b></div>
+          <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
+          <p><strong>Stayed within the lab checks.</strong> About 112,800 synthetic orders per setup. Worst rush p95 was 12.25 ms against 14.02 ms, well inside the 350 ms lab limit.</p>
+          <a href="lab.html#layer2">Scope and billing notes →</a>
+        </div>
+        <div id="resize" hidden>
           <h2>22.7% lower <span>billed pod compute per 1,000 orders before credits</span></h2>
           <div class="meter">Original<i style="--fill:100%"></i><b>$0.00685</b></div>
           <div class="meter">Smaller<i style="--fill:77.3%"></i><b>$0.00529</b></div>
@@ -159,7 +167,7 @@
     <div class="commit-grid">
       <div><h3>Start in your browser</h3><p>The free assessment runs locally. No upload, no cloud credentials.</p><a href="assessment.html">Try the assessment →</a></div>
       <div><h3>You approve every change</h3><p>Any later access is read-only and limited to one workload. Nothing ships without your recorded approval and a rollback rule.</p><a href="pilot-scope.html#trust">What a pilot covers →</a></div>
-      <div><h3>Lab evidence has limits</h3><p>A controlled 5.2-hour GKE lab: pod compute only, before credits, synthetic traffic. Not customer savings.</p><a href="lab.html#lab-results">See each result’s scope →</a></div>
+      <div><h3>Lab evidence has limits</h3><p>Controlled GKE lab runs on one workload: each result states its scope, before credits, with synthetic traffic. Not customer savings.</p><a href="lab.html#lab-results">See each result’s scope →</a></div>
     </div>
     <p class="small commit-note"><strong>Prototype today.</strong> Beyond the browser assessment, Verispan runs as a local prototype with fictional or lab data. We have no paying customers and no production deployments. <a href="pilot-scope.html#trust">Full list of what is built and what is not proven →</a></p>
   </div>
@@ -241,7 +249,7 @@
       <details><summary>Do we need to install an agent?</summary><p>No. Start with redacted exports of configuration, usage and costs. If a check needs more evidence, such as counts of missing orders, your team can provide aggregate results. We flag anything we cannot verify. Live tests and deployments require separate approval.</p></details>
       <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
       <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria. Each closed month is then re-checked, and if a later month shows the saving fading or service slipping, the claim is paused rather than quietly kept. In the prototype a month stays open until its billing is complete.</p></details>
-      <details><summary>Why only pod compute for one workload?</summary><p>Because that is what the lab tested. Shared cluster costs and other services are harder to attribute, so we keep the first claim narrow and checkable rather than extrapolating to a whole bill. If a pilot goes further, we would add one cost layer at a time, such as node pools, boot disks or network egress. The prototype already has offline checks for these, tuned on lab billing data, but the match to a customer’s bill is not yet confirmed. Each layer would be tested against the bill, with credits and demand kept separate. <a href="lab.html#layer2">See the 24-hour node and disk run →</a></p></details>
+      <details><summary>Why one workload and one cost layer at a time?</summary><p>Because that is what the lab tested: node and boot-disk cost over a 24-hour run, and billed pod compute in a matched resize test. Shared cluster costs and other services are harder to attribute, so we keep each claim narrow and checkable rather than extrapolating to a whole bill. If a pilot goes further, we would add one cost layer at a time, such as network egress. The prototype already has offline checks for these, tuned on lab billing data, but the match to a customer’s bill is not yet confirmed. Each layer would be tested against the bill, with credits and demand kept separate. <a href="lab.html#layer2">See the 24-hour node and disk run →</a></p></details>
       <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, what changed since the last check, and what would reopen it. In the local prototype, records live in an append-only local ledger alongside the published JSON format and Markdown/HTML briefs; hosted multi-tenant storage has not been built.</p></details>
       <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
     </div>
