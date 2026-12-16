@@ -43,7 +43,7 @@
   </div>
 </div></section>
 <div class="wrap sub-body">
-  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and gates</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a><a href="#capacity">Capacity vs. bill</a></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and gates</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a><a href="#capacity">Capacity vs. bill</a><a href="#standards">Standards</a></nav>
   <div class="sub-content">
     <section class="sub-sec" id="setups" aria-labelledby="setups-t"><h2 id="setups-t">Setups compared</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><span class="pill line tag">Original</span><h3>250m CPU, 256Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill tag">Rightsized</span><h3>150m CPU, 160Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill amber tag">Combined</span><h3>150m CPU, 160Mi memory</h3><p>Plus autoscaling and scheduled work. 2 to 8 copies.</p></div></div></section>
     <section class="sub-sec" id="traffic" aria-labelledby="traffic-t"><h2 id="traffic-t">Traffic and gates</h2><div class="cards"><div class="s-card"><h3>Each run</h3><p>Quiet (8 orders/s for 120 s), rush (48 orders/s for 310 s), recovery (14 orders/s for 70 s): 16,820 orders.</p></div><div class="s-card"><h3>Order</h3><p>Six runs in reverse order (original, rightsized, combined, combined, rightsized, original) to balance out drift.</p></div><div class="s-card"><h3>Gates a setup had to pass</h3><p>Zero errors, duplicates or skipped requests; rush p95 at or below 350 ms; every confirmed order found in the database.</p></div></div></section>
@@ -93,6 +93,8 @@
       <p class="cap-rule"><b>Incomplete evidence stays pending.</b> If costs are shared or the bill is incomplete, the result is pending, and unknown never equals zero.</p>
       <p class="small">Fictional numbers from the local prototype. This example does not connect to a cluster, and it is not the 22.7% lab result or the Northstar story.</p>
     </section>
+    <section class="sub-sec" id="standards" aria-labelledby="standards-t"><h2 id="standards-t">Where this sits among FinOps standards</h2><p>FOCUS is the FinOps Foundation’s open format for cloud billing data, and version 1.5 was announced in December 2026. Verispan reports cost per verified business outcome from billing evidence, and the draft <a href="record-format.html#focus">verified savings record</a> reuses FOCUS names where the meaning matches. This is alignment of method, not certification. It does not imply endorsement by Google, the FOCUS project or the FinOps Foundation.</p></section>
+
   </div>
 </div>
 <section class="closing" aria-labelledby="close-title">
