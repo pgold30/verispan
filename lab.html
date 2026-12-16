@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=69">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=70">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,14 +50,14 @@
 
     <div class="matched-note" id="diurnal-result">
       <h3>A day-shaped load, run two ways</h3>
-      <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other, with about 112,800 synthetic orders scheduled in each. The fixed setup kept three nodes running all day. The flexible setup ran only the nodes the load needed, with its boot disk and scaling tuned and checked against the same service limits. Many teams already run a check like this: compare a fixed pool with a right-sized one over a full day.</p>
+      <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other, with about 112,800 synthetic orders scheduled in each. The fixed setup kept three nodes and six pods running all day. The flexible setup ran one node and two pods all day, enough for the whole load, with its boot disk sized to match, and was checked against the same service limits. Many teams already run a check like this: compare a fixed pool with a right-sized one over a full day.</p>
     </div>
     <div class="stats">
       <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 for the fixed setup, $2.50 for the flexible one.</p></div>
       <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 for the fixed setup, $3.72 for the flexible one.</p></div>
       <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">The fixed setup reached 14.02 ms. Both stayed far inside the service limit.</p></div>
     </div>
-    <p class="small">The fixed setup stored 112,783 unique orders and the flexible one 112,777. Neither stored a duplicate. A controlled lab with synthetic traffic, before credits. Not a customer result and not a whole-bill figure.</p>
+    <p class="small">Every order the shop acknowledged was stored once: 112,783 unique orders in the fixed setup and 112,777 in the flexible one, none missing and none duplicated. Each setup also had a few failed requests (17 and 23), all in the first five-minute warm-up, which are not counted. A controlled lab with synthetic traffic, before credits. Not a customer result and not a whole-bill figure.</p>
 
     <h3 style="margin:34px 0 0">Why Verispan checks the bill</h3>
     <div class="evidence-trio" id="billing-defaults">
@@ -167,6 +167,7 @@
     <h2 id="close-title">Bring one workload to discuss.</h2>
     <p>A 15-minute conversation is enough to decide whether a pilot makes sense. No data needed.</p>
     <div class="ctas" style="justify-content:center"><a class="btn light" href="pilot-scope.html">See the pilot scope</a><a class="btn ghost-light" href="index.html">Back to the site</a></div>
+    <p class="closing-alt">Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
   </div>
 </section>
 </main>

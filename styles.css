@@ -910,7 +910,7 @@ table.buyer td[data-brand="Verispan"] a{color:var(--teal);font-weight:700;text-d
 
 /* v66: use the width — compare teaser, status labels, prototype band */
 .stg{display:inline-block;font-size:.72rem;font-weight:650;letter-spacing:.03em;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
-table.buyer td[data-brand="Verispan"] .stg{display:block;margin:3px 0 0;padding:0;background:none;border-radius:0;color:#3f7d75;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:lowercase}
+table.buyer td[data-brand="Verispan"] .stg{display:block;margin:3px 0 0;padding:0;background:none;border-radius:0;color:#2a6760;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:lowercase}
 .fits{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .fits-copy .lead{max-width:none}
 .fits-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
@@ -935,3 +935,7 @@ table.buyer td[data-brand="Verispan"] .stg{display:block;margin:3px 0 0;padding:
 }
 @media(max-width:900px){.fits-card{display:none}}
 @media(max-width:640px){.commit-note{padding:14px 16px;gap:8px 12px}.commit-note p{flex-basis:100%;font-size:.92rem}.commit-note a{white-space:normal}}
+
+/* v70: email fallback under the closing band buttons */
+.closing .closing-alt{margin:16px 0 0;font-size:.92rem;color:#cdd9df}
+.closing .closing-alt a{color:#fff;text-underline-offset:3px;font-weight:600}
