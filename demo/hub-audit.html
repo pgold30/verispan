@@ -14,7 +14,19 @@
   h1{margin:0;font:700 28px/1.15 "Iowan Old Style",Georgia,serif}
   h2{margin:24px 0 10px;font:700 18px/1.25 "Iowan Old Style",Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:6px}
   h3{margin:6px 0 4px;font-size:15px}
-  .meta{font-size:12px;color:var(--muted)}
+  .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+  .meta code{overflow-wrap:anywhere;word-break:break-word;font-size:11px}
+  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:2px 12px;flex-wrap:wrap;padding:0 0 8px;margin:0 0 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .sitenav a{color:var(--teal);text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+  .sitenav a:hover{color:var(--ink)}
+  .sitenav-links{display:flex;gap:16px;flex-wrap:wrap}
+  .cta-box{margin-top:26px;background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .cta-box h2{margin:0 0 4px;border:0;padding:0;color:#fff;font-size:20px}
+  .cta-box p{margin:0;color:#d5e2e6;font-size:13.5px;max-width:46ch}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cta-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:650;font-size:13.5px;text-decoration:none;white-space:nowrap}
+  .cta-btn.light{background:#fff;color:var(--ink)}
+  .cta-btn.ghost{border:1.5px solid #fff;color:#fff}
   .banner{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:18px;border:1px solid var(--line)}
   .banner.warn{background:var(--amber-soft);color:var(--amber);border-color:#e6c896}
   .banner.info{background:var(--teal-soft);color:var(--teal);border-color:#b4dad6}
@@ -48,11 +60,19 @@
   .patch pre{margin:0;background:#14202b;color:#edf4f5;padding:10px 12px;border-radius:8px;overflow-x:auto;font:11.5px/1.45 ui-monospace,SFMono-Regular,monospace}
   .muted{color:var(--muted);font-size:12px}
   footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
-  @media print{body{padding:0;background:white;font-size:11px}.big-card.primary{background:#fff;color:var(--ink);border:2px solid var(--ink)}.big-card.primary .lbl,.big-card.primary .sub{color:var(--ink2)}}
-  @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}}
+  @media print{body{padding:0;background:white;font-size:11px}.sitenav,.cta-box{display:none!important}.big-card.primary{background:#fff;color:var(--ink);border:2px solid var(--ink)}.big-card.primary .lbl,.big-card.primary .sub{color:var(--ink2)}}
+  @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}.cta-box{padding:18px}}
 </style>
 </head>
 <body>
+  <nav class="sitenav" aria-label="Verispan navigation">
+    <a href="../index.html">← Back to Verispan</a>
+    <div class="sitenav-links">
+      <a href="../demo/">Checkout demo</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../assessment.html">Assess your CSV</a>
+    </div>
+  </nav>
   <header>
     <div>
       <h1>FinOps Hub Audit — Gap &amp; Risk Brief</h1>
@@ -115,6 +135,16 @@ spec:
     - name: &lt;SHARED_GATEWAY_NAME&gt;
 # Do NOT consolidate &lt;=5 rules onto a new LB tier (adds a duplicate $18.25/mo minimum).</code></pre></div></article>
 
+  <section class="cta-box" aria-label="Run this check on your export">
+    <div>
+      <h2>Want this exact audit on one redacted export?</h2>
+      <p>Zero agents, zero credentials, 15 minutes. Bring one Google Cloud recommendation you’re unsure about.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn light" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation →</a>
+      <a class="cta-btn ghost" href="../assessment.html">Assess your CSV</a>
+    </div>
+  </section>
   <footer>
     <strong>Source provenance:</strong> Synthetic redacted Google Cloud FinOps Hub export (Northstar demo — not customer data) ·
     Offline read-only analysis; zero cloud access, zero automatic PRs or cluster writes.
