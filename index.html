@@ -69,7 +69,7 @@
           <h2>67.6% lower <span>compute and boot-disk cost over a 24-hour day-shaped load, before credits</span></h2>
           <div class="meter">Fixed<i style="--fill:100%"></i><b>$7.72</b></div>
           <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
-          <p><strong>Stayed within the lab checks.</strong> About 112,800 synthetic orders per setup. Worst rush p95 was 12.25 ms against 14.02 ms, well inside the 350 ms lab limit.</p>
+          <p><strong>Stayed within the lab checks (58.4% lower incl. cluster management: $8.94 → $3.72).</strong> About 112,800 synthetic orders per setup. The flexible arm ran on 1 node and 2 pods all day (did not need to autoscale). Worst rush p95: 12.25 vs 14.02 ms (350 ms lab limit).</p>
           <a href="lab.html#layer2">Scope and billing notes →</a>
         </div>
         <div id="resize" hidden>
@@ -79,14 +79,14 @@
           <p><strong>Passed the lab checks.</strong> Both sizes stored all 67,840 orders. Worst p95 latency improved from 62.6 to 59.0 ms.</p>
           <a href="lab.html#resize-result">Scope and billing notes →</a>
         </div>
-        <div id="scale">
+        <div id="scale" hidden>
           <h2>2.7% lower <span>estimated pod compute in a five-minute test</span></h2>
           <div class="meter">Fixed<i style="--fill:100%"></i><b>100%</b></div>
           <div class="meter">Autoscale<i style="--fill:97.3%"></i><b>97.3%</b></div>
           <p><strong>Keep the fixed setup for now.</strong> Both verified 4,170 orders. Test a longer quiet period before investing in automation.</p>
           <a href="lab.html#autoscale-result">Scope of this screening →</a>
         </div>
-        <div id="revert">
+        <div id="revert" hidden>
           <h2>531.7 ms <span>checkout p95 exceeded the 350 ms limit in a rollback drill</span></h2>
           <div class="meter">Delayed<i style="--fill:100%"></i><b>531.7 ms</b></div>
           <div class="meter">Restored<i style="--fill:6.07%"></i><b>32.3 ms</b></div>
@@ -122,7 +122,7 @@
     <p class="eyebrow">How the pilot works</p>
     <h2 id="how-title">Three questions before you count the savings</h2>
     <div class="three-steps">
-      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p>Act now or wait? Compare the benefit you’d miss with the cost of the work. The prototype also screens proposed GKE settings before you deploy.</p><a href="demo/#cost-of-inaction">Calculate the cost of waiting →</a></div>
+      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p><strong>Cost of Waiting:</strong> act now or wait for cheaper work later? Our offline <strong>Pre-Deploy Check</strong> prototype also screens GKE defaults before launch — in the lab, <a href="lab.html#hyperdisk-default">one boot-disk default ate about 75% of an expected saving</a>.</p><a href="demo/#cost-of-inaction">Calculate the cost of waiting →</a></div>
       <div><b>02 &nbsp; Optimize</b><h3>Can we do it safely?</h3><p>Test peak traffic against your service limits. Agree who can approve the change and exactly when to roll it back.</p><a href="pilot-scope.html">See the pilot steps →</a></div>
       <div><b>03 &nbsp; Verify</b><h3>Did we actually save?</h3><p><strong>30% less capacity requested. Why is the bill unchanged?</strong> Compare billed cost per successful order at similar demand.</p><a href="method.html#capacity">See the fictional example →</a></div>
     </div>
@@ -163,7 +163,7 @@
         <ul>
           <li><b>Safety checked together.</b> Rush speed and missing or duplicate orders, before approval. <span class="stg">in pilot</span></li>
           <li><b>An approval on record.</b> Who approved the change and the rollback rule. <span class="stg">prototype</span></li>
-          <li><b>Worth doing, first.</b> Acting now compared with cheaper work later. <span class="stg">prototype</span></li>
+          <li><b>Worth doing, first.</b> Cost of Waiting: acting now compared with cheaper work later. <span class="stg">prototype</span></li>
           <li><b>Followed to the bill.</b> Realized versus potential savings, month by month. <span class="stg">sample</span></li>
         </ul>
       </aside>
