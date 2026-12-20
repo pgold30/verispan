@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Free cloud cost assessment | Verispan</title>
-<meta name="description" content="Check whether a higher bill came from more orders or a higher cost per order. Use sample data or a redacted CSV. It runs in your browser and nothing is uploaded.">
+<title>Free GKE cost-trap &amp; unit-cost check | Verispan</title>
+<meta name="description" content="Paste a redacted GKE node-pool or kubectl JSON snippet to flag the top 4 billing traps in seconds, or check unit cost with 4 numbers. Runs 100% in your browser — nothing is uploaded.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free cloud cost assessment | Verispan">
@@ -22,8 +22,9 @@
 <meta name="twitter:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=73">
-<link rel="stylesheet" href="assessment.css?v=7">
+<link rel="stylesheet" href="assessment.css?v=8">
 <script defer src="assessment.js?v=4"></script>
+<script defer src="gke-check.js?v=1"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -31,10 +32,45 @@
 <div class="tool-links"><a class="back" href="demo/hub-audit.html">Audit sample</a><a class="back" href="./">Back to site</a></div>
 </div></header>
 <main class="wrap">
-<p class="eyebrow">Free agentless assessment · One workload</p>
-<h1>Did checkout get cheaper?</h1>
-<p class="lead">Compare cost per successful order, even when demand changes. No sign-up or cloud access.</p>
+<p class="eyebrow">Free agentless check · 100% local in your browser</p>
+<h1>Spot GKE billing traps in 60 seconds.</h1>
+<p class="lead">No agents, no credentials, no uploads — network blocked by policy. Start with a real GKE export (no order counts needed), or switch to the 4-number unit-cost check.</p>
 <noscript>This assessment requires JavaScript to calculate results in your browser.</noscript>
+
+<div class="mode-tabs" role="group" aria-label="Choose assessment mode">
+  <button type="button" id="tab-gke" aria-pressed="true">1. GKE Export Quick Check (JSON)</button>
+  <button type="button" id="tab-unit" aria-pressed="false">2. Unit-Cost Check (4 numbers / CSV)</button>
+</div>
+
+<section id="pane-gke" class="gke-pane" aria-label="GKE Export Quick Check">
+  <p class="small instructions">Checks the <strong>top 4 enterprise billing traps</strong> locally: unpinned <strong>Hyperdisk Balanced</strong> IOPS/throughput, pinned pools / <strong>BALANCED autoscaler + blocking PDB</strong>, missing <strong>trafficDistribution: PreferSameZone</strong>, and the <strong>5-rule LoadBalancer tier</strong>.</p>
+  <details class="helper-box" id="kubectl-helper">
+    <summary>How to export one combined JSON snippet (read-only, 1 command)</summary>
+    <pre class="sql-win"><code id="kubectl-cmd">python3 -c 'import json,subprocess as s
+C,R,NS="YOUR_CLUSTER","YOUR_REGION","YOUR_NAMESPACE"
+cl=json.loads(s.check_output(["gcloud","container","clusters","describe",C,"--region="+R,"--format=json(locations,autoscaling)"]))
+np=json.loads(s.check_output(["gcloud","container","node-pools","list","--cluster="+C,"--region="+R,"--format=json"]))
+k8=json.loads(s.check_output(["kubectl","get","svc,pdb","-n",NS,"-o","json"]))
+print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[])},indent=2))' &gt; gke-export.json</code></pre>
+    <div class="helper-actions"><button type="button" id="copy-kubectl">Copy 1 command</button><span class="small" id="copy-kubectl-note" role="status"></span></div>
+    <p class="small">Read-only, zero Secrets or ConfigMaps exported. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
+  </details>
+  <div class="controls">
+    <button type="button" id="gke-sample-risky">Risky sample</button>
+    <button type="button" id="gke-sample-clean">Clean sample</button>
+    <button type="button" id="gke-clear">Clear</button>
+  </div>
+  <label for="gke-input" class="gke-label">Paste redacted <code>gcloud</code> or <code>kubectl -o json</code> output (max 256 KB)</label>
+  <textarea id="gke-input" class="gke-input" rows="8" spellcheck="false" placeholder='{"nodePools": [...], "items": [...]}'></textarea>
+  <div class="gke-actions">
+    <button type="button" id="gke-run" class="btn primary quick-btn">Check for billing traps →</button>
+    <span class="small">Runs offline · emails, IPs and project URIs are never reflected.</span>
+  </div>
+  <p id="gke-error" class="gke-error" role="alert" hidden></p>
+  <div id="gke-results" aria-live="polite" hidden></div>
+</section>
+
+<div id="pane-unit" hidden>
 <div class="controls" role="group" aria-label="Choose data">
 <button id="sample" aria-pressed="true">Higher bill</button>
 <button id="slow" aria-pressed="false">Slow checkout</button>
@@ -103,5 +139,6 @@ GROUP BY 1 ORDER BY 1'</code></pre>
 <p>The <a href="verispan-example.csv" download>filled example</a> shows the optional full Verispan v1 format. Credits are positive deductions. The service fields describe the later period. Leave unknown optional fields blank. Results are calculated locally, without uploads or tracking.</p>
 <p class="small">Equal-volume difference = prior cost per order × current orders − current cost. A positive result is a lower unit cost. Changes in pricing, workload mix or discounts can also explain it. This self-check cannot confirm causation, authorize a rollout or verify invoice savings.</p>
 </section>
+</div>
 </main>
 </body></html>
