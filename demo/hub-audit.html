@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+<meta name="robots" content="noindex" />
+<title>Verispan FinOps Hub Audit — Gap &amp; Risk Brief</title>
+<style>
+  :root{--paper:#faf7f1;--card:#fffdf9;--ink:#14202b;--ink2:#3b4954;--muted:#5f6b74;--line:#e3dccf;--teal:#0f6f6a;--teal-soft:#e3f1ef;--amber:#8a5200;--amber-soft:#fbefdc;--slate:#64748b}
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:980px;padding:28px 24px 48px;background:var(--paper);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  h1{margin:0;font:700 28px/1.15 "Iowan Old Style",Georgia,serif}
+  h2{margin:24px 0 10px;font:700 18px/1.25 "Iowan Old Style",Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h3{margin:6px 0 4px;font-size:15px}
+  .meta{font-size:12px;color:var(--muted)}
+  .banner{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:18px;border:1px solid var(--line)}
+  .banner.warn{background:var(--amber-soft);color:var(--amber);border-color:#e6c896}
+  .banner.info{background:var(--teal-soft);color:var(--teal);border-color:#b4dad6}
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .big-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
+  .big-card.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .big-card.primary .lbl{color:#91f4d3}
+  .big-card.primary .sub{color:#d5e2e6}
+  .big-card.warn{border-top:4px solid var(--amber)}
+  .big-card .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--muted)}
+  .big-card .val{font:700 30px/1.15 "Iowan Old Style",Georgia,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+  .big-card .sub{font-size:12px;color:var(--ink2);margin-top:4px}
+  .bar-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+  .finding{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px 16px;margin-bottom:12px;break-inside:avoid;min-width:0;overflow-wrap:anywhere}
+  .finding.is-guard{border-left-color:var(--amber)}
+  .f-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .rule{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11.5px;color:var(--ink2)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;margin-left:6px}
+  .badge.act{background:var(--teal-soft);color:var(--teal)}
+  .badge.guard{background:var(--amber-soft);color:var(--amber)}
+  .f-amt{text-align:right;font-variant-numeric:tabular-nums}
+  .f-amt strong{display:block;font-size:15px;color:var(--ink)}
+  .f-amt span{font-size:11.5px;color:var(--muted)}
+  .scope{font-size:12px;color:var(--ink2);margin:4px 0 8px}
+  .cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12.5px}
+  .cfg-grid ul,.cfg-grid p{margin:3px 0 0;color:var(--ink2)}
+  .cfg-grid ul{padding-left:18px}
+  .patch{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .patch-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-bottom:4px}
+  .patch-hdr span{color:var(--amber);font-weight:700}
+  .patch pre{margin:0;background:#14202b;color:#edf4f5;padding:10px 12px;border-radius:8px;overflow-x:auto;font:11.5px/1.45 ui-monospace,SFMono-Regular,monospace}
+  .muted{color:var(--muted);font-size:12px}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+  @media print{body{padding:0;background:white;font-size:11px}.big-card.primary{background:#fff;color:var(--ink);border:2px solid var(--ink)}.big-card.primary .lbl,.big-card.primary .sub{color:var(--ink2)}}
+  @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}}
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FinOps Hub Audit — Gap &amp; Risk Brief</h1>
+      <div class="meta">Google Cloud recommends. Verispan verifies. · Bring Google&rsquo;s recommendations — we audit them offline.</div>
+    </div>
+    <div class="meta">Generated: 2026-12-20 17:50:47Z<br/>Pricing: <code>commercial_rates_excluding_trial_and_promotional_credits</code></div>
+  </header>
+  <div class="banner warn">SYNTHETIC / SAMPLE FINOPS HUB EXPORT — NOT CUSTOMER BILLING EVIDENCE OR REALIZED SAVINGS.</div>
+  <section class="trio">
+    <div class="big-card">
+      <div class="lbl">(a) Google / Vendor Projected</div>
+      <div class="val">$10,000.00<span style="font-size:15px">/mo</span></div>
+      <div class="sub">Raw FinOps Hub / Recommender total (5 items)</div>
+    </div>
+    <div class="big-card primary">
+      <div class="lbl">(b) Verispan-Adjusted Est.</div>
+      <div class="val">$636.50<span style="font-size:15px">/mo</span></div>
+      <div class="sub">After GKE defaults &amp; pinned pools · Y1 net after effort: <b>$6,738.00</b></div>
+    </div>
+    <div class="big-card warn">
+      <div class="lbl">(c) Still Unverified / Held</div>
+      <div class="val">$1,400.00<span style="font-size:15px">/mo</span></div>
+      <div class="sub">Missing telemetry or credits · Gap removed: <b>$7,963.50/mo</b></div>
+    </div>
+  </section>
+
+  <section class="bar-panel" aria-label="Vendor projected vs Verispan adjusted comparison">
+    <svg viewBox="0 0 800 98" width="100%" role="img" aria-label="Comparison bars for vendor projected, Verispan adjusted, and still unverified monthly amounts">
+      <text x="0" y="18" font-size="12" fill="#3b4954" font-weight="600">Google / Vendor Projected</text>
+      <rect x="200" y="6" width="520" height="16" rx="8" fill="#efe9dd"/>
+      <rect x="200" y="6" width="520.0" height="16" rx="8" fill="#64748b"/>
+      <text x="795" y="18" font-size="12" fill="#14202b" text-anchor="end" font-weight="700">$10,000.00</text>
+
+      <text x="0" y="52" font-size="12" fill="#0f6f6a" font-weight="700">Verispan-Adjusted Est.</text>
+      <rect x="200" y="40" width="520" height="16" rx="8" fill="#efe9dd"/>
+      <rect x="200" y="40" width="33.3" height="16" rx="8" fill="#0f6f6a"/>
+      <text x="795" y="52" font-size="12" fill="#0f6f6a" text-anchor="end" font-weight="700">$636.50</text>
+
+      <text x="0" y="86" font-size="12" fill="#8a5200" font-weight="600">Still Unverified / Held</text>
+      <rect x="200" y="74" width="520" height="16" rx="8" fill="#efe9dd"/>
+      <rect x="200" y="74" width="72.8" height="16" rx="8" fill="#d97706"/>
+      <text x="795" y="86" font-size="12" fill="#8a5200" text-anchor="end" font-weight="700">$1,400.00</text>
+    </svg>
+  </section>
+
+  <h2>Recommendation-by-Recommendation Audit (5)</h2>
+  <article class="finding is-guard"><div class="f-head"><div><span class="rule">VP-RULE-003 · RIGHTSIZE_POD</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$3,200.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Impl: $1,200.00 · Y1 net: $0.00</span></div></div><h3>Reduce CPU requests on checkout-api pods by 40%</h3><p class="scope">Workload: <b>checkout-api</b> · Owner: Payments Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Node pool minimum is pinned: pod rightsizing releases capacity, not BigQuery node-hours ($0 cash).</li></ul></div><div><strong>Missing evidence</strong><p class=muted>None flagged beyond standard SKU verification.</p></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">VP-RULE-002 · DISK_RESIZE_HYPERDISK</span> <span class="badge act">Proceed with safeguards</span></div><div class="f-amt"><strong>$2,400.00 → $600.00/mo</strong><span>Unverified: $0.00/mo · Impl: $400.00 · Y1 net: $6,800.00</span></div></div><h3>Move 100 GiB pd-balanced boot disks to 50 GiB hyperdisk-balanced</h3><p class="scope">Workload: <b>payments-node-pool</b> · Owner: Core Infra</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Unpinned Hyperdisk Balanced defaults (IOPS/throughput) erase ~75% of expected disk savings until pinned to 3,000 IOPS / 140 MB/s.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Explicit --boot-disk-provisioned-iops=3000 --boot-disk-provisioned-throughput=140 flags</li><li>Settled BigQuery billing export matching workload scope &amp; comparison window</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>GKE Hyperdisk Balanced free-tier pinning (Terraform / gcloud — review before applying)</strong><span>Human review required · Never auto-applied</span></div><pre><code># Pin free included baseline (3,000 IOPS / 140 MB/s) so hidden SKU charges stay $0
+gcloud container node-pools create &lt;POOL_NAME&gt; \
+  --cluster=&lt;CLUSTER&gt; --region=&lt;REGION&gt; \
+  --disk-type=hyperdisk-balanced --disk-size=50 \
+  --boot-disk-provisioned-iops=3000 \
+  --boot-disk-provisioned-throughput=140
+
+# BigQuery check: confirm Hyperdisk IOPS &amp; Throughput SKUs settle at $0.00</code></pre></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-NAT-SCOPE-013 · CLOUD_NAT_OPTIMIZE</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$1,800.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Impl: $600.00 · Y1 net: $0.00</span></div></div><h3>Remove Cloud NAT egress charges for same-region GCS dataset reads</h3><p class="scope">Workload: <b>ml-gcs-loader</b> · Owner: Data Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Same-region GCS via Cloud NAT bills $0.00 NAT Data Processing in live lab — block false $0.045/GiB claim.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>None flagged beyond standard SKU verification.</p></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">HUB-AUDIT-GENERIC · RIGHTSIZE_WORKLOAD</span> <span class="badge guard">Insufficient evidence</span></div><div class="f-amt"><strong>$1,400.00 → $0.00/mo</strong><span>Unverified: $1,400.00/mo · Impl: $300.00 · Y1 net: $0.00</span></div></div><h3>Downsize search-indexer replicas during off-peak hours</h3><p class="scope">Workload: <b>search-indexer</b> · Owner: Search Team</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Missing rush-latency / order-integrity telemetry — held as Unverified until measurement is restored.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Peak rush p95 latency and missing/duplicate order counts</li></ul></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">PREVENT-LB-SPRAWL-012 · LB_CONSOLIDATION</span> <span class="badge act">Proceed with safeguards</span></div><div class="f-amt"><strong>$1,200.00 → $36.50/mo</strong><span>Unverified: $0.00/mo · Impl: $500.00 · Y1 net: $-62.00</span></div></div><h3>Consolidate 10 regional Internal Load Balancers behind shared Gateway</h3><p class="scope">Workload: <b>internal-lb-fleet</b> · Owner: Network SRE</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>10 rules -&gt; only rules #6+ (5 rules x $7.30/mo = $36.50) leave the bill.</li><li>One-time implementation cost ($500.00) exceeds Year-1 benefit ($438.00) — negative Year-1 return.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Settled BigQuery billing export matching workload scope &amp; comparison window</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Shared Gateway API route check (only saves $7.30/mo per rule #6+ in same scope)</strong><span>Human review required · Never auto-applied</span></div><pre><code>apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: &lt;ROUTE_NAME&gt;
+spec:
+  parentRefs:
+    - name: &lt;SHARED_GATEWAY_NAME&gt;
+# Do NOT consolidate &lt;=5 rules onto a new LB tier (adds a duplicate $18.25/mo minimum).</code></pre></div></article>
+
+  <footer>
+    <strong>Source provenance:</strong> Synthetic redacted Google Cloud FinOps Hub export (Northstar demo — not customer data) ·
+    Offline read-only analysis; zero cloud access, zero automatic PRs or cluster writes.
+  </footer>
+</body>
+</html>
