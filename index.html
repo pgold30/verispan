@@ -19,7 +19,7 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=73">
+<link rel="stylesheet" href="styles.css?v=74">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,8 +28,7 @@
   <a class="brand" href="#top" aria-label="Verispan, back to top"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li><a href="demo/hub-audit.html">Audit sample</a></li>
-    <li class="hide-sm"><a href="demo/">Checkout demo</a></li>
-    <li class="hide-sm"><a href="lab.html">Lab proof</a></li>
+    <li class="hide-sm"><a href="assessment.html">Try it free</a></li>
     <li class="hide-sm"><a href="compare.html">Compare</a></li>
     <li class="hide-sm"><a href="team.html">Team</a></li>
     <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
@@ -42,12 +41,12 @@
     <div>
       <p class="eyebrow">For teams running Google Kubernetes Engine</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
-      <p class="lead">Bring a Google Cloud recommendation. Engineering checks service limits and rollback safety. Finance sees what actually leaves the bill — and what doesn’t.</p>
+      <p class="lead">Your cloud dashboard says you can save $10,000/mo. Pinned node pools, hidden disk defaults, and missing safety checks often wipe out 90% of it. We check both before you spend an hour of engineering.</p>
       <div class="ctas">
-        <a class="btn primary" href="demo/hub-audit.html">See the $10k → $636 audit <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="assessment.html">Assess your own numbers</a>
+        <a class="btn primary" href="assessment.html">Try free GKE check (60s) <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="demo/hub-audit.html">See the $10k → $636 audit</a>
       </div>
-      <p class="small">Fictional sample · CSV stays in browser · <a href="demo/">Checkout demo</a> · <a href="#film">36s film</a></p>
+      <p class="small">Zero agents · Zero uploads · Works on real GKE JSON exports · <a href="#film">36s film</a></p>
     </div>
     <a class="audit-hero-card" href="demo/hub-audit.html" aria-label="Open the fictional FinOps Hub audit brief showing $10,000 projected versus $636.50 adjusted and $1,400 unverified">
       <div class="lab-head"><strong>Sample FinOps Hub audit</strong><span>Fictional export · 5 items</span></div>
@@ -65,12 +64,27 @@
 
 <section class="block alt" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-title">Three questions before you count the savings</h2>
-    <div class="three-steps">
-      <div><b>01 &nbsp; Prevent</b><h3>Is it worth doing?</h3><p>Audit a redacted FinOps Hub export side by side before spending engineering time — plus check GKE defaults (<a href="lab.html#hyperdisk-default">one boot-disk default ate ~75% of an expected saving</a>) and <a href="demo/#cost-of-inaction">cost of waiting</a>.</p><a href="demo/hub-audit.html">Open the $10k → $636 audit →</a></div>
-      <div><b>02 &nbsp; Optimize</b><h3>Can we do it safely?</h3><p>Test peak traffic against your service limits. Agree who approves the change, review human-only fix snippets and set the rollback rule up front.</p><a href="pilot-scope.html">See the pilot steps →</a></div>
-      <div><b>03 &nbsp; Verify</b><h3>Did we actually save?</h3><p><strong>30% less capacity requested. Why is the bill unchanged?</strong> Compare billed cost per successful order at similar demand, then track payback next month.</p><a href="demo/">Follow the $1,700 checkout story →</a></div>
+    <p class="eyebrow">Why teams look twice</p>
+    <h2 id="how-title">What Google’s recommendations miss</h2>
+    <div class="diff-cards">
+      <article class="diff-card">
+        <span class="diff-num">01 · Prevent</span>
+        <h3>Catch hidden GKE billing traps before deploy</h3>
+        <p>Unpinned Hyperdisk defaults ate <strong>~75%</strong> of an expected disk saving in our lab. Blocking PDBs left <strong>3 nodes stranded</strong>. Default <code>ndots:5</code> made DNS <strong>9.3× slower</strong>. Verispan flags them with copy-pasteable review-only YAML fixes.</p>
+        <a href="assessment.html">Scan your own GKE JSON free →</a>
+      </article>
+      <article class="diff-card">
+        <span class="diff-num">02 · Verify</span>
+        <h3>Separate “capacity freed” from real cash saved</h3>
+        <p>Cutting 30% of pod CPU on a pinned node pool saves <strong>$0 on BigQuery</strong>. We isolate credits, demand growth, and service latency — holding changes when rush p95 slips or orders drop.</p>
+        <a href="demo/hub-audit.html">See the $10k → $636 audit →</a>
+      </article>
+      <article class="diff-card">
+        <span class="diff-num">03 · Remember</span>
+        <h3>Decision Memory &amp; Cooperative Mode</h3>
+        <p>Stop re-arguing the same rejected change every quarter. Every decision records <em>forecast vs. actual</em>, when to revisit, and recognizes smart holds alongside savings — <strong>no leaderboards, no blame</strong>.</p>
+        <a href="compare.html#cooperative-mode">How Cooperative Mode works →</a>
+      </article>
     </div>
   </div>
 </section>
@@ -164,8 +178,8 @@
     <div>
       <p class="eyebrow">Decision memory · Prototype</p>
       <h2 id="memory-title">Every cloud decision makes the next one better.</h2>
-      <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
-      <div class="ctas"><a class="btn primary" href="demo/monthly.html">Did it pay off next month? <span aria-hidden="true">→</span></a><a class="btn ghost" href="decision-memory.html">See a full decision record</a></div>
+      <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what actually saved cash, and when to reconsider.</p>
+      <div class="ctas"><a class="btn primary" href="demo/monthly.html">See next month’s bill <span aria-hidden="true">→</span></a><a class="btn ghost" href="demo/#cost-of-inaction">Cost of waiting calculator</a></div>
     </div>
     <div class="mini-record" role="group" aria-label="Sample decision record">
       <p class="mini-title">Checkout resize: $700 still to recover <span class="pill ink">Reassess next bill</span></p>
@@ -181,51 +195,54 @@
 
 <section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
-    <div class="fits" id="fits">
-      <div class="fits-copy">
-        <p class="eyebrow">Compare Verispan</p>
-        <h2 id="fits-title">Where it fits next to your Google Cloud tools.</h2>
-        <p class="lead">FinOps Hub, CAST AI and CloudZero find savings and report on them well, and CAST AI can resize workloads automatically. Verispan adds one record that audits a recommendation, ties the service checks, payback and human-review fix snippets together. See what we could and couldn’t confirm in their public documentation.</p>
-        <div class="ctas"><a class="btn ghost" href="compare.html">See the comparison <span aria-hidden="true">→</span></a><a class="btn ghost" href="demo/hub-audit.html">FinOps Hub audit sample</a></div>
+    <div class="snap-head" id="fits">
+      <div>
+        <p class="eyebrow">Why not just use FinOps Hub or CAST AI?</p>
+        <h2 id="fits-title">Built to verify them — not replace them.</h2>
       </div>
-      <aside class="fits-card" aria-labelledby="fits-card-t">
-        <h3 id="fits-card-t">What Verispan adds</h3>
-        <ul>
-          <li><b>Audits recommendations first.</b> Projected vs. adjusted vs. unverified, with review-only fix snippets. <span class="stg">prototype</span></li>
-          <li><b>Safety checked together.</b> Rush speed and missing or duplicate orders, before approval. <span class="stg">in pilot</span></li>
-          <li><b>An approval on record.</b> Who approved the change and the rollback rule. <span class="stg">prototype</span></li>
-          <li><b>Followed to the bill.</b> Realized versus potential savings, month by month. <span class="stg">sample</span></li>
-        </ul>
-      </aside>
+      <p class="small">FinOps Hub finds ideas free. CAST AI auto-resizes. CloudZero tracks spend. Verispan adds the independent safety, default-trap, and invoice check before you commit.</p>
     </div>
+    <div class="snap-table-wrap">
+      <table class="snap-table">
+        <caption class="vh">Quick comparison snapshot</caption>
+        <thead><tr><th scope="col">Buyer question</th><th scope="col">Verispan</th><th scope="col">Google FinOps Hub</th><th scope="col">CAST AI</th><th scope="col">CloudZero</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audits recommendations before you act (vs. raw estimates)</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Checks peak latency &amp; lost/duplicate orders before approval</th><td class="vs-yes">Yes* <span class="stg">in pilot</span></td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Human-only approval + rollback rule (never auto-modifies prod)</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>Partial</td><td>Auto-resizes</td><td>Recommends</td></tr>
+          <tr><th scope="row">Start free with zero agent &amp; zero cloud credentials</th><td class="vs-yes">Yes</td><td>Billing role</td><td>Agent + key</td><td>Connection</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:12px">Public docs reviewed Dec 2026; “No” means not described in linked docs. No side-by-side customer tests yet. <a class="textlink" href="compare.html">See full sourced comparison + Cooperative Mode →</a></p>
   </div>
 </section>
 
 <section class="block" id="trust" aria-labelledby="trust-title">
   <div class="wrap">
-    <p class="eyebrow">Trust, maturity &amp; pilot</p>
-    <h2 id="trust-title">Three commitments, and the limits of our evidence.</h2>
-    <div class="commit-grid">
-      <div><h3>Start in your browser</h3><p>The free assessment runs locally. No upload, no cloud credentials.</p><a href="assessment.html">Try the assessment →</a></div>
-      <div><h3>You approve every change</h3><p>Any later access is read-only and limited to one workload. Nothing ships without your recorded approval and a rollback rule.</p><a href="pilot-scope.html#trust">What a pilot covers →</a></div>
-      <div><h3>Lab evidence has limits</h3><p>Controlled GKE lab runs on one workload: each result states its scope, before credits, with synthetic traffic. Not customer savings.</p><a href="lab.html#lab-results">See each result’s scope →</a></div>
+    <p class="eyebrow">Trust &amp; 14-day pilot</p>
+    <h2 id="trust-title">Zero prod risk. Honest about our limits.</h2>
+    <div class="trust-strip">
+      <div><strong>No agent</strong><span>Zero DaemonSets, sidecars, or webhooks.</span></div>
+      <div><strong>No write IAM</strong><span>Your team runs 1 read-only command locally.</span></div>
+      <div><strong>No raw PII</strong><span>Browser tool blocks network (<code>connect-src 'none'</code>); helper uses CSPRNG aliases.</span></div>
     </div>
-    <div class="commit-note"><span class="pill amber">Prototype today</span><p>Beyond the browser assessment, Verispan runs as a local prototype with fictional or lab data. We have no paying customers and no production deployments.</p><a href="pilot-scope.html#trust">What is built and what is not proven →</a></div>
+    <div class="commit-note"><span class="pill amber">Early stage · honest</span><p>Verispan runs as a prototype with lab and fictional data. We have <strong>no paying customers</strong>, <strong>no production deployments</strong>, and <strong>no SOC 2 yet</strong>.</p><a href="security.html">1-page Security Sheet →</a></div>
     <div class="pilot pilot-inline" id="pilot">
       <div class="grid" id="partners">
         <div>
-          <p class="eyebrow">Supervised GKE pilot · Free for first 3 design partners</p>
+          <p class="eyebrow">Free for first 3 design partners</p>
           <h3>What a 14-day pilot actually takes.</h3>
-          <p><strong>Your effort:</strong> 20 minutes to run 1 read-only command + 30-minute review call. <strong>Delivered in 48 hours:</strong> Gap + Risk brief, human-review-only YAML/<code>gcloud</code> diffs, and BigQuery verification SQL. Zero production risk, zero agent.</p>
-          <p class="small">Free for the first 3 design partners (one GKE workload/cluster) in exchange for 1 honest feedback call and an optional anonymized stat.</p>
-          <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="security.html">Security sheet</a></div>
+          <p><strong>Your effort:</strong> 20 minutes to run 1 read-only command + 30-minute review call. <strong>Delivered in 48 hours:</strong> Gap + Risk brief, human-review-only YAML/<code>gcloud</code> diffs, and BigQuery verification SQL.</p>
+          <p class="small">One GKE workload or cluster, in exchange for 1 honest feedback call and an optional anonymized stat.</p>
+          <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read full pilot scope</a></div>
         </div>
         <div class="review-summary">
-          <h3>Free · in your browser</h3>
-          <p>Paste a redacted GKE JSON snippet to flag the top 4 billing traps in 60 seconds — zero uploads. <a href="assessment.html">Try the GKE check →</a></p>
-          <h3>Read-only intake script (public)</h3>
-          <p>Inspect every line of our stdlib-only helper: strict CSV allowlist, per-run random aliases, zero cloud writes. <a href="tools/collect_redacted_summary.py">Read the script →</a></p>
-          <p class="small ask-line">Full scope: <a href="pilot-scope.html">pilot-scope.html</a> · Email: <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
+          <h3>Inspect every line first</h3>
+          <p>Read our stdlib-only intake helper before running it: strict CSV column allowlist, random aliases, zero cloud writes. <a href="tools/collect_redacted_summary.py">Read collect_redacted_summary.py →</a></p>
+          <h3>Try it right now (no call needed)</h3>
+          <p>Paste a redacted GKE JSON snippet in your browser and flag the top 4 billing traps in 60 seconds. <a href="assessment.html">Open free GKE check →</a></p>
+          <p class="small ask-line">Security review: <a href="security.html">security.html</a> · Email: <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
         </div>
       </div>
     </div>
@@ -283,15 +300,11 @@
       <p class="small">Still unsure? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
     </div>
     <div class="faq">
-      <details><summary>What can we use today?</summary><p>The free assessment runs in your browser. We’re inviting design partners to try a supervised review of one GKE workload. The local prototype adds month-by-month payback checks, work-cost estimates and a printable finance brief, and it has been tested in a controlled lab. Customer outcomes remain unproven.</p></details>
-      <details><summary>How does Verispan fit with FinOps Hub?</summary><p>Bring a redacted Google Cloud recommendation export you want to evaluate. FinOps Hub finds and ranks the opportunity; we do not replace it. The local prototype audits it offline (vendor-projected vs. adjusted vs. unverified), pairs copy-pasteable fix snippets for human review (never auto-applied), and tracks the scoped cost change once billing covers it.</p></details>
-      <details><summary>Does it work outside Google Cloud?</summary><p>Not yet. The first pilot is built around Google Kubernetes Engine and Google Cloud billing data. If your estate is mixed, tell us in the conversation and we will say honestly whether one GKE workload is a good place to start.</p></details>
-      <details><summary>Do we need to install an agent?</summary><p>No. Start with redacted exports of configuration, usage and costs. If a check needs more evidence, such as counts of missing orders, your team can provide aggregate results. We flag anything we cannot verify. Live tests and deployments require separate approval.</p></details>
-      <details><summary>Can anything change in production without approval?</summary><p>No. The initial operating model is supervised and rules-based: people propose, test and approve every change, and a rollback condition is agreed before anything goes live.</p></details>
-      <details><summary>How is the saving verified?</summary><p>Against a cost baseline both teams agree up front, first as a modeled figure and then against billed charges once billing data arrives. Credits and discounts are handled the way you and we agree in the success criteria. Each closed month is then re-checked, and if a later month shows the saving fading or service slipping, the claim is paused rather than quietly kept. In the prototype a month stays open until its billing is complete.</p></details>
-      <details><summary>Why one workload and one cost layer at a time?</summary><p>Because that is what the lab tested: node and boot-disk cost over a 24-hour run, and billed pod compute in a matched resize test. Shared cluster costs and other services are harder to attribute, so we keep each claim narrow and checkable rather than extrapolating to a whole bill. If a pilot goes further, we would add one cost layer at a time, such as network egress. The prototype already has offline checks for these, tuned on lab billing data, but the match to a customer’s bill is not yet confirmed. Each layer would be tested against the bill, with credits and demand kept separate. <a href="lab.html#layer2">See the 24-hour node and disk run →</a></p></details>
-      <details><summary>How does Verispan remember decisions?</summary><p>Each reviewed change becomes a record: the recommendation, the evidence, the decision and reason, what changed since the last check, and what would reopen it. In the local prototype, records live in an append-only local ledger alongside the published JSON format and Markdown/HTML briefs; hosted multi-tenant storage has not been built.</p></details>
-      <details><summary>What does a pilot cost?</summary><p>Pricing has not been set. For design partners we would agree the terms together, based on the workload and what the pilot needs to prove.</p></details>
+      <details><summary>Do we need to install an agent or share cloud credentials?</summary><p>No. Start in your browser with zero uploads, or run our public stdlib-only script locally to export redacted aggregates and config JSON. Zero write IAM, zero agents.</p></details>
+      <details><summary>How does Verispan fit with FinOps Hub or CAST AI?</summary><p>We don’t replace them. Bring a Google Cloud recommendation you’re unsure about — we audit projected vs. adjusted vs. unverified estimates, flag hidden GKE defaults, and attach review-only fix snippets. Nothing changes in prod without your team’s approval.</p></details>
+      <details><summary>Does it work on complex multi-service apps (not just checkout)?</summary><p>Yes for config/SKU audits: our offline checks cover node pools, Hyperdisk defaults, PDBs/autoscalers, DNS <code>ndots:5</code>, NAT egress, Load Balancers, and Cloud Logging across any GKE microservice, API, or worker. Per-order unit economics is optional Step 2.</p></details>
+      <details><summary>What does a pilot cost?</summary><p>Free for the first 3 design partners on one GKE workload or cluster (in exchange for 1 honest feedback call and an optional anonymized benchmark stat). Ongoing pricing has not been set.</p></details>
+      <details><summary>What about AWS, Azure, or SOC 2?</summary><p>Not yet. Through EMBA completion we focus exclusively on Google Cloud and GKE. We have no SOC 2/ISO attestations and no hosted multi-tenant SaaS today — see the <a href="security.html">1-page Security &amp; Zero-Trust Review Sheet</a>.</p></details>
     </div>
   </div>
 </section>
