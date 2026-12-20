@@ -19,29 +19,22 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=72">
+<link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Verispan, back to top">
-      <img src="logo.svg" width="30" height="30" alt=""> Verispan
-    </a>
-    <nav class="top" aria-label="Main">
-      <ul>
-        <li><a href="demo/hub-audit.html">Audit sample</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li class="hide-sm"><a href="#proof">Lab proof</a></li>
-        <li class="hide-sm"><a href="compare.html">Compare</a></li>
-        <li class="hide-sm"><a href="#team">Team</a></li>
-        <li class="hide-sm"><a href="#faq">FAQ</a></li>
-        <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Verispan, back to top"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <nav class="top" aria-label="Main"><ul>
+    <li><a href="demo/hub-audit.html">Audit sample</a></li>
+    <li class="hide-sm"><a href="demo/">Checkout demo</a></li>
+    <li class="hide-sm"><a href="lab.html">Lab proof</a></li>
+    <li class="hide-sm"><a href="compare.html">Compare</a></li>
+    <li class="hide-sm"><a href="team.html">Team</a></li>
+    <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
+  </ul></nav>
+</div></header>
 
 <main id="main">
 <section class="hero" id="top">
@@ -82,67 +75,91 @@
   </div>
 </section>
 
-<section class="block proof-band" id="proof" aria-labelledby="proof-title">
+<section class="block film-solo" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="film-solo-head">
+      <p class="eyebrow">36 seconds · No sound needed</p>
+      <h2 id="film-title">The bill rose $1,700. Did the change work?</h2>
+      <p class="lead">Follow a fictional checkout change through engineering and finance — then inspect the real lab proof below.</p>
+    </div>
+    <figure class="pitch-wide">
+      <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-film-poster.jpg?v=36" aria-describedby="film-caption" aria-label="Verispan product film, 36 seconds. Silent, with on-screen text.">
+        <source src="verispan-film.mp4?v=36" type="video/mp4">
+        <a href="verispan-film.mp4?v=36">Watch the Verispan film</a>
+      </video>
+      <figcaption id="film-caption"><strong>36-second walkthrough · Fictional Northstar example</strong> &nbsp; · &nbsp; <a class="textlink" href="demo/">Follow the full story →</a> &nbsp; · &nbsp; <a href="film-transcript.txt?v=36">Transcript</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block alt" id="proof" aria-labelledby="proof-title">
   <div class="wrap">
     <div class="film-head">
       <div>
-        <p class="eyebrow">Lab proof &amp; 36-second walkthrough</p>
-        <h2 id="proof-title">What we measured — and how a bill review works</h2>
+        <p class="eyebrow">Controlled Google Cloud lab</p>
+        <h2 id="proof-title">What we measured on GKE</h2>
       </div>
-      <p class="small">Left: controlled Google Cloud GKE lab (synthetic traffic, before credits). Right: fictional checkout change traced through engineering and finance.</p>
+      <p class="small">Separate synthetic-traffic lab runs, before credits. Every result states its exact scope — never a whole-bill claim.</p>
     </div>
-    <div class="proof-split">
-      <div class="lab-panel" id="benchmark">
-        <div class="lab-head"><strong>Controlled lab</strong><span>GKE lab runs · synthetic orders</span></div>
-        <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
-          <button type="button" aria-pressed="true" aria-controls="day">24-hour</button>
-          <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
-          <button type="button" aria-pressed="false" aria-controls="scale">Autoscale</button>
-          <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
-        </div>
-        <div id="decision" aria-live="polite" aria-atomic="true">
-          <div id="day">
+    <div class="lab-panel lab-wide" id="benchmark">
+      <div class="lab-head"><strong>Controlled lab</strong><span>GKE lab runs · synthetic orders</span></div>
+      <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
+        <button type="button" aria-pressed="true" aria-controls="day">24-hour</button>
+        <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
+        <button type="button" aria-pressed="false" aria-controls="scale">Autoscale</button>
+        <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
+      </div>
+      <div id="decision" aria-live="polite" aria-atomic="true">
+        <div id="day" class="lab-cols">
+          <div class="lab-main">
             <h3>67.6% lower <span>compute and boot-disk cost over a 24-hour day-shaped load, before credits</span></h3>
             <div class="meter">Fixed<i style="--fill:100%"></i><b>$7.72</b></div>
             <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
+          </div>
+          <div class="lab-detail-col">
             <p><strong>Stayed within the lab checks (58.4% lower incl. cluster management: $8.94 → $3.72).</strong> About 112,800 synthetic orders per setup. The flexible arm ran on 1 node and 2 pods all day (did not need to autoscale). Worst rush p95: 12.25 vs 14.02 ms (350 ms lab limit).</p>
             <a href="lab.html#layer2">Scope and billing notes →</a>
           </div>
-          <div id="resize" hidden>
+        </div>
+        <div id="resize" class="lab-cols" hidden>
+          <div class="lab-main">
             <h3>22.7% lower <span>billed pod compute per 1,000 orders before credits</span></h3>
             <div class="meter">Original<i style="--fill:100%"></i><b>$0.00685</b></div>
             <div class="meter">Smaller<i style="--fill:77.3%"></i><b>$0.00529</b></div>
+          </div>
+          <div class="lab-detail-col">
             <p><strong>Passed the lab checks.</strong> Both sizes stored all 67,840 orders. Worst p95 latency improved from 62.6 to 59.0 ms.</p>
             <a href="lab.html#resize-result">Scope and billing notes →</a>
           </div>
-          <div id="scale" hidden>
+        </div>
+        <div id="scale" class="lab-cols" hidden>
+          <div class="lab-main">
             <h3>2.7% lower <span>estimated pod compute in a five-minute test</span></h3>
             <div class="meter">Fixed<i style="--fill:100%"></i><b>100%</b></div>
             <div class="meter">Autoscale<i style="--fill:97.3%"></i><b>97.3%</b></div>
+          </div>
+          <div class="lab-detail-col">
             <p><strong>Keep the fixed setup for now.</strong> Both verified 4,170 orders. Test a longer quiet period before investing in automation.</p>
             <a href="lab.html#autoscale-result">Scope of this screening →</a>
           </div>
-          <div id="revert" hidden>
+        </div>
+        <div id="revert" class="lab-cols" hidden>
+          <div class="lab-main">
             <h3>531.7 ms <span>checkout p95 exceeded the 350 ms limit in a rollback drill</span></h3>
             <div class="meter">Delayed<i style="--fill:100%"></i><b>531.7 ms</b></div>
             <div class="meter">Restored<i style="--fill:6.07%"></i><b>32.3 ms</b></div>
+          </div>
+          <div class="lab-detail-col">
             <p><strong>Rolled back.</strong> Google Cloud Deploy restored the previous release. No lost or duplicate orders across the three checks.</p>
             <a href="lab.html#rollback-result">About this drill →</a>
           </div>
         </div>
       </div>
-      <figure class="pitch" id="film">
-        <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-film-poster.jpg?v=36" aria-describedby="film-caption" aria-label="Verispan product film, 36 seconds. Silent, with on-screen text.">
-          <source src="verispan-film.mp4?v=36" type="video/mp4">
-          <a href="verispan-film.mp4?v=36">Watch the Verispan film</a>
-        </video>
-        <figcaption id="film-caption"><strong>36 seconds · No sound needed.</strong> The bill rose $1,700 — did it work? &nbsp; · &nbsp; <a class="textlink" href="demo/">Follow the story →</a> &nbsp; · &nbsp; <a href="film-transcript.txt?v=36">Transcript</a></figcaption>
-      </figure>
     </div>
   </div>
 </section>
 
-<section class="block alt" id="pilot-example" aria-labelledby="memory-title">
+<section class="block" id="pilot-example" aria-labelledby="memory-title">
   <div class="wrap dm-teaser">
     <div>
       <p class="eyebrow">Decision memory · Prototype</p>
@@ -162,7 +179,7 @@
   </div>
 </section>
 
-<section class="block" id="compare" aria-labelledby="fits-title">
+<section class="block alt" id="compare" aria-labelledby="fits-title">
   <div class="wrap">
     <div class="fits" id="fits">
       <div class="fits-copy">
@@ -184,7 +201,7 @@
   </div>
 </section>
 
-<section class="block alt" id="trust" aria-labelledby="trust-title">
+<section class="block" id="trust" aria-labelledby="trust-title">
   <div class="wrap">
     <p class="eyebrow">Trust, maturity &amp; pilot</p>
     <h2 id="trust-title">Three commitments, and the limits of our evidence.</h2>
@@ -214,7 +231,7 @@
   </div>
 </section>
 
-<section class="block" id="team" aria-labelledby="team-title">
+<section class="block alt" id="team" aria-labelledby="team-title">
   <div class="wrap">
     <p class="eyebrow">Who is behind it</p>
     <h2 id="team-title">Five people, three disciplines</h2>
@@ -257,7 +274,7 @@
   </div>
 </section>
 
-<section class="block alt" id="faq" aria-labelledby="faq-title">
+<section class="block" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="faq-head">
       <p class="eyebrow">Questions</p>

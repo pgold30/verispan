@@ -16,10 +16,13 @@
   h3{margin:6px 0 4px;font-size:15px}
   .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
   .meta code{overflow-wrap:anywhere;word-break:break-word;font-size:11px}
-  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:2px 12px;flex-wrap:wrap;padding:0 0 8px;margin:0 0 16px;border-bottom:1px solid var(--line);font-size:13px}
-  .sitenav a{color:var(--teal);text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
-  .sitenav a:hover{color:var(--ink)}
-  .sitenav-links{display:flex;gap:16px;flex-wrap:wrap}
+  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 12px;margin:0 0 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .sitenav-brand{display:inline-flex;align-items:center;gap:8px;font-weight:750;color:var(--ink)!important;font-size:15px}
+  .sitenav a{color:var(--ink2);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .sitenav a:hover,.sitenav a[aria-current="page"]{color:var(--teal)}
+  .sitenav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .sitenav-cta{background:var(--ink);color:#fff!important;padding:0 16px;border-radius:999px;font-size:13px;font-weight:650}
+  .sitenav-cta:hover{background:var(--teal)}
   .cta-box{margin-top:26px;background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .cta-box h2{margin:0 0 4px;border:0;padding:0;color:#fff;font-size:20px}
   .cta-box p{margin:0;color:#d5e2e6;font-size:13.5px;max-width:46ch}
@@ -61,16 +64,19 @@
   .muted{color:var(--muted);font-size:12px}
   footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
   @media print{body{padding:0;background:white;font-size:11px}.sitenav,.cta-box{display:none!important}.big-card.primary{background:#fff;color:var(--ink);border:2px solid var(--ink)}.big-card.primary .lbl,.big-card.primary .sub{color:var(--ink2)}}
-  @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}.cta-box{padding:18px}}
+  @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}.cta-box{padding:18px}.sitenav-links a:not(.sitenav-cta){display:none}.sitenav{flex-wrap:nowrap;padding-bottom:10px;margin-bottom:16px}}
 </style>
 </head>
 <body>
-  <nav class="sitenav" aria-label="Verispan navigation">
-    <a href="../index.html">← Back to Verispan</a>
+  <nav class="sitenav" aria-label="Main">
+    <a class="sitenav-brand" href="../index.html">Verispan</a>
     <div class="sitenav-links">
+      <a href="hub-audit.html" aria-current="page">Audit sample</a>
       <a href="../demo/">Checkout demo</a>
+      <a href="../lab.html">Lab proof</a>
       <a href="../compare.html">Compare</a>
-      <a href="../assessment.html">Assess your CSV</a>
+      <a href="../team.html">Team</a>
+      <a class="sitenav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a>
     </div>
   </nav>
   <header>

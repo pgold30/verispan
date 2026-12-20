@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="What each tool’s public documentation describes, with sources, and where Verispan fits: one record of service checks, payback and next actions. Reviewed December 2026.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,12 +24,10 @@
   <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li><a href="demo/hub-audit.html">Audit sample</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li class="hide-sm"><a href="decision-memory.html">Decision memory</a></li>
-    <li class="hide-sm"><a href="compare.html">Compare</a></li>
-    <li class="hide-sm"><a href="index.html#trust">Trust</a></li>
+    <li class="hide-sm"><a href="demo/">Checkout demo</a></li>
+    <li class="hide-sm"><a href="lab.html">Lab proof</a></li>
+    <li class="hide-sm"><a href="compare.html" aria-current="page">Compare</a></li>
     <li class="hide-sm"><a href="team.html">Team</a></li>
-    <li class="hide-sm"><a href="index.html#faq">FAQ</a></li>
     <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
   </ul></nav>
 </div></header>
@@ -69,6 +67,11 @@
 <div><span class="pill amber">Prototype</span><h3>Staff time and cash kept apart</h3><p>Work estimates keep staff time apart from cash cost. Missing effort shows as unknown, never $0.</p></div>
 <div><span class="pill amber">Prototype</span><h3>Planning never counts as proof</h3><p>Within a set number of engineering hours, a planner suggests what to try first. Its suggestions never count as realized savings.</p></div>
 <div><span class="pill amber">Prototype</span><h3>Intake rejects what should not be there</h3><p>A redacted CSV is screened in your browser. Emails, IP addresses, keys and project IDs are rejected without being repeated, and a minimal CSV never proves safety or cash savings.</p></div>
+</div>
+<div class="coop" id="cooperative-mode">
+  <p style="margin-bottom:6px"><span class="pill amber">Prototype · opt-in, off by default</span></p>
+  <h3>Cooperative mode (Team Impact): no leaderboards, no blame</h3>
+  <p class="small">Built in the private prototype as an optional module behind a feature flag. It aligns Engineering and Finance around shared service-safe objectives instead of inter-team dollar rankings: it recognizes both verified 30-day savings and smart holds that prevented an unsafe or negative-return rollout (<em>decision quality</em>). Teams appear strictly as random alphabetical aliases — individual scores, dollar comparisons and rankings are omitted, and consent can be withdrawn at any time. Not compared with other tools and not yet tested with customers.</p>
 </div>
 </section><p class="proto-note"><span class="pill amber">Offline prototype check</span> 13 offline checks flag common GKE billing traps before launch and can audit a redacted FinOps Hub export side by side (vendor-projected vs. adjusted vs. unverified) with printable briefs and copy-pasteable fix snippets for human review — never auto-applied. Not compared with other tools. <a href="demo/hub-audit.html">See a fictional FinOps Hub audit →</a> · <a href="lab.html#layer2">24-hour lab run →</a></p>
 <div class="buyer-case">

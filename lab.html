@@ -16,19 +16,18 @@
 <meta name="twitter:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="decision-memory.html">Decision memory</a></li>
+    <li><a href="demo/hub-audit.html">Audit sample</a></li>
+    <li class="hide-sm"><a href="demo/">Checkout demo</a></li>
+    <li class="hide-sm"><a href="lab.html" aria-current="page">Lab proof</a></li>
     <li class="hide-sm"><a href="compare.html">Compare</a></li>
-    <li class="hide-sm"><a href="index.html#trust">Trust</a></li>
     <li class="hide-sm"><a href="team.html">Team</a></li>
-    <li class="hide-sm"><a href="index.html#faq">FAQ</a></li>
     <li><a class="btn primary nav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a></li>
   </ul></nav>
 </div></header>
@@ -53,9 +52,9 @@
       <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other, with about 112,800 synthetic orders scheduled in each. The fixed setup kept three nodes and six pods running all day. The flexible setup ran one node and two pods all day (neither setup needed to trigger autoscaling during the run), enough for the whole load, with its boot disk sized to match, and was checked against the same service limits. Many teams already run a check like this: compare a fixed pool with a right-sized one over a full day.</p>
     </div>
     <div class="stats">
-      <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 for the fixed setup, $2.50 for the flexible one.</p></div>
-      <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 for the fixed setup, $3.72 for the flexible one.</p></div>
-      <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">The fixed setup reached 14.02 ms. Both stayed far inside the service limit.</p></div>
+      <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 fixed → $2.50 flexible.</p><div class="lab-mini-bar"><i style="--w:32.4%"></i></div></div>
+      <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 fixed → $3.72 flexible.</p><div class="lab-mini-bar"><i style="--w:41.6%"></i></div></div>
+      <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">Fixed reached 14.02 ms (350 ms lab limit).</p><div class="lab-mini-bar ok"><i style="--w:4%"></i></div></div>
     </div>
     <p class="small">Every order the shop acknowledged was stored once: 112,783 unique orders in the fixed setup and 112,777 in the flexible one, none missing and none duplicated. Each setup also had a few failed requests (17 and 23), all in the first five-minute warm-up, which are not counted. A controlled lab with synthetic traffic, before credits. Not a customer result and not a whole-bill figure.</p>
 
@@ -64,7 +63,7 @@
       <article id="hyperdisk-default" aria-labelledby="hyperdisk-default-t">
         <p class="eyebrow">Billing default · Billing export</p>
         <h3 id="hyperdisk-default-t">A default ate about 75% of an expected saving</h3>
-        <p>A boot-disk default added performance charges that the recommendation did not show. Checked against Google’s billing export, the saving over the alternative disk shrank to about a quarter of the list-price estimate.</p>
+        <p>A boot-disk default added performance charges that the recommendation did not show. Checked against Google’s billing export, the saving over the alternative disk shrank to about a quarter of the list-price estimate. <a href="demo/hub-audit.html">See this inside the fictional audit →</a></p>
       </article>
       <article id="estimate-rule" aria-labelledby="estimate-rule-t">
         <p class="eyebrow">How we estimate</p>
@@ -82,7 +81,8 @@
 </section>
 <section class="block alt" id="lab-detail" aria-labelledby="labdetail-title">
   <div class="wrap">
-    <h2 id="labdetail-title" class="vh">Lab detail</h2>
+    <p class="eyebrow">Matched pod-compute experiments</p>
+    <h2 id="labdetail-title">Other controlled lab runs</h2>
     <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
     <p>Each tab in the home page’s lab panel is a separate experiment with its own scope, shown below. The p95 time is how long it took 95% of requests to finish. <a href="method.html">Read the test method →</a> · <a href="#layer2">The 24-hour node and disk run →</a></p>
     <div class="evidence-trio" id="lab-results">
@@ -108,11 +108,6 @@
         <p class="small">A drill with a deliberate delay, not a production incident.</p>
       </article>
     </div>
-    <div id="matched-test" class="matched-note">
-      <h3>What the 79.24% measures</h3>
-      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
-      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test above used a different configuration.</p>
-    </div>
     <div class="calc" id="payback" aria-labelledby="calc-title">
       <div>
         <p class="eyebrow">Business case · USD</p>
@@ -137,8 +132,13 @@
       </div>
     </div>
     <details class="more-lab" id="more-lab">
-      <summary><span>More lab results: routing and sizing</span><span class="small">Two separate experiments</span></summary>
+      <summary><span>More lab results: 79.24% short test, routing and sizing</span><span class="small">Three earlier experiments</span></summary>
       <p class="small" style="margin:14px 0 0">These runs used different setups from the headline figures above, so their numbers are not comparable with them.</p>
+    <div id="matched-test" class="matched-note" style="margin-top:16px">
+      <h3>What the 79.24% measures</h3>
+      <p>On December 11, 2026, we ran the same traffic against two checkout configurations. Each stored 12,000 orders. Google’s billing export showed pod charges of $0.002168 for the original and $0.000450 for the smaller configuration, including temporary storage and before credits.</p>
+      <p>The difference was $0.001718 in this short test. Free trial credits covered the lab usage. A customer pilot checks the customer’s own usage, rates, commitments and credits before reporting any cash savings. The longer test above used a different configuration.</p>
+    </div>
     <div class="demo" id="routing-demo" aria-labelledby="routing-demo-title">
       <div class="demo-head"><h3 id="routing-demo-title">One change to keep traffic closer</h3></div>
       <p>We ran the same checkout rush twice. The second time, we made one routing change so checkout stayed close to its catalog.* Checkout sped up, and every order was stored.</p>

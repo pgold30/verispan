@@ -148,6 +148,18 @@ if(typeof document!=='undefined'){
     }catch(err){el('remindnote').textContent=err.message}
   };
   el('print').onclick=()=>window.print();
+  const qForm=el('quick-form');
+  if(qForm)qForm.onsubmit=e=>{
+    e.preventDefault();
+    const row=[el('q-prior-n').value,el('q-curr-n').value,el('q-prior-usd').value,el('q-curr-usd').value].map(v=>v.trim()).join(',');
+    try{show(parseAssessment(compact+'\n'+row),'open');el('report').scrollIntoView({behavior:'smooth',block:'nearest'});}
+    catch(err){el('error').textContent=err.message;el('error').hidden=false;}
+  };
+  const copyBq=el('copy-bq');
+  if(copyBq)copyBq.onclick=async()=>{
+    try{await navigator.clipboard.writeText(el('bq-cmd').textContent.trim());el('copy-bq-note').textContent='Copied to clipboard.';}
+    catch{el('copy-bq-note').textContent='Select the command above and copy manually.';}
+  };
   el('file').onchange=async e=>{
     const file=e.target.files[0];
     if(!file)return;

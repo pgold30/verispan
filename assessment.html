@@ -21,14 +21,14 @@
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-assessment.png">
 <meta name="twitter:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=72">
-<link rel="stylesheet" href="assessment.css?v=6">
-<script defer src="assessment.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=73">
+<link rel="stylesheet" href="assessment.css?v=7">
+<script defer src="assessment.js?v=4"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
-<a class="back" href="./">Back to site</a>
+<div class="tool-links"><a class="back" href="demo/hub-audit.html">Audit sample</a><a class="back" href="./">Back to site</a></div>
 </div></header>
 <main class="wrap">
 <p class="eyebrow">Free agentless assessment · One workload</p>
@@ -42,7 +42,32 @@
 <input id="file" type="file" accept=".csv,text/csv" hidden>
 <a href="verispan-template.csv" download>Get template ↓</a>
 </div>
-<p class="small instructions">Runs 100% locally in your browser — network blocked by policy. Enter four totals for equal periods in the template. Use verified orders and charges in USD before credits. <a href="#format">CSV details</a></p>
+<p class="small instructions">Runs 100% locally in your browser — network blocked by policy. Pick a sample, <strong>type 4 totals below</strong>, or open a CSV. Use verified orders and USD before credits.</p>
+<details class="helper-box" id="quick-box">
+  <summary>Enter 4 numbers directly (no CSV needed)</summary>
+  <form id="quick-form" class="quick-grid">
+    <label>Prior orders<input id="q-prior-n" type="number" min="1" step="1" value="1000000" required></label>
+    <label>Current orders<input id="q-curr-n" type="number" min="1" step="1" value="1300000" required></label>
+    <label>Prior USD (before credits)<input id="q-prior-usd" type="number" min="0" step="any" value="10000" required></label>
+    <label>Current USD (before credits)<input id="q-curr-usd" type="number" min="0" step="any" value="11700" required></label>
+    <button type="submit" class="btn primary quick-btn">Run local check →</button>
+  </form>
+</details>
+<details class="helper-box" id="bq-helper">
+  <summary>Where do I get those 4 numbers? Copy read-only BigQuery command</summary>
+  <p class="small">Run this yourself in Cloud Shell or BigQuery Console — zero credentials leave your account. Replace the table, workload label and dates with your own.</p>
+  <pre class="sql-win"><code id="bq-cmd">bq query --use_legacy_sql=false --format=csv '
+SELECT
+  IF(usage_start_time &lt; TIMESTAMP("2026-12-01"), "prior", "current") AS period,
+  ROUND(SUM(cost), 2) AS gross_usd_before_credits
+FROM `YOUR_PROJECT.YOUR_DATASET.gcp_billing_export_resource_v1_XXXXXX`
+WHERE usage_start_time &gt;= TIMESTAMP("2026-11-01")
+  AND usage_start_time &lt;  TIMESTAMP("2027-01-01")
+  AND EXISTS (SELECT 1 FROM UNNEST(labels) l WHERE l.key = "app" AND l.value = "YOUR_WORKLOAD")
+GROUP BY 1 ORDER BY 1'</code></pre>
+  <div class="helper-actions"><button type="button" id="copy-bq">Copy command</button><span class="small" id="copy-bq-note" role="status"></span></div>
+  <p class="small">Prefer a Python scrubber for FinOps Hub + CSV? During a pilot we share our stdlib-only, line-by-line readable <code>collect_redacted_summary.py</code> helper (strict column allowlist + per-run random aliases; nothing leaves your laptop unredacted).</p>
+</details>
 <p id="error" role="alert" hidden></p>
 <section id="report" aria-label="Assessment results" aria-live="polite" hidden>
 <div class="decision">
