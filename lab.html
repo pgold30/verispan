@@ -77,6 +77,26 @@
       </article>
     </div>
     <p class="small">All figures are controlled GKE lab measurements on synthetic workloads. None is a customer result. <a href="method.html#standards">How this sits among FinOps standards →</a></p>
+
+    <h3 style="margin:36px 0 6px" id="real-traps">Real GKE patterns (any microservice, API, or worker)</h3>
+    <p class="small" style="margin:0 0 14px">Beyond the checkout example, these controlled GKE runs isolate traps that hit real multi-service clusters — not toy apps.</p>
+    <div class="evidence-trio">
+      <article aria-labelledby="trap-pdb-t">
+        <p class="eyebrow">Autoscaling · Runtime verified (BQ pending)</p>
+        <h3 id="trap-pdb-t">Blocking PDB stranded 3 → 3 nodes</h3>
+        <p>In a 3-hour paired run, <code>balanced</code> + a blocking PDB stayed pinned at 3 nodes / 9 pods for the entire run. Removing the blocker scaled down cleanly <strong>3 → 2 → 1</strong> node.</p>
+      </article>
+      <article aria-labelledby="trap-dns-t">
+        <p class="eyebrow">DNS &amp; Latency · Runtime verified</p>
+        <h3 id="trap-dns-t">ndots:5 made DNS 9.3× slower</h3>
+        <p>Across 6,000 service lookups, default <code>ndots:5</code> took <strong>35.65 s</strong> (3 errors, p95 6.39 ms) vs. <strong>3.82 s</strong> (0 errors, p95 1.71 ms) with <code>ndots:2</code> + NodeLocal DNSCache.</p>
+      </article>
+      <article aria-labelledby="trap-log-t">
+        <p class="eyebrow">Logging &amp; SQL · Settling Dec 21</p>
+        <h3 id="trap-log-t">&gt;50 GiB log tier &amp; Cloud SQL HA 2×</h3>
+        <p>Paced <strong>55.001 GiB</strong> unfiltered logs (0 HTTP 429s, 0 canary hits on exclusion) to cross the 50 GiB/mo free tier. Paired Cloud SQL Regional HA vs. Zonal run is in progress — settled BigQuery SKUs follow Dec 21.</p>
+      </article>
+    </div>
   </div>
 </section>
 <section class="block alt" id="lab-detail" aria-labelledby="labdetail-title">

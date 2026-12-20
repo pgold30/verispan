@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Customer-run, strictly read-only Pilot Intake Helper for Verispan.
+
+Purpose:
+  Let cautious GKE teams (banks, fintech, regulated enterprises) generate ONE redacted
+  FinOps Hub + aggregate BigQuery SKU JSON locally — zero agents, zero credentials sent
+  to Verispan, zero writes to Google Cloud, zero raw CSV upload to any backend.
+
+Privacy & safety guarantees (inspectable line-by-line):
+  - Uses ONLY Python standard library + optional local read-only `gcloud` / `bq` CLI calls.
+  - NEVER writes, creates, modifies, or deletes any cloud resource.
+  - Replaces workload, recommendation, and owner names with per-run RANDOM local aliases
+    (NOT deterministic unsalted SHA-256 hashes, which are pseudonymization under GDPR).
+    An optional `--save-map-local` file stays strictly in your own environment.
+  - `--csv` mode enforces a strict COLUMN ALLOWLIST, drops every non-allowlisted column
+    (emails, user_id, order_id, labels, descriptions, IPs, resource names), aggregates
+    SKU rows with Decimal math, and never forwards raw row-level billing records.
+  - Fail-closed redaction gate rejects emails, IPv4, IPv6, `projects/...` URIs,
+    billing account IDs, and common key/JWT/token prefixes before writing — without
+    echoing the matched sensitive value.
+  - Includes `--sample` offline mode so you can verify the exact output format with zero
+    cloud access.
+
+Usage:
+  # Offline dry-run (no credentials, no cloud calls):
+  python3 collect_redacted_summary.py --sample --out redacted-pilot-intake.json
+
+  # Local CSV allowlist + random-alias scrubbing (never uploads CSV):
+  python3 collect_redacted_summary.py \
+    --csv export.csv \
+    --project YOUR_PROJECT_ID \
+    --out redacted-pilot-intake.json
+
+  # Live read-only export run locally by the customer (never shares credentials):
+  python3 collect_redacted_summary.py \
+    --project YOUR_PROJECT_ID \
+    --region us-central1 \
+    --billing-table YOUR_PROJECT.DATASET.gcp_billing_export_resource_v1_... \
+    --out redacted-pilot-intake.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import secrets
+import subprocess
+import sys
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from pathlib import Path
+from typing import Any
+
+# Fail-closed sensitive-data detectors (never echoed on failure)
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+IPV6_RE = re.compile(
+    r"(?<![A-Za-z0-9:])(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{0,4}(?![A-Za-z0-9:])"
+)
+PROJECT_URI_RE = re.compile(r"projects/[^/\s\"']+")
+BILLING_ID_RE = re.compile(r"\b[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}\b")
+SECRET_RE = re.compile(
+    r"(?:ya29\.[A-Za-z0-9_\-.]+|AIza[0-9A-Za-z_\-]{20,}|ghp_[A-Za-z0-9]{20,}|"
+    r"AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}|"
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----)"
+)
+
+# Strict column allowlist for --csv mode (everything else is dropped before output)
+ALLOWED_CSV_COLUMNS = frozenset({
+    "service",
+    "sku",
+    "gross_usd",
+    "credits_usd",
+    "currency",
+    "workload",
+    "owner",
+    "recommender_subtype",
+    "projected_monthly_usd",
+    "telemetry_complete",
+    "pool_min_nodes_pinned",
+    "prior_verified",
+    "current_verified",
+    "prior_usd",
+    "current_usd",
+})
+
+MAX_CSV_BYTES = 10 * 1024 * 1024  # 10 MiB local guard
+
+
+class AliasMap:
+    """Per-run CSPRNG alias generator.
+
+    Generates non-reversible random tokens (e.g. `wl-a4f19c`) so no deterministic hash
+    of a real identifier, team name, email, or resource URI leaves the customer VPC.
+    """
+
+    def __init__(self) -> None:
+        self._by_kind: dict[str, dict[str, str]] = {}
+        self._used: dict[str, set[str]] = {}
+
+    def alias(self, kind: str, raw: str) -> str:
+        key = str(raw or "").strip() or "unknown"
+        bucket = self._by_kind.setdefault(kind, {})
+        if key in bucket:
+            return bucket[key]
+        used = self._used.setdefault(kind, set())
+        while True:
+            token = f"{kind}-{secrets.token_hex(3)}"
+            if token not in used:
+                used.add(token)
+                bucket[key] = token
+                return token
+
+    def export_local_only(self) -> dict[str, dict[str, str]]:
+        """Return mapping strictly for customer-side local storage (never sent to Verispan)."""
+        return {kind: {alias: orig for orig, alias in mapping.items()} for kind, mapping in self._by_kind.items()}
+
+
+def redact_text(value: str, project_id: str | None = None) -> str:
+    txt = str(value or "")
+    if project_id:
+        txt = txt.replace(project_id, "<REDACTED_PROJECT>")
+    txt = SECRET_RE.sub("<REDACTED_SECRET>", txt)
+    txt = EMAIL_RE.sub("<REDACTED_EMAIL>", txt)
+    txt = IPV4_RE.sub("<REDACTED_IP>", txt)
+    txt = IPV6_RE.sub("<REDACTED_IPV6>", txt)
+    txt = PROJECT_URI_RE.sub("projects/<REDACTED_PROJECT>", txt)
+    txt = BILLING_ID_RE.sub("<REDACTED_BILLING_ID>", txt)
+    return txt
+
+
+def assert_redacted(payload: dict[str, Any], project_id: str | None = None) -> None:
+    """Fail closed if any sensitive identifier survived redaction. Never echoes matches."""
+    serialized = json.dumps(payload, indent=2)
+    checks: list[tuple[str, bool]] = [
+        ("project_id", bool(project_id and project_id in serialized)),
+        ("email", bool(EMAIL_RE.search(serialized))),
+        ("ipv4", bool(IPV4_RE.search(serialized))),
+        ("ipv6", bool(IPV6_RE.search(serialized))),
+        ("billing_id", bool(BILLING_ID_RE.search(serialized))),
+        ("secret_or_token", bool(SECRET_RE.search(serialized))),
+    ]
+    # Allow literal placeholder `projects/<REDACTED_PROJECT>` only
+    stripped_uris = serialized.replace("projects/<REDACTED_PROJECT>", "")
+    checks.append(("project_uri", bool(PROJECT_URI_RE.search(stripped_uris))))
+    failed = [label for label, hit in checks if hit]
+    if failed:
+        raise RuntimeError(
+            f"Redaction check failed ({', '.join(failed)} detected); nothing written."
+        )
+
+
+def _to_decimal(raw: Any, default: str = "0") -> Decimal:
+    txt = str(raw if raw not in (None, "") else default).strip()
+    try:
+        val = Decimal(txt)
+    except InvalidOperation as exc:
+        raise ValueError(f"Non-numeric amount in allowlisted column: {txt[:20]!r}") from exc
+    if not val.is_finite():
+        raise ValueError("Non-finite numeric value rejected.")
+    return val
+
+
+def _to_bool_or_none(raw: Any) -> bool | None:
+    txt = str(raw or "").strip().lower()
+    if txt in ("true", "1", "yes"):
+        return True
+    if txt in ("false", "0", "no"):
+        return False
+    return None
+
+
+def _run_readonly(cmd: list[str], timeout_s: int = 120) -> str:
+    proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout_s, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Read-only command failed ({proc.returncode}): {proc.stderr.strip()[:400]}")
+    return proc.stdout
+
+
+def collect_sample() -> dict[str, Any]:
+    return {
+        "provenance": "Offline synthetic dry-run (collect_redacted_summary.py --sample)",
+        "is_synthetic": True,
+        "privacy_mode": "random_local_aliases_no_raw_identifiers",
+        "recommendations": [
+            {
+                "id": "rec-sample-001",
+                "recommenderSubtype": "RIGHTSIZE_POD",
+                "workload": "wl-sample-a",
+                "owner": "team-sample-a",
+                "description": "Reduce CPU requests by 30% on wl-sample-a",
+                "primaryImpact": {
+                    "costProjection": {"cost": {"currencyCode": "USD", "units": "-1200", "nanos": 0}}
+                },
+                "telemetry_complete": False,
+                "verispan_context": {"pool_min_nodes_pinned": True},
+            }
+        ],
+        "bigquery_aggregate_skus": [
+            {"service": "Compute Engine", "sku": "C3 Instance Core running in Americas", "gross_usd": 420.50, "credits_usd": 0.0},
+            {"service": "Compute Engine", "sku": "Hyperdisk Balanced IOPS in Iowa", "gross_usd": 48.20, "credits_usd": 0.0},
+        ],
+        "redaction_verified": True,
+    }
+
+
+def collect_from_csv(
+    csv_path: Path,
+    aliases: AliasMap,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    """Allowlist columns from a local CSV, alias identifiers randomly, aggregate SKUs."""
+    raw_bytes = csv_path.read_bytes()
+    if len(raw_bytes) > MAX_CSV_BYTES:
+        raise ValueError(f"CSV exceeds {MAX_CSV_BYTES} byte local limit.")
+    text = raw_bytes.decode("utf-8-sig")
+    reader = csv.DictReader(text.splitlines())
+    if not reader.fieldnames:
+        raise ValueError("CSV has no header row.")
+
+    normalized_headers = [h.strip().lower() for h in reader.fieldnames]
+    dropped_count = sum(1 for h in normalized_headers if h not in ALLOWED_CSV_COLUMNS)
+    kept_headers = [h for h in normalized_headers if h in ALLOWED_CSV_COLUMNS]
+    if not kept_headers:
+        raise ValueError(
+            "CSV contains zero allowlisted columns. Nothing read or written."
+        )
+
+    sku_totals: dict[tuple[str, str], list[Decimal]] = {}
+    recs_out: list[dict[str, Any]] = []
+    unit_rows: list[dict[str, Any]] = []
+
+    for row_raw in reader:
+        row = {k.strip().lower(): (v or "").strip() for k, v in row_raw.items() if k and k.strip().lower() in ALLOWED_CSV_COLUMNS}
+
+        if row.get("service") or row.get("sku"):
+            svc = redact_text(row.get("service") or "Unknown Service", project_id)
+            sku = redact_text(row.get("sku") or "Unknown SKU", project_id)
+            gross = _to_decimal(row.get("gross_usd"), "0")
+            credits = _to_decimal(row.get("credits_usd"), "0")
+            acc = sku_totals.setdefault((svc, sku), [Decimal("0"), Decimal("0")])
+            acc[0] += gross
+            acc[1] += credits
+
+        if row.get("recommender_subtype"):
+            subtype = redact_text(row["recommender_subtype"], project_id)
+            wl_alias = aliases.alias("wl", row.get("workload", ""))
+            team_alias = aliases.alias("team", row.get("owner", ""))
+            proj_amt = _to_decimal(row.get("projected_monthly_usd"), "0")
+            units = int(proj_amt.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+            currency = (row.get("currency") or "USD").upper()[:3]
+            if not currency.isalpha():
+                currency = "USD"
+            rec: dict[str, Any] = {
+                "id": aliases.alias("rec", f"{subtype}:{row.get('workload', '')}:{len(recs_out)}"),
+                "recommenderSubtype": subtype,
+                "workload": wl_alias,
+                "owner": team_alias,
+                "description": f"{subtype} on {wl_alias}",
+                "primaryImpact": {
+                    "costProjection": {
+                        "cost": {"currencyCode": currency, "units": str(-abs(units)), "nanos": 0}
+                    }
+                },
+                "telemetry_complete": _to_bool_or_none(row.get("telemetry_complete")),
+            }
+            pinned = _to_bool_or_none(row.get("pool_min_nodes_pinned"))
+            if pinned is not None:
+                rec["verispan_context"] = {"pool_min_nodes_pinned": pinned}
+            recs_out.append(rec)
+
+        if row.get("prior_verified") and row.get("current_verified"):
+            unit_rows.append({
+                "workload": aliases.alias("wl", row.get("workload", "")),
+                "prior_verified": int(_to_decimal(row["prior_verified"])),
+                "current_verified": int(_to_decimal(row["current_verified"])),
+                "prior_usd": float(_to_decimal(row.get("prior_usd"), "0").quantize(Decimal("0.01"))),
+                "current_usd": float(_to_decimal(row.get("current_usd"), "0").quantize(Decimal("0.01"))),
+                "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
+            })
+
+    skus_out = [
+        {
+            "service": svc,
+            "sku": sku,
+            "gross_usd": float(vals[0].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+            "credits_usd": float(vals[1].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+        }
+        for (svc, sku), vals in sorted(sku_totals.items(), key=lambda kv: kv[1][0], reverse=True)
+    ]
+
+    payload: dict[str, Any] = {
+        "provenance": "Customer-run allowlisted & randomly aliased CSV summary (collect_redacted_summary.py --csv)",
+        "is_synthetic": False,
+        "privacy_mode": "column_allowlist_and_random_local_aliases",
+        "dropped_non_allowlisted_columns": dropped_count,
+        "recommendations": recs_out,
+        "bigquery_aggregate_skus": skus_out,
+        "redaction_verified": True,
+    }
+    if unit_rows:
+        payload["unit_economics_aggregates"] = unit_rows
+
+    assert_redacted(payload, project_id)
+    return payload
+
+
+def collect_live_readonly(
+    project: str,
+    region: str,
+    billing_table: str | None,
+    aliases: AliasMap,
+) -> dict[str, Any]:
+    recs_out: list[dict[str, Any]] = []
+    # 1. Read-only GKE / Compute recommender listing (no write calls)
+    for recommender in (
+        "google.container.DiagnosisRecommender",
+        "google.compute.instance.MachineTypeRecommender",
+        "google.compute.disk.IdleResourceRecommender",
+    ):
+        try:
+            raw = _run_readonly([
+                "gcloud", "recommender", "recommendations", "list",
+                f"--project={project}",
+                f"--location={region}",
+                f"--recommender={recommender}",
+                "--format=json",
+            ])
+            for item in json.loads(raw or "[]"):
+                raw_name = str(item.get("name") or recommender)
+                raw_wl = str((item.get("content") or {}).get("operationGroups") or raw_name)
+                subtype = redact_text(str(item.get("recommenderSubtype") or recommender), project)
+                wl_alias = aliases.alias("wl", raw_wl)
+                recs_out.append({
+                    "id": aliases.alias("rec", raw_name),
+                    "recommenderSubtype": subtype,
+                    "workload": wl_alias,
+                    "owner": "Unassigned",
+                    # Avoid forwarding free-text descriptions that might embed hostnames or emails
+                    "description": f"{subtype} on {wl_alias}",
+                    "primaryImpact": json.loads(redact_text(json.dumps(item.get("primaryImpact") or {}), project)),
+                    "telemetry_complete": None,  # customer fills true/false after checking rush p95 & order counts
+                })
+        except Exception as exc:
+            sys.stderr.write(f"Note: skipped {recommender} ({exc})\n")
+
+    # 2. Optional read-only aggregate BigQuery SKU totals (last 30 days, NO resource names/labels/IDs)
+    skus: list[dict[str, Any]] = []
+    if billing_table:
+        query = (
+            "SELECT service.description AS service, sku.description AS sku, "
+            "ROUND(SUM(cost), 2) AS gross_usd, "
+            "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c)), 2) AS credits_usd "
+            f"FROM `{billing_table}` "
+            "WHERE usage_start_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY) "
+            "GROUP BY 1, 2 ORDER BY gross_usd DESC LIMIT 100"
+        )
+        raw_bq = _run_readonly([
+            "bq", "query", f"--project_id={project}", "--use_legacy_sql=false", "--format=json", "--quiet", query
+        ])
+        for row in json.loads(raw_bq or "[]"):
+            skus.append({
+                "service": redact_text(row.get("service", ""), project),
+                "sku": redact_text(row.get("sku", ""), project),
+                "gross_usd": float(_to_decimal(row.get("gross_usd"), "0").quantize(Decimal("0.01"))),
+                "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
+            })
+
+    payload = {
+        "provenance": "Customer-run redacted read-only export (collect_redacted_summary.py)",
+        "is_synthetic": False,
+        "privacy_mode": "random_local_aliases_no_raw_descriptions",
+        "recommendations": recs_out,
+        "bigquery_aggregate_skus": skus,
+        "redaction_verified": True,
+    }
+    assert_redacted(payload, project)
+    return payload
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Read-only allowlisted & randomly aliased intake helper for Verispan"
+    )
+    ap.add_argument("--sample", action="store_true", help="Write offline synthetic sample JSON (zero cloud access)")
+    ap.add_argument("--csv", default=None, help="Local CSV path to scrub via strict column allowlist + random aliases")
+    ap.add_argument("--project", default=None, help="GCP project ID (stripped from output; required for live mode)")
+    ap.add_argument("--region", default="us-central1", help="GCP region/location for Recommender API")
+    ap.add_argument("--billing-table", default=None, help="Optional BigQuery billing export table (aggregate SKUs only)")
+    ap.add_argument("--save-map-local", default=None, help="Optional LOCAL-ONLY alias lookup file (never send to Verispan)")
+    ap.add_argument("--out", required=True, help="Output redacted JSON file path")
+    args = ap.parse_args()
+
+    aliases = AliasMap()
+    if args.sample:
+        data = collect_sample()
+    elif args.csv:
+        data = collect_from_csv(Path(args.csv), aliases, args.project)
+    else:
+        if not args.project:
+            ap.error("Provide --csv <file>, --project <ID>, or --sample for offline dry-run.")
+        data = collect_live_readonly(args.project, args.region, args.billing_table, aliases)
+
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    if args.save_map_local:
+        map_path = Path(args.save_map_local)
+        map_path.parent.mkdir(parents=True, exist_ok=True)
+        map_path.write_text(json.dumps(aliases.export_local_only(), indent=2) + "\n", encoding="utf-8")
+        print(f"Saved LOCAL-ONLY alias map to {map_path} (KEEP INTERNAL — do not send to Verispan).")
+
+    print(
+        f"Wrote redacted intake JSON to {out_path} "
+        f"({len(data['recommendations'])} recommendations, {len(data['bigquery_aggregate_skus'])} aggregate SKUs)."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

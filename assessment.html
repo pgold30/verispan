@@ -102,7 +102,7 @@ WHERE usage_start_time &gt;= TIMESTAMP("2026-11-01")
   AND EXISTS (SELECT 1 FROM UNNEST(labels) l WHERE l.key = "app" AND l.value = "YOUR_WORKLOAD")
 GROUP BY 1 ORDER BY 1'</code></pre>
   <div class="helper-actions"><button type="button" id="copy-bq">Copy command</button><span class="small" id="copy-bq-note" role="status"></span></div>
-  <p class="small">Prefer a Python scrubber for FinOps Hub + CSV? During a pilot we share our stdlib-only, line-by-line readable <code>collect_redacted_summary.py</code> helper (strict column allowlist + per-run random aliases; nothing leaves your laptop unredacted).</p>
+  <p class="small">Prefer a Python scrubber for FinOps Hub + CSV? Read every line before running: <a href="tools/collect_redacted_summary.py">tools/collect_redacted_summary.py</a> (stdlib-only, strict column allowlist + per-run random aliases; zero cloud writes).</p>
 </details>
 <p id="error" role="alert" hidden></p>
 <section id="report" aria-label="Assessment results" aria-live="polite" hidden>
