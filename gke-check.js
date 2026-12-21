@@ -159,7 +159,7 @@ function analyzeGkeExport(text) {
       rule: 'PREVENT-AUTOSCALER-PDB',
       status: 'flag',
       title: pdbBlocking.length > 0 ? 'Blocking PDB can strand idle nodes' : 'BALANCED autoscaler profile detected',
-      detail: detailParts.join(' ') + ' In our 3-hour GKE lab, a balanced pool with a blocking PDB stayed stranded at 3 nodes while the unblocked arm scaled 3 → 1.',
+      detail: detailParts.join(' ') + ' In our 3-hour GKE lab, a balanced pool with a blocking PDB settled at 2 nodes (3 → 2) while optimize-utilization without the blocker scaled 3 → 1.',
       fix: 'Review PDB (allow maxUnavailable: 1 for stateless replicas) before expecting autoscaler savings. Keep 0 disruptions only for single-replica stateful workloads.',
     });
   }

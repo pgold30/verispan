@@ -82,8 +82,8 @@
     <div class="evidence-trio">
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling · Runtime verified (BQ pending)</p>
-        <h3 id="trap-pdb-t">Blocking PDB stranded 3 → 3 nodes</h3>
-        <p>In a 3-hour paired run, <code>balanced</code> + a blocking PDB stayed pinned at 3 nodes / 9 pods for the entire run. Removing the blocker scaled down cleanly <strong>3 → 2 → 1</strong> node.</p>
+        <h3 id="trap-pdb-t">Blocking PDB held 3 → 2 vs 3 → 1 nodes</h3>
+        <p>In a 3-hour paired run, <code>balanced</code> + a blocking PDB settled at <strong>2 nodes</strong> (3 → 2), while <code>optimize-utilization</code> without the blocker reached <strong>1 node</strong> (3 → 1). Confounder: profile and PDB varied together; 5-min sampling.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS &amp; Latency · Runtime verified</p>
