@@ -105,6 +105,11 @@
         <h3 id="trap-xz-t">PreferSameZone &amp; cross-zone compression</h3>
         <p><code>PreferSameZone</code> cut cross-zone calls from <strong>66.97% → 0.0%</strong> (20,480/20,480 local, 0 errors); single-pod p95 rose 46.6 → 52.8 ms, so size replicas per zone. Where HA requires cross-zone replication, <code>zlib-1</code> cut repetitive JSON wire volume <strong>−96.7%</strong> (9.77 → 0.32 GiB; p99 72.6 vs 81.5 ms; mixed prod payloads typically 50%–75%).</p>
       </article>
+      <article aria-labelledby="trap-flow-t">
+        <p class="eyebrow">VPC Flow Logs · Runtime verified (BQ lag)</p>
+        <h3 id="trap-flow-t">5s/100% flow logs emitted 16.67× more data</h3>
+        <p>Across ~1.25M HTTP requests per 30-min arm on a 2-node cluster, <code>interval-5-sec / 1.0 / include-all</code> emitted <strong>3.393 GiB</strong> vs. <strong>0.204 GiB</strong> for <code>interval-1-min / 0.1 / exclude-all</code> (<strong>−94.00%</strong> raw; <strong>−93.81%</strong> per request).</p>
+      </article>
       <article aria-labelledby="trap-spot-t">
         <p class="eyebrow">Post-pilot roadmap · Not yet tested in lab</p>
         <h3 id="trap-spot-t">Spot / GPU “Net Goodput” verification</h3>

@@ -63,6 +63,30 @@
     <a href="tools/collect_redacted_summary.py">Open collect_redacted_summary.py →</a>
   </div>
 
+  <div class="s-card" style="margin-top:24px">
+    <p class="eyebrow">Post-CSV monthly checks · Least privilege</p>
+    <h2 style="margin:4px 0 8px">15-Line Read-Only Terraform IAM Role</h2>
+    <p class="small">Once an offline pilot succeeds, give your CISO this exact custom role — strictly BigQuery billing export + Monitoring + Recommender read. <strong>Zero <code>container.*</code> write, zero Secrets access.</strong></p>
+    <pre class="sql-win"><code>resource "google_project_iam_custom_role" "verispan_readonly" {
+  project     = var.project_id
+  role_id     = "verispanReadOnlyAudit"
+  title       = "Verispan Read-Only FinOps Verification"
+  permissions = [
+    "bigquery.jobs.create",
+    "bigquery.tables.getData",
+    "monitoring.timeSeries.list",
+    "recommender.computeInstanceMachineTypeRecommendations.list",
+    "cloudasset.assets.listResource",
+  ]
+}
+resource "google_bigquery_dataset_iam_member" "verispan_billing_ro" {
+  project    = var.project_id
+  dataset_id = var.billing_export_dataset_id
+  role       = "roles/bigquery.dataViewer"
+  member     = "serviceAccount:${var.verispan_reader_sa_email}"
+}</code></pre>
+  </div>
+
   <div class="ctas" style="margin-top:24px">
     <a class="btn primary" href="pilot-scope.html">See the 14-day pilot scope →</a>
     <a class="btn ghost" href="assessment.html">Try the browser-only GKE check</a>
