@@ -91,9 +91,24 @@
         <p>Across 6,000 service lookups, default <code>ndots:5</code> took <strong>35.65 s</strong> (3 errors, p95 6.39 ms) vs. <strong>3.82 s</strong> (0 errors, p95 1.71 ms) with <code>ndots:2</code> + NodeLocal DNSCache.</p>
       </article>
       <article aria-labelledby="trap-log-t">
-        <p class="eyebrow">Logging &amp; SQL · Settling Dec 21</p>
-        <h3 id="trap-log-t">&gt;50 GiB log tier &amp; Cloud SQL HA 2×</h3>
-        <p>Paced <strong>55.001 GiB</strong> unfiltered logs (0 HTTP 429s, 0 canary hits on exclusion) to cross the 50 GiB/mo free tier. Paired Cloud SQL Regional HA vs. Zonal run is in progress — settled BigQuery SKUs follow Dec 21.</p>
+        <p class="eyebrow">Logging &amp; SQL · Settled in BigQuery</p>
+        <h3 id="trap-log-t">&gt;50 GiB log cliff ($0.50/GiB) &amp; Cloud SQL HA 2×</h3>
+        <p>Paced <strong>55.001 GiB</strong> logs past the 50 GiB free tier (0 HTTP 429s, 0 canary hits on exclusion); BigQuery settled <strong>14.57 GiB billed = $7.29 ($0.50/GiB exact)</strong>. Paired Cloud SQL Regional HA vs. Zonal settled at an exact <strong>2.000× unit rate</strong> across vCPU ($0.0826 vs $0.0413/hr), RAM (2.0001×), and storage (2.0009×).</p>
+      </article>
+      <article aria-labelledby="trap-ds-t">
+        <p class="eyebrow">Node Density · Runtime verified (BQ lag)</p>
+        <h3 id="trap-ds-t">DaemonSet tax: 39.66% vs 12.21% CPU overhead</h3>
+        <p>On identical 16 vCPU / 64 GB capacity, <strong>8× e2-standard-2</strong> lost <strong>39.66%</strong> raw CPU to system + agent DaemonSets (35/38 worker pods fit) vs. <strong>2× e2-standard-8</strong> at <strong>12.21%</strong> (<strong>55/56 pods — +57.1% usable pods, +11.23 GiB RAM</strong>). Check failure-domain blast radius before consolidating.</p>
+      </article>
+      <article aria-labelledby="trap-xz-t">
+        <p class="eyebrow">East-West Network · Runtime verified (BQ lag)</p>
+        <h3 id="trap-xz-t">PreferSameZone &amp; cross-zone compression</h3>
+        <p><code>PreferSameZone</code> cut cross-zone calls from <strong>66.97% → 0.0%</strong> (20,480/20,480 local, 0 errors); single-pod p95 rose 46.6 → 52.8 ms, so size replicas per zone. Where HA requires cross-zone replication, <code>zlib-1</code> cut repetitive JSON wire volume <strong>−96.7%</strong> (9.77 → 0.32 GiB; p99 72.6 vs 81.5 ms; mixed prod payloads typically 50%–75%).</p>
+      </article>
+      <article aria-labelledby="trap-spot-t">
+        <p class="eyebrow">Post-pilot roadmap · Not yet tested in lab</p>
+        <h3 id="trap-spot-t">Spot / GPU “Net Goodput” verification</h3>
+        <p>Gross Spot discounts (“up to 91% off”) ignore preemption retries, checkpoint GCS storage/ops, and cross-region egress. Planned post-pilot checks benchmark <strong>DWS Flex-Start</strong> vs. Spot net of retries, verify GCS Lifecycle rules on checkpoint buckets, and keep Verispan <strong>read-only with zero cluster agents</strong>.</p>
       </article>
     </div>
   </div>

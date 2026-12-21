@@ -3,15 +3,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { analyzeGkeExport, GKE_SAMPLE_RISKY, GKE_SAMPLE_CLEAN } = require('../gke-check.js');
 
-test('risky GKE sample flags all four enterprise traps plus pinned pool', () => {
+test('risky GKE sample flags all six enterprise traps plus pinned pool', () => {
   const res = analyzeGkeExport(JSON.stringify(GKE_SAMPLE_RISKY));
   const rules = res.findings.map(f => f.rule);
   assert.ok(rules.includes('VP-RULE-002'), 'Hyperdisk unpinned');
   assert.ok(rules.includes('VP-RULE-003'), 'Pinned pool');
+  assert.ok(rules.includes('PREVENT-DAEMONSET-TAX-016'), 'Small-node DaemonSet tax');
   assert.ok(rules.includes('PREVENT-AUTOSCALER-PDB'), 'BALANCED + blocking PDB');
   assert.ok(rules.includes('PREVENT-CROSS-ZONE-006'), 'Missing PreferSameZone');
   assert.ok(rules.includes('PREVENT-LB-SPRAWL-012'), '7 LB rules');
-  assert.equal(res.flagCount, 5);
+  assert.ok(rules.includes('PREVENT-CLOUDSQL-HA-015'), 'Non-prod Cloud SQL HA 2x');
+  assert.equal(res.flagCount, 7);
 });
 
 test('clean GKE sample passes with zero traps flagged', () => {

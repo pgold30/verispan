@@ -43,7 +43,7 @@
 </div>
 
 <section id="pane-gke" class="gke-pane" aria-label="GKE Export Quick Check">
-  <p class="small instructions">Checks the <strong>top 4 enterprise billing traps</strong> locally: unpinned <strong>Hyperdisk Balanced</strong> IOPS/throughput, pinned pools / <strong>BALANCED autoscaler + blocking PDB</strong>, missing <strong>trafficDistribution: PreferSameZone</strong>, and the <strong>5-rule LoadBalancer tier</strong>.</p>
+  <p class="small instructions">Checks the <strong>top 6 enterprise billing traps</strong> locally: unpinned <strong>Hyperdisk Balanced</strong> IOPS/throughput, pinned pools / <strong>BALANCED autoscaler + blocking PDB</strong>, missing <strong>trafficDistribution: PreferSameZone</strong>, the <strong>5-rule LoadBalancer tier</strong>, small-node <strong>DaemonSet tax</strong>, and non-prod <strong>Cloud SQL HA (2.000×)</strong>.</p>
   <details class="helper-box" id="kubectl-helper">
     <summary>How to export one combined JSON snippet (read-only, 1 command)</summary>
     <pre class="sql-win"><code id="kubectl-cmd">python3 -c 'import json,subprocess as s

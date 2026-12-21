@@ -47,7 +47,15 @@ function flattenObjects(raw) {
     if (raw.config && (raw.autoscaling || raw.initialNodeCount != null)) nodePools.push(raw);
   }
 
-  return { nodePools, items, autoscalingProfile, clusterLocations };
+  const cloudSqlInstances = [];
+  if (Array.isArray(raw.cloud_sql_instances)) {
+    for (const db of raw.cloud_sql_instances) if (db && typeof db === 'object') cloudSqlInstances.push(db);
+  }
+  if (Array.isArray(raw.cloudSqlInstances)) {
+    for (const db of raw.cloudSqlInstances) if (db && typeof db === 'object') cloudSqlInstances.push(db);
+  }
+
+  return { nodePools, items, autoscalingProfile, clusterLocations, cloudSqlInstances };
 }
 
 function safeName(raw, fallback) {
@@ -69,9 +77,9 @@ function analyzeGkeExport(text) {
     throw Error('Could not parse JSON. Use `--format=json` (gcloud) or `-o json` (kubectl). YAML is not parsed offline to keep zero external libraries.');
   }
 
-  const { nodePools, items, autoscalingProfile, clusterLocations } = flattenObjects(parsed);
-  if (!nodePools.length && !items.length && !autoscalingProfile) {
-    throw Error('No GKE node pools, cluster autoscaling config, Services, Deployments, or PDBs found in that JSON.');
+  const { nodePools, items, autoscalingProfile, clusterLocations, cloudSqlInstances } = flattenObjects(parsed);
+  if (!nodePools.length && !items.length && !autoscalingProfile && !cloudSqlInstances.length) {
+    throw Error('No GKE node pools, cluster autoscaling config, Services, Deployments, PDBs, or Cloud SQL instances found in that JSON.');
   }
 
   const findings = [];
@@ -122,6 +130,21 @@ function analyzeGkeExport(text) {
           ? 'Cluster Autoscaler is disabled on this pool. Cutting pod CPU requests releases capacity only ($0 cash) until node count drops.'
           : 'minNodeCount (' + minN + ') equals maxNodeCount (' + maxN + '). Pod rightsizing will not reduce billed node-hours until minimums drop.',
         fix: 'Verify rush-hour capacity first, then lower --min-nodes only with a recorded rollback trigger and BigQuery node-hour check.',
+      });
+    }
+
+    // 5. DaemonSet tax on small nodes (<=2 vCPU, >=4 nodes)
+    const mType = String(cfg.machineType || '').toLowerCase();
+    const mParts = mType.split('-');
+    const vcpu = mParts.length >= 3 && /^\d+$/.test(mParts[mParts.length - 1]) ? Number(mParts[mParts.length - 1]) : 0;
+    const nodeCount = Math.max(Number(np.initialNodeCount || 0), maxN || 0, minN || 0);
+    if (vcpu > 0 && vcpu <= 2 && nodeCount >= 4) {
+      findings.push({
+        rule: 'PREVENT-DAEMONSET-TAX-016',
+        status: 'flag',
+        title: 'Small-node DaemonSet tax risk on ' + name + ' (' + nodeCount + '× ' + mType + ')',
+        detail: 'In our 16 vCPU GKE lab (p4_3), 8× e2-standard-2 lost 39.66% raw CPU to system + agent DaemonSets (35/38 worker pods fit) vs. 2× e2-standard-8 at 12.21% (55/56 pods, +57.1% usable).',
+        fix: 'Evaluate consolidating onto larger nodes (e.g., e2-standard-8) while preserving >=2 nodes per required failure domain.',
       });
     }
   }
@@ -197,12 +220,29 @@ function analyzeGkeExport(text) {
     }
   }
 
+  // 6. Non-prod Cloud SQL REGIONAL HA (exact 2.000x unit rate in p3_4 BQ lab)
+  for (let i = 0; i < cloudSqlInstances.length; i++) {
+    const db = cloudSqlInstances[i];
+    const dbName = safeName(db.name, 'cloudsql-' + (i + 1));
+    const avail = String(db.availabilityType || db.availability_type || '').toUpperCase();
+    const envTier = String(db.environment || '').toLowerCase();
+    if (avail === 'REGIONAL' && ['dev', 'staging', 'stage', 'test', 'nonprod', 'non-prod', 'sandbox'].includes(envTier)) {
+      findings.push({
+        rule: 'PREVENT-CLOUDSQL-HA-015',
+        status: 'flag',
+        title: 'Non-prod Cloud SQL ' + dbName + ' uses REGIONAL HA (2.000× unit rate)',
+        detail: 'BigQuery settled exact 2.000× vCPU, RAM, and storage unit rates for Regional HA vs. Zonal (p3_4). Keep REGIONAL HA only where automatic zonal failover is required.',
+        fix: 'gcloud sql instances patch <INSTANCE> --availability-type=ZONAL  # brief restart; verify backups active',
+      });
+    }
+  }
+
   if (!findings.length) {
     findings.push({
       rule: 'ALL-CLEAR',
       status: 'ok',
-      title: 'No top-4 billing traps detected in this snippet',
-      detail: 'Checked ' + nodePools.length + ' node pool(s) and ' + items.length + ' Kubernetes object(s). Still verify BigQuery settled SKUs, credits, and peak-rush SLOs before approving any change.',
+      title: 'No top-6 billing traps detected in this snippet',
+      detail: 'Checked ' + nodePools.length + ' node pool(s), ' + items.length + ' Kubernetes object(s), and ' + cloudSqlInstances.length + ' Cloud SQL instance(s). Still verify BigQuery settled SKUs, credits, and peak-rush SLOs before approving any change.',
       fix: '',
     });
   }
@@ -223,9 +263,12 @@ const GKE_SAMPLE_RISKY = {
   nodePools: [
     {
       name: 'payments-pool',
-      config: { diskType: 'hyperdisk-balanced', diskSizeGb: 50 },
+      config: { machineType: 'e2-standard-2', diskType: 'hyperdisk-balanced', diskSizeGb: 50 },
       autoscaling: { enabled: true, totalMinNodeCount: 4, totalMaxNodeCount: 4 },
     },
+  ],
+  cloud_sql_instances: [
+    { name: 'staging-orders-pg', availability_type: 'REGIONAL', environment: 'staging' },
   ],
   items: [
     { kind: 'PodDisruptionBudget', metadata: { name: 'checkout-pdb' }, spec: { maxUnavailable: 0 } },
