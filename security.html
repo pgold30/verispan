@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://pgold30.github.io/verispan/security.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,20 +65,33 @@
 
   <div class="s-card" style="margin-top:24px">
     <p class="eyebrow">Post-CSV monthly checks · Least privilege</p>
-    <h2 style="margin:4px 0 8px">15-Line Read-Only Terraform IAM Role</h2>
-    <p class="small">Once an offline pilot succeeds, give your CISO this exact custom role — strictly BigQuery billing export + Monitoring + Recommender read. <strong>Zero <code>container.*</code> write, zero Secrets access.</strong></p>
-    <pre class="sql-win"><code>resource "google_project_iam_custom_role" "verispan_readonly" {
-  project     = var.project_id
-  role_id     = "verispanReadOnlyAudit"
-  title       = "Verispan Read-Only FinOps Verification"
+    <h2 style="margin:4px 0 8px">Read-Only Terraform IAM Role</h2>
+    <p class="small">Once an offline pilot succeeds, give your CISO this exact custom role — table reads limited to the billing export dataset, plus Monitoring metrics and GKE recommendations. <strong>Zero <code>container.*</code> write, zero Secrets access.</strong></p>
+    <pre class="sql-win" tabindex="0" aria-label="Terraform for the read-only role"><code># Verispan read-only IAM (no write permissions, no Secret Manager access).
+# Table reads are limited to the billing export dataset by the dataset binding below.
+# The custom role must NOT include bigquery.tables.getData: at project level it reads every table.
+variable "project_id" { type = string }
+variable "billing_export_dataset_id" { type = string }
+variable "verispan_reader_sa_email" { type = string }
+
+resource "google_project_iam_custom_role" "verispan_readonly" {
+  project = var.project_id
+  role_id = "verispanReadOnlyAudit"
+  title   = "Verispan Read-Only FinOps Verification"
   permissions = [
     "bigquery.jobs.create",
-    "bigquery.tables.getData",
     "monitoring.timeSeries.list",
-    "recommender.computeInstanceMachineTypeRecommendations.list",
-    "cloudasset.assets.listResource",
+    "recommender.containerDiagnosisInsights.list",
+    "recommender.containerDiagnosisRecommendations.list",
   ]
 }
+
+resource "google_project_iam_member" "verispan_readonly" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.verispan_readonly.id
+  member  = "serviceAccount:${var.verispan_reader_sa_email}"
+}
+
 resource "google_bigquery_dataset_iam_member" "verispan_billing_ro" {
   project    = var.project_id
   dataset_id = var.billing_export_dataset_id

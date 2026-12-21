@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=74">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS &amp; Latency · Runtime verified</p>
-        <h3 id="trap-dns-t">ndots:5 made DNS 9.3× slower</h3>
+        <h3 id="trap-dns-t">Default DNS setup took 9.3× longer</h3>
         <p>Across 6,000 service lookups, default <code>ndots:5</code> took <strong>35.65 s</strong> (3 errors, p95 6.39 ms) vs. <strong>3.82 s</strong> (0 errors, p95 1.71 ms) with <code>ndots:2</code> + NodeLocal DNSCache.</p>
       </article>
       <article aria-labelledby="trap-log-t">
@@ -96,17 +96,17 @@
         <p>Paced <strong>55.001 GiB</strong> logs past the 50 GiB free tier (0 HTTP 429s, 0 canary hits on exclusion); BigQuery settled <strong>14.57 GiB billed = $7.29 ($0.50/GiB exact)</strong>. Paired Cloud SQL Regional HA vs. Zonal settled at an exact <strong>2.000× unit rate</strong> across vCPU ($0.0826 vs $0.0413/hr), RAM (2.0001×), and storage (2.0009×).</p>
       </article>
       <article aria-labelledby="trap-ds-t">
-        <p class="eyebrow">Node Density · Runtime verified (BQ lag)</p>
+        <p class="eyebrow">Node Density · Runtime and billing checked</p>
         <h3 id="trap-ds-t">DaemonSet tax: 39.66% vs 12.21% CPU overhead</h3>
         <p>On identical 16 vCPU / 64 GB capacity, <strong>8× e2-standard-2</strong> lost <strong>39.66%</strong> raw CPU to system + agent DaemonSets (35/38 worker pods fit) vs. <strong>2× e2-standard-8</strong> at <strong>12.21%</strong> (<strong>55/56 pods — +57.1% usable pods, +11.23 GiB RAM</strong>). Check failure-domain blast radius before consolidating.</p>
       </article>
       <article aria-labelledby="trap-xz-t">
-        <p class="eyebrow">East-West Network · Runtime verified (BQ lag)</p>
+        <p class="eyebrow">East-West Network · Runtime verified</p>
         <h3 id="trap-xz-t">PreferSameZone &amp; cross-zone compression</h3>
-        <p><code>PreferSameZone</code> cut cross-zone calls from <strong>66.97% → 0.0%</strong> (20,480/20,480 local, 0 errors); single-pod p95 rose 46.6 → 52.8 ms, so size replicas per zone. Where HA requires cross-zone replication, <code>zlib-1</code> cut repetitive JSON wire volume <strong>−96.7%</strong> (9.77 → 0.32 GiB; p99 72.6 vs 81.5 ms; mixed prod payloads typically 50%–75%).</p>
+        <p><code>PreferSameZone</code> cut cross-zone calls from <strong>66.97% → 0.0%</strong> (20,480/20,480 local, 0 errors); single-pod p95 rose 46.6 → 52.8 ms, so size replicas per zone. Where HA requires cross-zone replication, <code>zlib-1</code> cut repetitive JSON wire volume <strong>−96.7%</strong> (9.77 → 0.32 GiB). The trade-off: median latency rose 22.4 → 38.3 ms and client CPU 29 → 56 s, while p99 went 81.5 → 72.6 ms. Real mixed payloads compress less.</p>
       </article>
       <article aria-labelledby="trap-flow-t">
-        <p class="eyebrow">VPC Flow Logs · Runtime verified (BQ lag)</p>
+        <p class="eyebrow">VPC Flow Logs · Runtime verified, bill pending</p>
         <h3 id="trap-flow-t">5s/100% flow logs emitted 16.67× more data</h3>
         <p>Across ~1.25M HTTP requests per 30-min arm on a 2-node cluster, <code>interval-5-sec / 1.0 / include-all</code> emitted <strong>3.393 GiB</strong> vs. <strong>0.204 GiB</strong> for <code>interval-1-min / 0.1 / exclude-all</code> (<strong>−94.00%</strong> raw; <strong>−93.81%</strong> per request).</p>
       </article>

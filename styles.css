@@ -1055,3 +1055,6 @@ nav.top a[aria-current="page"]{color:var(--teal);font-weight:700;text-decoration
   .audit-link{display:inline-flex;align-items:center;min-height:44px}
   .pilot-inline{margin-top:24px;padding-top:22px}
 }
+
+/* Code block on security.html (assessment.html has its own styles) */
+.sub .s-card pre.sql-win{margin:10px 0;background:var(--ink);color:#edf4f5;padding:12px 14px;border-radius:10px;overflow-x:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
