@@ -137,7 +137,7 @@
     <div class="lab-panel lab-wide" id="benchmark">
       <div class="lab-head"><strong>Controlled lab</strong><span>GKE lab runs · synthetic orders</span></div>
       <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
-        <button type="button" aria-pressed="true" aria-controls="day">24-hour</button>
+        <button type="button" aria-pressed="true" aria-controls="day">12-hour</button>
         <button type="button" aria-pressed="false" aria-controls="disk">Disk fix</button>
         <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
         <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
@@ -145,12 +145,12 @@
       <div id="decision" aria-live="polite" aria-atomic="true">
         <div id="day" class="lab-cols">
           <div class="lab-main">
-            <h3>67.6% lower <span>machine and boot-disk cost over a 24-hour day-shaped load</span></h3>
+            <h3>67.6% lower <span>machine and boot-disk cost, with 12 hours of day-shaped traffic per setup</span></h3>
             <div class="meter">Fixed<i style="--fill:100%"></i><b>$7.72</b></div>
             <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
           </div>
           <div class="lab-detail-col">
-            <p><strong>The service stayed within its limits.</strong> The fixed setup kept 3 machines running all day. The flexible one needed 1. With the cluster management fee included, the total was 58.4% lower ($8.94 → $3.72). About 112,800 synthetic orders per setup.</p>
+            <p><strong>The service stayed within its limits.</strong> The fixed setup kept 3 machines running for the full 12 hours. The flexible one ran on 1. With the cluster management fee included, the total was 58.4% lower ($8.94 → $3.72). About 112,800 synthetic orders per setup.</p>
             <a href="lab.html#layer2">Scope and billing notes →</a>
           </div>
         </div>

@@ -3,7 +3,7 @@
 
 Purpose:
   Let cautious GKE teams (banks, fintech, regulated enterprises) generate ONE redacted
-  FinOps Hub + aggregate BigQuery SKU JSON locally — zero agents, zero credentials sent
+  JSON locally (recommendations, aggregate BigQuery SKUs, node pool settings) — zero agents, zero credentials sent
   to Verispan, zero writes to Google Cloud, zero raw CSV upload to any backend.
 
 Privacy & safety guarantees (inspectable line-by-line):
@@ -15,6 +15,9 @@ Privacy & safety guarantees (inspectable line-by-line):
   - `--csv` mode enforces a strict COLUMN ALLOWLIST, drops every non-allowlisted column
     (emails, user_id, order_id, labels, descriptions, IPs, resource names), aggregates
     SKU rows with Decimal math, and never forwards raw row-level billing records.
+  - `--cluster` reads one cluster's node pool settings and keeps only machine type, disk
+    settings, node counts and autoscaling. Cluster and pool names become random aliases;
+    zones are counted, not listed; labels, tags, networks and service accounts are dropped.
   - Fail-closed redaction gate rejects emails, IPv4, IPv6, `projects/...` URIs,
     billing account IDs, and common key/JWT/token prefixes before writing — without
     echoing the matched sensitive value.
@@ -36,6 +39,8 @@ Usage:
     --project YOUR_PROJECT_ID \
     --region us-central1 \
     --billing-table YOUR_PROJECT.DATASET.gcp_billing_export_resource_v1_... \
+    --cluster YOUR_CLUSTER \
+    --cluster-location YOUR_CLUSTER_REGION_OR_ZONE \
     --out redacted-pilot-intake.json
 """
 
@@ -84,6 +89,9 @@ ALLOWED_CSV_COLUMNS = frozenset({
     "prior_usd",
     "current_usd",
 })
+
+# Machine, disk and profile names are plain Google product words; anything else is dropped.
+SETTING_WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,39}")
 
 MAX_CSV_BYTES = 10 * 1024 * 1024  # 10 MiB local guard
 
@@ -178,6 +186,54 @@ def _run_readonly(cmd: list[str], timeout_s: int = 120) -> str:
     return proc.stdout
 
 
+def _word(raw: Any) -> str | None:
+    txt = str(raw or "")
+    return txt if SETTING_WORD_RE.fullmatch(txt) else None
+
+
+def _count(raw: Any) -> int | None:
+    # Google returns some counts as text ("50") and leaves out fields that are not set.
+    txt = str(raw if raw is not None else "")
+    return int(txt) if re.fullmatch(r"\d{1,9}", txt) else None
+
+
+def summarize_cluster(cluster: dict[str, Any], aliases: AliasMap) -> dict[str, Any]:
+    """Keep only the listed settings of one cluster. Every other field is dropped."""
+    autopilot = (cluster.get("autopilot") or {}).get("enabled") is True
+    pools: list[dict[str, Any]] = []
+    for pool in cluster.get("nodePools") or []:
+        cfg = pool.get("config") or {}
+        disk = cfg.get("bootDisk") or {}
+        scaling = pool.get("autoscaling") or {}
+        enabled = scaling.get("enabled") is True
+        low = _count(scaling.get("totalMinNodeCount")) or _count(scaling.get("minNodeCount")) or 0
+        high = _count(scaling.get("totalMaxNodeCount")) or _count(scaling.get("maxNodeCount")) or 0
+        pools.append({
+            "pool": aliases.alias("pool", str(pool.get("name") or "")),
+            "machine_type": _word(cfg.get("machineType")),
+            "spot": cfg.get("spot") is True or cfg.get("preemptible") is True,
+            "disk_type": _word(disk.get("diskType") or cfg.get("diskType")),
+            "disk_size_gb": _count(disk.get("sizeGb") or cfg.get("diskSizeGb")),
+            "disk_iops_set": _count(disk.get("provisionedIops")),
+            "disk_throughput_set": _count(disk.get("provisionedThroughput")),
+            "initial_nodes_per_zone": _count(pool.get("initialNodeCount")),
+            "zone_count": len(pool.get("locations") or cluster.get("locations") or []),
+            "autoscaling_enabled": enabled,
+            "min_nodes": low if enabled else None,
+            "max_nodes": high if enabled else None,
+            "limits_apply_to": ("whole pool" if _count(scaling.get("totalMaxNodeCount")) else "each zone") if enabled else None,
+            # Autopilot manages its own nodes, so the question does not apply there.
+            "pool_can_shrink": None if autopilot else enabled and high > low,
+        })
+    return {
+        "cluster": aliases.alias("cluster", str(cluster.get("name") or "")),
+        "autopilot": autopilot,
+        "zone_count": len(cluster.get("locations") or []),
+        "autoscaling_profile": _word((cluster.get("autoscaling") or {}).get("autoscalingProfile")),
+        "node_pools": pools,
+    }
+
+
 def collect_sample() -> dict[str, Any]:
     return {
         "provenance": "Offline synthetic dry-run (collect_redacted_summary.py --sample)",
@@ -201,6 +257,28 @@ def collect_sample() -> dict[str, Any]:
             {"service": "Compute Engine", "sku": "C3 Instance Core running in Americas", "gross_usd": 420.50, "credits_usd": 0.0},
             {"service": "Compute Engine", "sku": "Hyperdisk Balanced IOPS in Iowa", "gross_usd": 48.20, "credits_usd": 0.0},
         ],
+        "gke_settings": {
+            "cluster": "cluster-sample-a",
+            "autopilot": False,
+            "zone_count": 3,
+            "autoscaling_profile": "BALANCED",
+            "node_pools": [{
+                "pool": "pool-sample-a",
+                "machine_type": "n2-standard-4",
+                "spot": False,
+                "disk_type": "hyperdisk-balanced",
+                "disk_size_gb": 50,
+                "disk_iops_set": None,
+                "disk_throughput_set": None,
+                "initial_nodes_per_zone": 1,
+                "zone_count": 3,
+                "autoscaling_enabled": True,
+                "min_nodes": 4,
+                "max_nodes": 4,
+                "limits_apply_to": "whole pool",
+                "pool_can_shrink": False,
+            }],
+        },
         "redaction_verified": True,
     }
 
@@ -311,6 +389,8 @@ def collect_live_readonly(
     region: str,
     billing_table: str | None,
     aliases: AliasMap,
+    cluster: str | None = None,
+    cluster_location: str | None = None,
 ) -> dict[str, Any]:
     recs_out: list[dict[str, Any]] = []
     # 1. Read-only GKE / Compute recommender listing (no write calls)
@@ -367,12 +447,24 @@ def collect_live_readonly(
                 "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
             })
 
+    # 3. Optional read-only settings of one cluster (allowlisted fields only, names aliased)
+    settings: dict[str, Any] | None = None
+    if cluster:
+        raw_cluster = _run_readonly([
+            "gcloud", "container", "clusters", "describe", cluster,
+            f"--project={project}",
+            f"--location={cluster_location or region}",
+            "--format=json(name,locations,autopilot.enabled,autoscaling.autoscalingProfile,nodePools)",
+        ])
+        settings = summarize_cluster(json.loads(raw_cluster), aliases)
+
     payload = {
         "provenance": "Customer-run redacted read-only export (collect_redacted_summary.py)",
         "is_synthetic": False,
         "privacy_mode": "random_local_aliases_no_raw_descriptions",
         "recommendations": recs_out,
         "bigquery_aggregate_skus": skus,
+        "gke_settings": settings,
         "redaction_verified": True,
     }
     assert_redacted(payload, project)
@@ -388,9 +480,13 @@ def main() -> int:
     ap.add_argument("--project", default=None, help="GCP project ID (stripped from output; required for live mode)")
     ap.add_argument("--region", default="us-central1", help="GCP region/location for Recommender API")
     ap.add_argument("--billing-table", default=None, help="Optional BigQuery billing export table (aggregate SKUs only)")
+    ap.add_argument("--cluster", default=None, help="Optional GKE cluster to read node pool settings from (name is aliased)")
+    ap.add_argument("--cluster-location", default=None, help="Region or zone of --cluster (defaults to --region)")
     ap.add_argument("--save-map-local", default=None, help="Optional LOCAL-ONLY alias lookup file (never send to Verispan)")
     ap.add_argument("--out", required=True, help="Output redacted JSON file path")
     args = ap.parse_args()
+    if args.cluster and (args.sample or args.csv):
+        ap.error("--cluster works with --project only, not with --csv or --sample.")
 
     aliases = AliasMap()
     if args.sample:
@@ -400,7 +496,7 @@ def main() -> int:
     else:
         if not args.project:
             ap.error("Provide --csv <file>, --project <ID>, or --sample for offline dry-run.")
-        data = collect_live_readonly(args.project, args.region, args.billing_table, aliases)
+        data = collect_live_readonly(args.project, args.region, args.billing_table, aliases, args.cluster, args.cluster_location)
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -414,7 +510,8 @@ def main() -> int:
 
     print(
         f"Wrote redacted intake JSON to {out_path} "
-        f"({len(data['recommendations'])} recommendations, {len(data['bigquery_aggregate_skus'])} aggregate SKUs)."
+        f"({len(data['recommendations'])} recommendations, {len(data['bigquery_aggregate_skus'])} aggregate SKUs, "
+        f"{len((data.get('gke_settings') or {}).get('node_pools', []))} node pools)."
     )
     return 0
 

@@ -82,10 +82,11 @@ function analyzeGkeExport(text) {
     const np = nodePools[i];
     const name = safeName(np.name, 'pool-' + (i + 1));
     const cfg = np.config || {};
-    const diskType = String(cfg.diskType || '').toLowerCase();
-    const diskSize = Number(cfg.diskSizeGb || 0);
+    const boot = cfg.bootDisk || {};
+    const diskType = String(boot.diskType || cfg.diskType || '').toLowerCase();
+    const diskSize = Number(boot.sizeGb || cfg.diskSizeGb || 0);
 
-    if (diskType === 'hyperdisk-balanced' && (cfg.provisionedIops == null || cfg.provisionedThroughput == null)) {
+    if (diskType === 'hyperdisk-balanced' && !(Number(boot.provisionedIops) > 0 && Number(boot.provisionedThroughput) > 0)) {
       findings.push({
         rule: 'disk',
         status: 'flag',
