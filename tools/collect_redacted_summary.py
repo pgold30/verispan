@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 import re
 import secrets
@@ -184,6 +185,31 @@ def _run_readonly(cmd: list[str], timeout_s: int = 120) -> str:
     if proc.returncode != 0:
         raise RuntimeError(f"Read-only command failed ({proc.returncode}): {proc.stderr.strip()[:400]}")
     return proc.stdout
+
+
+def _recommendation_locations(project: str, region: str) -> list[str]:
+    """Google lists VM advice per zone, so a region alone would miss it."""
+    if re.fullmatch(r"[a-z]+-[a-z]+\d+-[a-z]", region):
+        return [region]
+    try:
+        raw = _run_readonly([
+            "gcloud", "compute", "zones", "list", f"--project={project}",
+            f"--filter=region:({region})", "--format=json(name)",
+        ])
+        return [region, *sorted(str(z["name"]) for z in json.loads(raw or "[]"))]
+    except Exception as exc:
+        sys.stderr.write(f"Note: could not list zones, so VM advice may be missing ({exc})\n")
+        return [region]
+
+
+def _changed_resource(item: dict[str, Any]) -> str:
+    """The resource a recommendation changes, so two for the same one get the same code."""
+    for group in (item.get("content") or {}).get("operationGroups") or []:
+        for op in group.get("operations") or []:
+            # An "add" step names something new, such as the backup taken before a disk is deleted.
+            if op.get("resource") and op.get("action") != "add":
+                return str(op["resource"])
+    return str((item.get("targetResources") or [item.get("name") or ""])[0])
 
 
 def _word(raw: Any) -> str | None:
@@ -394,22 +420,24 @@ def collect_live_readonly(
 ) -> dict[str, Any]:
     recs_out: list[dict[str, Any]] = []
     # 1. Read-only GKE / Compute recommender listing (no write calls)
-    for recommender in (
+    recommenders = (
         "google.container.DiagnosisRecommender",
         "google.compute.instance.MachineTypeRecommender",
+        "google.compute.instance.IdleResourceRecommender",
         "google.compute.disk.IdleResourceRecommender",
-    ):
+    )
+    for location, recommender in itertools.product(_recommendation_locations(project, region), recommenders):
         try:
             raw = _run_readonly([
                 "gcloud", "recommender", "recommendations", "list",
                 f"--project={project}",
-                f"--location={region}",
+                f"--location={location}",
                 f"--recommender={recommender}",
                 "--format=json",
             ])
             for item in json.loads(raw or "[]"):
                 raw_name = str(item.get("name") or recommender)
-                raw_wl = str((item.get("content") or {}).get("operationGroups") or raw_name)
+                raw_wl = _changed_resource(item) or raw_name
                 subtype = redact_text(str(item.get("recommenderSubtype") or recommender), project)
                 wl_alias = aliases.alias("wl", raw_wl)
                 recs_out.append({
@@ -423,7 +451,7 @@ def collect_live_readonly(
                     "telemetry_complete": None,  # customer fills true/false after checking rush p95 & order counts
                 })
         except Exception as exc:
-            sys.stderr.write(f"Note: skipped {recommender} ({exc})\n")
+            sys.stderr.write(f"Note: skipped {recommender} in {location} ({exc})\n")
 
     # 2. Optional read-only aggregate BigQuery SKU totals (last 30 days, NO resource names/labels/IDs)
     skus: list[dict[str, Any]] = []
@@ -478,7 +506,7 @@ def main() -> int:
     ap.add_argument("--sample", action="store_true", help="Write offline synthetic sample JSON (zero cloud access)")
     ap.add_argument("--csv", default=None, help="Local CSV path to scrub via strict column allowlist + random aliases")
     ap.add_argument("--project", default=None, help="GCP project ID (stripped from output; required for live mode)")
-    ap.add_argument("--region", default="us-central1", help="GCP region/location for Recommender API")
+    ap.add_argument("--region", default="us-central1", help="Region to read recommendations from, including its zones; a single zone also works")
     ap.add_argument("--billing-table", default=None, help="Optional BigQuery billing export table (aggregate SKUs only)")
     ap.add_argument("--cluster", default=None, help="Optional GKE cluster to read node pool settings from (name is aliased)")
     ap.add_argument("--cluster-location", default=None, help="Region or zone of --cluster (defaults to --region)")
