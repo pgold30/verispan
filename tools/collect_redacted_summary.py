@@ -223,6 +223,14 @@ def _count(raw: Any) -> int | None:
     return int(txt) if re.fullmatch(r"\d{1,9}", txt) else None
 
 
+def _request_change(item: dict[str, Any]) -> dict[str, int] | None:
+    """The CPU request Google sees and suggests, in thousandths of a CPU. Two numbers, no names."""
+    details = ((item.get("content") or {}).get("overview") or {}).get("recommendationDetails") or {}
+    points = [p for p in details.get("dataPoints") or [] if p.get("key") == "CPU_REQUEST"]
+    now, suggested = (_count(points[0].get("value")), _count(points[0].get("recommendedValue"))) if len(points) == 1 else (None, None)
+    return {"cpu_m_now": now, "cpu_m_suggested": suggested} if now and suggested else None
+
+
 def summarize_cluster(cluster: dict[str, Any], aliases: AliasMap) -> dict[str, Any]:
     """Keep only the listed settings of one cluster. Every other field is dropped."""
     autopilot = (cluster.get("autopilot") or {}).get("enabled") is True
@@ -440,6 +448,7 @@ def collect_live_readonly(
                 raw_wl = _changed_resource(item) or raw_name
                 subtype = redact_text(str(item.get("recommenderSubtype") or recommender), project)
                 wl_alias = aliases.alias("wl", raw_wl)
+                change = _request_change(item)
                 recs_out.append({
                     "id": aliases.alias("rec", raw_name),
                     "recommenderSubtype": subtype,
@@ -448,6 +457,7 @@ def collect_live_readonly(
                     # Avoid forwarding free-text descriptions that might embed hostnames or emails
                     "description": f"{subtype} on {wl_alias}",
                     "primaryImpact": json.loads(redact_text(json.dumps(item.get("primaryImpact") or {}), project)),
+                    **({"request_change": change} if change else {}),
                     "telemetry_complete": None,  # customer fills true/false after checking rush p95 & order counts
                 })
         except Exception as exc:
