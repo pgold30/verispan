@@ -83,17 +83,17 @@
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling · Provisional</p>
         <h3 id="trap-pdb-t">A longer test changed our answer</h3>
-        <p>A 3-hour run suggested that a strict disruption rule keeps an extra machine running. In a longer test, about 5.7 hours per run, every finished run got back to <strong>one machine</strong>. The autoscaler profile made the difference, with <strong>7 to 10% fewer</strong> machine-minutes. The protected pods shared one machine. Seven of eight runs are done.</p>
+        <p>A 3-hour run suggested that a strict disruption rule keeps an extra machine running. In a longer test, all eight runs got back to <strong>one machine</strong>. The autoscaler profile made the difference: about <strong>9% fewer</strong> machine-minutes in three matched pairs and 19% in the fourth, where system pods held a second machine for about an hour. The protected pods shared one machine, so the rule itself is still untested.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS · Measured</p>
         <h3 id="trap-dns-t">Default DNS setup took 9.3× longer</h3>
-        <p>6,000 service lookups took <strong>35.65 s</strong> with default settings and <strong>3.82 s</strong> after two changes made together. Errors fell from 3 to 0.</p>
+        <p>Looking up outside addresses 6,000 times took <strong>35.65 s</strong> with default settings and <strong>3.82 s</strong> after two changes made together. Errors fell from 3 to 0. One run per setup.</p>
       </article>
       <article aria-labelledby="trap-log-t">
         <p class="eyebrow">Logs and SQL · On the bill</p>
         <h3 id="trap-log-t">Two charges that grow faster than expected</h3>
-        <p>Past the free monthly allowance, 14.57 GiB of logs cost <strong>$7.29</strong>, exactly $0.50 per GiB. A highly available Cloud SQL database billed at <strong>twice</strong> the rate of a single-zone one for CPU, memory and storage.</p>
+        <p>Past the free monthly allowance, 14.64 GiB of logs cost <strong>$7.32</strong>, exactly $0.50 per GiB. A highly available Cloud SQL database billed at <strong>twice</strong> the rate of a single-zone one for CPU, memory and storage.</p>
       </article>
       <article aria-labelledby="trap-ds-t">
         <p class="eyebrow">Machine size · Measured</p>

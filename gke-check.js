@@ -178,7 +178,7 @@ function analyzeGkeExport(text) {
   // 2. balanced autoscaler + blocking PDB
   if (pdbBlocking.length > 0 || autoscalingProfile === 'BALANCED') {
     const detailParts = [];
-    if (autoscalingProfile === 'BALANCED') detailParts.push('The cluster uses the default BALANCED autoscaler profile. In our longer lab test, optimize-utilization used 7 to 10% fewer machine-minutes.');
+    if (autoscalingProfile === 'BALANCED') detailParts.push('The cluster uses the default BALANCED autoscaler profile. In our longer lab test, optimize-utilization used about 9% fewer machine-minutes in three of four matched pairs, and 19% in the fourth.');
     if (pdbBlocking.length > 0) detailParts.push('Blocking PDB(s): ' + pdbBlocking.slice(0, 4).join(', ') + (pdbBlocking.length > 4 ? '…' : '') + ' (0 disruptions allowed). This can stop the autoscaler from removing a machine if the protected pods are spread out. It did not in our lab, where they shared one machine.');
     findings.push({
       rule: 'PREVENT-AUTOSCALER-PDB',
