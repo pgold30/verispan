@@ -1,13 +1,6 @@
 'use strict';
 
-// Browser-only GKE Export Quick Check (zero network, zero external deps, zero innerHTML).
-// Accepts redacted JSON from:
-//   - gcloud container node-pools list --cluster=<NAME> --format=json
-//   - gcloud container clusters describe <NAME> --format=json
-//   - kubectl get deploy,svc,pdb -o json
-//   - or a combined wrapper { "cluster": ..., "nodePools": [...], "items": [...] }
-
-const MAX_GKE_CHARS = 262144; // 256 KiB local guard
+const MAX_GKE_CHARS = 262144;
 
 function flattenObjects(raw) {
   const nodePools = [];
@@ -61,7 +54,6 @@ function flattenObjects(raw) {
 function safeName(raw, fallback) {
   const s = String(raw || '').trim();
   if (!s) return fallback;
-  // Avoid reflecting emails, IPs, tokens or long strings back into UI
   if (/@|\d{1,3}(?:\.\d{1,3}){3}|ya29\.|AIza|projects\//.test(s)) return fallback;
   return s.slice(0, 48);
 }
@@ -83,49 +75,34 @@ function analyzeGkeExport(text) {
   }
 
   const findings = [];
-  let hyperdiskIssues = 0;
   let pdbBlocking = [];
-  let pinnedPools = 0;
   let lbServices = [];
   let missingTrafficDist = [];
-
-  // 1. Hyperdisk Balanced IOPS/Throughput pinning + pinned minimums
   for (let i = 0; i < nodePools.length; i++) {
     const np = nodePools[i];
     const name = safeName(np.name, 'pool-' + (i + 1));
     const cfg = np.config || {};
     const diskType = String(cfg.diskType || '').toLowerCase();
     const diskSize = Number(cfg.diskSizeGb || 0);
-    const iops = cfg.provisionedIops != null ? Number(cfg.provisionedIops) : null;
-    const tput = cfg.provisionedThroughput != null ? Number(cfg.provisionedThroughput) : null;
 
-    if (diskType === 'hyperdisk-balanced') {
-      const unpinned = iops === null || tput === null || !Number.isFinite(iops) || !Number.isFinite(tput);
-      const aboveFree = (iops !== null && iops > 3000) || (tput !== null && tput > 140);
-      if (unpinned || aboveFree) {
-        hyperdiskIssues++;
-        findings.push({
-          rule: 'VP-RULE-002',
-          status: 'flag',
-          title: 'Default disk performance adds fees on ' + name,
-          detail: unpinned
-            ? 'Disk size ' + (diskSize || '?') + ' GiB hyperdisk-balanced runs on default performance settings. In our lab the defaults cut a 60% boot-disk saving to 15%, and correcting them brought it back to 60% on the bill.'
-            : 'Provisioned ' + iops + ' IOPS / ' + tput + ' MB/s is above what the disk price includes, so the extra is billed separately.',
-          next: 'how much disk performance the workload needs, and which disk fees are on your bill today.',
-        });
-      }
+    if (diskType === 'hyperdisk-balanced' && (cfg.provisionedIops == null || cfg.provisionedThroughput == null)) {
+      findings.push({
+        rule: 'disk',
+        status: 'flag',
+        title: 'Default disk performance adds fees on ' + name,
+        detail: 'Disk size ' + (diskSize || '?') + ' GiB hyperdisk-balanced runs on default performance settings. In our lab the defaults cut a 60% boot-disk saving to 15%, and correcting them brought it back to 60% on the bill.',
+        next: 'how much disk performance the workload needs, and which disk fees are on your bill today.',
+      });
     }
 
     const asc = np.autoscaling || {};
     const minN = asc.totalMinNodeCount != null ? Number(asc.totalMinNodeCount) : (asc.minNodeCount != null ? Number(asc.minNodeCount) : null);
     const maxN = asc.totalMaxNodeCount != null ? Number(asc.totalMaxNodeCount) : (asc.maxNodeCount != null ? Number(asc.maxNodeCount) : null);
-    // Google omits false values: a pool with autoscaling off comes back as `autoscaling: {}` or without the field.
     const autoscalerOff = asc.enabled !== true && ('autoscaling' in np || np.initialNodeCount != null) && !(minN !== null && maxN !== null);
     const fixedPool = asc.enabled === false || autoscalerOff || (minN !== null && maxN !== null && minN >= maxN && minN > 0);
     if (fixedPool) {
-      pinnedPools++;
       findings.push({
-        rule: 'VP-RULE-003',
+        rule: 'pool',
         status: 'flag',
         title: 'Node pool ' + name + ' cannot shrink',
         detail: asc.enabled === false || autoscalerOff
@@ -134,15 +111,13 @@ function analyzeGkeExport(text) {
         next: 'how many machines rush hour really needs.',
       });
     }
-
-    // 5. DaemonSet tax on small nodes (<=2 vCPU, >=4 nodes)
     const mType = String(cfg.machineType || '').toLowerCase();
     const mParts = mType.split('-');
     const vcpu = mParts.length >= 3 && /^\d+$/.test(mParts[mParts.length - 1]) ? Number(mParts[mParts.length - 1]) : 0;
     const nodeCount = Math.max(Number(np.initialNodeCount || 0), maxN || 0, minN || 0);
     if (vcpu > 0 && vcpu <= 2 && nodeCount >= 4) {
       findings.push({
-        rule: 'PREVENT-DAEMONSET-TAX-016',
+        rule: 'overhead',
         status: 'flag',
         title: 'High overhead on small machines in ' + name + ' (' + nodeCount + '× ' + mType + ')',
         detail: 'In our lab, eight 2-CPU machines lost 39.66% of CPU to system pods. Two 8-CPU machines lost 12.21% and had room for 55 worker pods instead of 35.',
@@ -150,8 +125,6 @@ function analyzeGkeExport(text) {
       });
     }
   }
-
-  // Inspect K8s objects
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
     const kind = String(it.kind || '');
@@ -168,20 +141,17 @@ function analyzeGkeExport(text) {
     } else if (kind === 'Service') {
       const svcType = String(spec.type || 'ClusterIP');
       if (svcType === 'LoadBalancer') lbServices.push(name);
-      const td = spec.trafficDistribution;
-      if (svcType !== 'ExternalName' && td !== 'PreferSameZone' && td !== 'PreferClose') {
+      if (svcType !== 'ExternalName' && !spec.trafficDistribution) {
         missingTrafficDist.push(name);
       }
     }
   }
-
-  // 2. balanced autoscaler + blocking PDB
   if (pdbBlocking.length > 0 || autoscalingProfile === 'BALANCED') {
     const detailParts = [];
     if (autoscalingProfile === 'BALANCED') detailParts.push('The cluster uses the default autoscaler profile, which removes idle machines slowly. In our longer lab test, a different setting used about 9% fewer machine-minutes in three of four matched pairs, and 19% in the fourth.');
     if (pdbBlocking.length > 0) detailParts.push('Blocking PDB(s): ' + pdbBlocking.slice(0, 4).join(', ') + (pdbBlocking.length > 4 ? '…' : '') + ' (0 disruptions allowed). This can stop the autoscaler from removing a machine if the protected pods are spread out. It did not in our lab, where they shared one machine.');
     findings.push({
-      rule: 'PREVENT-AUTOSCALER-PDB',
+      rule: 'scaledown',
       status: 'flag',
       title: pdbBlocking.length > 0 ? 'A strict disruption rule may keep idle machines' : 'Default autoscaler profile scales down slowly',
       detail: detailParts.join(' '),
@@ -190,23 +160,19 @@ function analyzeGkeExport(text) {
         : 'whether the service stays healthy at peak when idle machines go sooner.',
     });
   }
-
-  // 3. Cross-zone trafficDistribution
   if (missingTrafficDist.length > 0 && clusterLocations !== 1) {
     findings.push({
-      rule: 'PREVENT-CROSS-ZONE-006',
+      rule: 'zones',
       status: 'flag',
       title: missingTrafficDist.length + ' Service(s) may send traffic between zones',
       detail: 'Sample: ' + missingTrafficDist.slice(0, 4).join(', ') + (missingTrafficDist.length > 4 ? '…' : '') + '. Nothing keeps calls local' + (clusterLocations > 1 ? ' across ' + clusterLocations + ' zones' : '') + ', so internal traffic can cross zones and add transfer charges.',
       next: 'how much traffic really crosses zones, and what happens if one zone fails.',
     });
   }
-
-  // 4. LB 5-rule tier trap
   if (lbServices.length > 0) {
     if (lbServices.length <= 5) {
       findings.push({
-        rule: 'PREVENT-LB-SPRAWL-012',
+        rule: 'balancer',
         status: 'info',
         title: lbServices.length + ' LoadBalancer Service(s): do not chase a new LB tier',
         detail: 'Regional Load Balancers charge a flat base tier covering the first 5 forwarding rules (~$18.25/mo). Consolidating ≤5 rules onto a brand-new Gateway adds a duplicate base fee instead of saving money.',
@@ -215,7 +181,7 @@ function analyzeGkeExport(text) {
     } else {
       const extra = lbServices.length - 5;
       findings.push({
-        rule: 'PREVENT-LB-SPRAWL-012',
+        rule: 'balancer',
         status: 'flag',
         title: lbServices.length + ' load balancers, but only ' + extra + ' would leave the bill',
         detail: 'The first five rules share one flat fee. Each one after that costs about $7.30 a month, so check the work is worth it first.',
@@ -223,8 +189,6 @@ function analyzeGkeExport(text) {
       });
     }
   }
-
-  // 6. Non-prod Cloud SQL REGIONAL HA (2x the zonal unit rate in our lab)
   for (let i = 0; i < cloudSqlInstances.length; i++) {
     const db = cloudSqlInstances[i];
     const dbName = safeName(db.name, 'cloudsql-' + (i + 1));
@@ -236,7 +200,7 @@ function analyzeGkeExport(text) {
       : /(^|[-_])(dev|staging|stage|test|qa|nonprod|sandbox)([-_]|$)/i.test(String(db.name || ''));
     if (avail === 'REGIONAL' && nonProd) {
       findings.push({
-        rule: 'PREVENT-CLOUDSQL-HA-015',
+        rule: 'database',
         status: 'flag',
         title: 'Test database ' + dbName + ' pays double for high availability',
         detail: 'In our lab, regional high availability billed at twice the single-zone rate for CPU, memory and storage. Keep it only where automatic failover is needed.',
@@ -247,7 +211,7 @@ function analyzeGkeExport(text) {
 
   if (!findings.length) {
     findings.push({
-      rule: 'ALL-CLEAR',
+      rule: 'clear',
       status: 'ok',
       title: 'None of the seven traps found',
       detail: 'Checked ' + nodePools.length + ' node pool(s), ' + items.length + ' Kubernetes object(s), and ' + cloudSqlInstances.length + ' Cloud SQL instance(s). Before approving any change, still check the bill, credits and service at peak.',
@@ -262,9 +226,7 @@ function analyzeGkeExport(text) {
     findings: orderFindings(findings),
   };
 }
-
-// Flags before notes, one finding per trap before repeats, so the first three cards show different problems.
-const RULE_ORDER = ['VP-RULE-003', 'VP-RULE-002', 'PREVENT-CLOUDSQL-HA-015', 'PREVENT-AUTOSCALER-PDB', 'PREVENT-DAEMONSET-TAX-016', 'PREVENT-CROSS-ZONE-006', 'PREVENT-LB-SPRAWL-012'];
+const RULE_ORDER = ['pool', 'disk', 'database', 'scaledown', 'overhead', 'zones', 'balancer'];
 function orderFindings(findings) {
   const seen = {};
   return findings
@@ -336,19 +298,15 @@ if (typeof document !== 'undefined') {
 
       const head = document.createElement('div');
       head.className = 'gke-card-head';
-      const rule = document.createElement('span');
-      rule.className = 'gke-rule';
-      rule.textContent = f.rule;
       const badge = document.createElement('span');
       badge.className = 'gke-badge ' + f.status;
       badge.textContent = f.status === 'flag' ? 'Check this' : (f.status === 'ok' ? 'Passed' : 'Leave it');
-      head.appendChild(rule);
+      const h3 = document.createElement('h3');
+      h3.textContent = f.title;
+      head.appendChild(h3);
       head.appendChild(badge);
       card.appendChild(head);
 
-      const h3 = document.createElement('h3');
-      h3.textContent = f.title;
-      card.appendChild(h3);
 
       const p = document.createElement('p');
       p.textContent = f.detail;
@@ -413,8 +371,6 @@ if (typeof document !== 'undefined') {
     try { await navigator.clipboard.writeText(byId('kubectl-cmd').textContent.trim()); byId('copy-kubectl-note').textContent = 'Copied.'; }
     catch { byId('copy-kubectl-note').textContent = 'Select and copy manually.'; }
   };
-
-  // Mode tabs inside assessment.html
   const tabGke = byId('tab-gke');
   const tabUnit = byId('tab-unit');
   const paneGke = byId('pane-gke');

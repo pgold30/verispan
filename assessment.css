@@ -94,8 +94,7 @@ body,body main.wrap{padding:0;background:white;font-size:12px}
 .gke-next>div:first-child{flex:1 1 380px}.gke-next h2{margin:0 0 6px;font-size:1.4rem}.gke-next p{margin:0}
 .gke-card.is-flag{border-left-color:var(--amber)}
 .gke-card.is-info{border-left-color:#64748b}
-.gke-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.gke-rule{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2)}
+.gke-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}.gke-card-head h3{flex:1;margin:0}.gke-badge{flex:none;white-space:nowrap}
 .gke-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
 .gke-badge.flag{background:var(--amber-soft);color:var(--amber)}
 .gke-badge.info{background:#e8edf2;color:#334155}
