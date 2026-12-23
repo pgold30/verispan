@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="GKE lab results with their scope: a 24-hour run (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=75">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=76">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,8 +61,8 @@
     <div class="evidence-trio" id="billing-defaults">
       <article id="hyperdisk-default" aria-labelledby="hyperdisk-default-t">
         <p class="eyebrow">Billing default · Billing export</p>
-        <h3 id="hyperdisk-default-t">A default ate about 75% of an expected saving</h3>
-        <p>A boot-disk default added performance charges that the recommendation did not show. Checked against Google’s billing export, the saving over the alternative disk shrank to about a quarter of the list-price estimate. <a href="demo/hub-audit.html">See this inside the fictional audit →</a></p>
+        <h3 id="hyperdisk-default-t">Default settings cut a 60% saving to 15%</h3>
+        <p>Moving to a smaller, newer boot disk should have cut disk cost by 60%. With default settings, added performance fees left 15%. Fixing the settings brought back the full 60%. Three setups of about one hour each, one node, boot disk only, read from Google’s billing export before credits. <a href="demo/hub-audit.html">See this inside the fictional audit →</a></p>
       </article>
       <article id="estimate-rule" aria-labelledby="estimate-rule-t">
         <p class="eyebrow">How we estimate</p>
@@ -71,51 +71,47 @@
       </article>
       <article id="more-defaults" aria-labelledby="more-defaults-t">
         <p class="eyebrow">More in the lab</p>
-        <h3 id="more-defaults-t">Six more billing defaults tested</h3>
-        <p>We also measured network, load-balancer, storage and image-registry defaults against the bill. We share those results, the settings and the method in a <a href="pilot-scope.html">pilot or design-partner conversation</a>.</p>
+        <h3 id="more-defaults-t">Six more patterns tested</h3>
+        <p>The results are below. The exact settings, checks and fixes behind them are part of a <a href="pilot-scope.html">review or pilot</a>, applied to your own setup.</p>
       </article>
     </div>
     <p class="small">All figures are controlled GKE lab measurements on synthetic workloads. None is a customer result. <a href="method.html#standards">How this sits among FinOps standards →</a></p>
 
-    <h3 style="margin:36px 0 6px" id="real-traps">Real GKE patterns (any microservice, API, or worker)</h3>
-    <p class="small" style="margin:0 0 14px">Beyond the checkout example, these controlled GKE runs isolate traps that hit real multi-service clusters — not toy apps.</p>
+    <h3 style="margin:36px 0 6px" id="real-traps">What else we found on GKE</h3>
+    <p class="small" style="margin:0 0 14px">These runs go beyond the checkout example. They apply to any service, API or background worker.</p>
     <div class="evidence-trio">
       <article aria-labelledby="trap-pdb-t">
-        <p class="eyebrow">Autoscaling · Runtime verified (BQ pending)</p>
-        <h3 id="trap-pdb-t">Blocking PDB held 3 → 2 vs 3 → 1 nodes</h3>
-        <p>In a 3-hour paired run, <code>balanced</code> + a blocking PDB settled at <strong>2 nodes</strong> (3 → 2), while <code>optimize-utilization</code> without the blocker reached <strong>1 node</strong> (3 → 1). Confounder: profile and PDB varied together; 5-min sampling.</p>
+        <p class="eyebrow">Autoscaling · Provisional</p>
+        <h3 id="trap-pdb-t">A longer test changed our answer</h3>
+        <p>A 3-hour run suggested that a strict disruption rule keeps an extra machine running. In a longer test, about 5.7 hours per run, every finished run got back to <strong>one machine</strong>. The autoscaler profile made the difference, with <strong>7 to 10% fewer</strong> machine-minutes. The protected pods shared one machine. Seven of eight runs are done.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
-        <p class="eyebrow">DNS &amp; Latency · Runtime verified</p>
+        <p class="eyebrow">DNS · Measured</p>
         <h3 id="trap-dns-t">Default DNS setup took 9.3× longer</h3>
-        <p>Across 6,000 service lookups, default <code>ndots:5</code> took <strong>35.65 s</strong> (3 errors, p95 6.39 ms) vs. <strong>3.82 s</strong> (0 errors, p95 1.71 ms) with <code>ndots:2</code> + NodeLocal DNSCache.</p>
+        <p>6,000 service lookups took <strong>35.65 s</strong> with default settings and <strong>3.82 s</strong> after two changes made together. Errors fell from 3 to 0.</p>
       </article>
       <article aria-labelledby="trap-log-t">
-        <p class="eyebrow">Logging &amp; SQL · Settled in BigQuery</p>
-        <h3 id="trap-log-t">&gt;50 GiB log cliff ($0.50/GiB) &amp; Cloud SQL HA 2×</h3>
-        <p>Paced <strong>55.001 GiB</strong> logs past the 50 GiB free tier (0 HTTP 429s, 0 canary hits on exclusion); BigQuery settled <strong>14.57 GiB billed = $7.29 ($0.50/GiB exact)</strong>. Paired Cloud SQL Regional HA vs. Zonal settled at an exact <strong>2.000× unit rate</strong> across vCPU ($0.0826 vs $0.0413/hr), RAM (2.0001×), and storage (2.0009×).</p>
+        <p class="eyebrow">Logs and SQL · On the bill</p>
+        <h3 id="trap-log-t">Two charges that grow faster than expected</h3>
+        <p>Past the free monthly allowance, 14.57 GiB of logs cost <strong>$7.29</strong>, exactly $0.50 per GiB. A highly available Cloud SQL database billed at <strong>twice</strong> the rate of a single-zone one for CPU, memory and storage.</p>
       </article>
       <article aria-labelledby="trap-ds-t">
-        <p class="eyebrow">Node Density · Runtime and billing checked</p>
-        <h3 id="trap-ds-t">DaemonSet tax: 39.66% vs 12.21% CPU overhead</h3>
-        <p>On identical 16 vCPU / 64 GB capacity, <strong>8× e2-standard-2</strong> lost <strong>39.66%</strong> raw CPU to system + agent DaemonSets (35/38 worker pods fit) vs. <strong>2× e2-standard-8</strong> at <strong>12.21%</strong> (<strong>55/56 pods — +57.1% usable pods, +11.23 GiB RAM</strong>). Check failure-domain blast radius before consolidating.</p>
+        <p class="eyebrow">Machine size · Measured</p>
+        <h3 id="trap-ds-t">Small machines lost 40% of their CPU</h3>
+        <p>With the same total CPU and memory, eight small machines lost <strong>39.66%</strong> of CPU to system pods. Two large ones lost <strong>12.21%</strong> and had room for 55 worker pods instead of 35. The catch: with fewer machines, one failure takes out more.</p>
       </article>
       <article aria-labelledby="trap-xz-t">
-        <p class="eyebrow">East-West Network · Runtime verified</p>
-        <h3 id="trap-xz-t">PreferSameZone &amp; cross-zone compression</h3>
-        <p><code>PreferSameZone</code> cut cross-zone calls from <strong>66.97% → 0.0%</strong> (20,480/20,480 local, 0 errors); single-pod p95 rose 46.6 → 52.8 ms, so size replicas per zone. Where HA requires cross-zone replication, <code>zlib-1</code> cut repetitive JSON wire volume <strong>−96.7%</strong> (9.77 → 0.32 GiB). The trade-off: median latency rose 22.4 → 38.3 ms and client CPU 29 → 56 s, while p99 went 81.5 → 72.6 ms. Real mixed payloads compress less.</p>
+        <p class="eyebrow">Zone traffic · Measured</p>
+        <h3 id="trap-xz-t">Cross-zone calls fell from 67% to 0%</h3>
+        <p>One routing change kept all 20,480 calls in the same zone, with no errors. The catch: p95 rose from 46.6 to 52.8 ms with a single local copy. Compressing repetitive data also cut volume by <strong>96.7%</strong>, but used more CPU and slowed the median response from 22.4 to 38.3 ms. Mixed real data will compress less.</p>
       </article>
       <article aria-labelledby="trap-flow-t">
-        <p class="eyebrow">VPC Flow Logs · Runtime verified, bill pending</p>
-        <h3 id="trap-flow-t">5s/100% flow logs emitted 16.67× more data</h3>
-        <p>Across ~1.25M HTTP requests per 30-min arm on a 2-node cluster, <code>interval-5-sec / 1.0 / include-all</code> emitted <strong>3.393 GiB</strong> vs. <strong>0.204 GiB</strong> for <code>interval-1-min / 0.1 / exclude-all</code> (<strong>−94.00%</strong> raw; <strong>−93.81%</strong> per request).</p>
-      </article>
-      <article aria-labelledby="trap-spot-t">
-        <p class="eyebrow">Post-pilot roadmap · Not yet tested in lab</p>
-        <h3 id="trap-spot-t">Spot / GPU “Net Goodput” verification</h3>
-        <p>Gross Spot discounts (“up to 91% off”) ignore preemption retries, checkpoint GCS storage/ops, and cross-region egress. Planned post-pilot checks benchmark <strong>DWS Flex-Start</strong> vs. Spot net of retries, verify GCS Lifecycle rules on checkpoint buckets, and keep Verispan <strong>read-only with zero cluster agents</strong>.</p>
+        <p class="eyebrow">Network logs · On the bill</p>
+        <h3 id="trap-flow-t">Detailed logs produced 16.7× more data</h3>
+        <p>Across about 1.25 million requests per run, the most detailed setting wrote <strong>3.39 GiB</strong> and a lighter one <strong>0.20 GiB</strong>. The charge has reached the bill, at $0.25 per GiB.</p>
       </article>
     </div>
+    <p class="proto-note"><span class="pill amber">Not tested yet</span> Spot and GPU discounts. “Up to 91% off” leaves out restarts, saved checkpoints and data transfer. Measuring what is really left is next on our list.</p>
   </div>
 </section>
 <section class="block alt" id="lab-detail" aria-labelledby="labdetail-title">
@@ -123,7 +119,7 @@
     <p class="eyebrow">Matched pod-compute experiments</p>
     <h2 id="labdetail-title">Other controlled lab runs</h2>
     <p class="lead">The 22.7% result comes from matched runs in a 5.2-hour lab. It covers checkout pod compute before credits. Shared infrastructure and other services are outside that figure.</p>
-    <p>Each tab in the home page’s lab panel is a separate experiment with its own scope, shown below. The p95 time is how long it took 95% of requests to finish. <a href="method.html">Read the test method →</a> · <a href="#layer2">The 24-hour node and disk run →</a></p>
+    <p>Each result is a separate experiment with its own scope. The p95 time is how long it took 95% of requests to finish. <a href="method.html">Read the test method →</a> · <a href="#layer2">The 24-hour node and disk run →</a></p>
     <div class="evidence-trio" id="lab-results">
       <article id="resize-result" aria-labelledby="resize-result-t">
         <p class="eyebrow">Resize · Controlled lab</p>

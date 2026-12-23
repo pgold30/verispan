@@ -19,7 +19,7 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=75">
+<link rel="stylesheet" href="styles.css?v=76">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,23 +41,23 @@
     <div>
       <p class="eyebrow">For teams running Google Kubernetes Engine</p>
       <h1>Google Cloud recommends.<br><span>Verispan verifies.</span></h1>
-      <p class="lead">Your cloud dashboard says you can save $10,000/mo. Pinned node pools, hidden disk defaults, and missing safety checks can wipe out most of it. We check both before you spend an hour of engineering.</p>
+      <p class="lead">Your dashboard says you can save $10,000 a month. How much of that will actually leave the bill? We check each recommendation against how GKE really charges, and whether your service stays safe, before your team spends time on it.</p>
       <div class="ctas">
         <a class="btn primary" href="assessment.html">Try free GKE check (60s) <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="demo/hub-audit.html">See the $10k → $636 audit</a>
       </div>
-      <p class="small">Zero agents · Zero uploads · Works on real GKE JSON exports · <a href="#film">36s film</a></p>
+      <p class="small">No agent · No upload · No account · <a href="#film">36s film</a></p>
     </div>
-    <a class="audit-hero-card" href="demo/hub-audit.html" aria-label="Open the fictional FinOps Hub audit brief showing $10,000 projected versus $636.50 adjusted and $1,400 unverified">
+    <a class="audit-hero-card" href="demo/hub-audit.html">
       <div class="lab-head"><strong>Sample FinOps Hub audit</strong><span>Fictional export · 5 items</span></div>
-      <h2>$10,000 projected.<br><span>$636.50 actionable.</span></h2>
+      <h2>$10,000 projected.<br><span>Only $636.50 holds up.</span></h2>
       <div class="audit-bars">
-        <div class="audit-bar"><span class="lbl">Google / vendor projected</span><b>$10,000.00/mo</b><div class="tr"><i style="--w:100%" class="vendor"></i></div></div>
-        <div class="audit-bar"><span class="lbl">Verispan-adjusted est.</span><b class="teal">$636.50/mo</b><div class="tr"><i style="--w:6.4%" class="act"></i></div></div>
-        <div class="audit-bar"><span class="lbl">Still unverified / held</span><b class="amber">$1,400.00/mo</b><div class="tr"><i style="--w:14%" class="held"></i></div></div>
+        <div class="audit-bar"><span class="lbl">Projected</span><b>$10,000.00/mo</b><div class="tr"><i style="--w:100%" class="vendor"></i></div></div>
+        <div class="audit-bar"><span class="lbl">Should leave the bill</span><b class="teal">$636.50/mo</b><div class="tr"><i style="--w:6.4%" class="act"></i></div></div>
+        <div class="audit-bar"><span class="lbl">Needs proof first</span><b class="amber">$1,400.00/mo</b><div class="tr"><i style="--w:14%" class="held"></i></div></div>
       </div>
-      <p class="audit-why"><strong>$7,963.50/mo filtered out:</strong> pinned pools ($0 cash), unpinned Hyperdisk defaults, free same-region GCS via NAT &amp; LB rule tiers.</p>
-      <span class="audit-link">Open the 1-page audit + fix snippets <span aria-hidden="true">→</span></span>
+      <p class="audit-why"><strong>The right settings could win back up to $1,800/mo.</strong> The disk change loses most of its saving to default performance fees. Fix them first and the saving can return.</p>
+      <span class="audit-link">See all five recommendations checked <span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
@@ -65,25 +65,25 @@
 <section class="block alt" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">Why teams look twice</p>
-    <h2 id="how-title">What Google’s recommendations miss</h2>
+    <h2 id="how-title">Where projected savings go missing</h2>
     <div class="diff-cards">
       <article class="diff-card">
         <span class="diff-num">01 · Prevent</span>
-        <h3>Catch hidden GKE billing traps before deploy</h3>
-        <p>Unpinned Hyperdisk defaults ate <strong>~75%</strong> of an expected disk saving in our lab. A blocking PDB with the default autoscaling profile stopped at <strong>2 nodes, not 1</strong>. Default <code>ndots:5</code> DNS took <strong>9.3× longer</strong> than <code>ndots:2</code> with a node-local cache. Verispan flags them with copy-pasteable review-only YAML fixes.</p>
-        <a href="assessment.html">Scan your own GKE JSON free →</a>
+        <h3>Find the setting that eats the saving</h3>
+        <p>In our lab, default disk settings cut a <strong>60%</strong> boot-disk saving to <strong>15%</strong>. Fixing them brought it back to <strong>60%</strong> on the bill. Verispan flags settings like these before you deploy and suggests a fix your team reviews.</p>
+        <a href="assessment.html">Check your own GKE setup free →</a>
       </article>
       <article class="diff-card">
         <span class="diff-num">02 · Verify</span>
-        <h3>Separate “capacity freed” from real cash saved</h3>
-        <p>Cutting 30% of pod CPU on a pinned node pool saves <strong>$0 on BigQuery</strong>. We isolate credits, demand growth, and service latency — holding changes when rush p95 slips or orders drop.</p>
+        <h3>Separate freed capacity from real cash</h3>
+        <p>Ask for 30% less CPU on machines that never scale down and the bill falls by <strong>$0</strong>. We separate credits and demand growth from the real saving, and hold a change if checkout slows or orders go missing.</p>
         <a href="demo/hub-audit.html">See the $10k → $636 audit →</a>
       </article>
       <article class="diff-card">
         <span class="diff-num">03 · Remember</span>
-        <h3>Decision Memory &amp; Cooperative Mode</h3>
-        <p>Stop re-arguing the same rejected change every quarter. Every decision records <em>forecast vs. actual</em>, when to revisit, and recognizes smart holds alongside savings — <strong>no leaderboards, no blame</strong>.</p>
-        <a href="compare.html#cooperative-mode">How Cooperative Mode works →</a>
+        <h3>Stop having the same argument twice</h3>
+        <p>Each decision keeps its forecast, its result and the date to look again. Holding an unsafe change counts as good work too, so there are <strong>no leaderboards and no blame</strong>.</p>
+        <a href="compare.html#cooperative-mode">How teams share the result →</a>
       </article>
     </div>
   </div>
@@ -94,7 +94,7 @@
     <div class="film-solo-head">
       <p class="eyebrow">36 seconds · No sound needed</p>
       <h2 id="film-title">The bill rose $1,700. Did the change work?</h2>
-      <p class="lead">Follow a fictional checkout change through engineering and finance — then inspect the real lab proof below.</p>
+      <p class="lead">Follow a fictional checkout change through engineering and finance. The real lab results are just below.</p>
     </div>
     <figure class="pitch-wide">
       <video id="pilot-film" controls muted playsinline preload="none" width="1280" height="720" poster="verispan-film-poster.jpg?v=36" aria-describedby="film-caption" aria-label="Verispan product film, 36 seconds. Silent, with on-screen text.">
@@ -113,14 +113,14 @@
         <p class="eyebrow">Controlled Google Cloud lab</p>
         <h2 id="proof-title">What we measured on GKE</h2>
       </div>
-      <p class="small">Separate synthetic-traffic lab runs, before credits. Every result states its exact scope — never a whole-bill claim.</p>
+      <p class="small">Separate synthetic-traffic lab runs, before credits. Every result states its exact scope. None is a whole-bill claim.</p>
     </div>
     <div class="lab-panel lab-wide" id="benchmark">
       <div class="lab-head"><strong>Controlled lab</strong><span>GKE lab runs · synthetic orders</span></div>
       <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
         <button type="button" aria-pressed="true" aria-controls="day">24-hour</button>
+        <button type="button" aria-pressed="false" aria-controls="disk">Disk fix</button>
         <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
-        <button type="button" aria-pressed="false" aria-controls="scale">Autoscale</button>
         <button type="button" aria-pressed="false" aria-controls="revert">Rollback</button>
       </div>
       <div id="decision" aria-live="polite" aria-atomic="true">
@@ -131,8 +131,19 @@
             <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
           </div>
           <div class="lab-detail-col">
-            <p><strong>Stayed within the lab checks (58.4% lower incl. cluster management: $8.94 → $3.72).</strong> About 112,800 synthetic orders per setup. The flexible arm ran on 1 node and 2 pods all day (did not need to autoscale). Worst rush p95: 12.25 vs 14.02 ms (350 ms lab limit).</p>
+            <p><strong>Stayed within the lab checks (58.4% lower incl. cluster management: $8.94 → $3.72).</strong> About 112,800 synthetic orders per setup. The fixed setup kept 3 nodes and 6 pods running; the flexible one needed only 1 node and 2 pods all day. Worst rush p95: 12.25 vs 14.02 ms (350 ms lab limit).</p>
             <a href="lab.html#layer2">Scope and billing notes →</a>
+          </div>
+        </div>
+        <div id="disk" class="lab-cols" hidden>
+          <div class="lab-main">
+            <h3>15% became 60% <span>lower boot-disk cost after fixing the defaults, before credits</span></h3>
+            <div class="meter">Default<i style="--fill:15%"></i><b>15%</b></div>
+            <div class="meter">Fixed<i style="--fill:60%"></i><b>60%</b></div>
+          </div>
+          <div class="lab-detail-col">
+            <p><strong>The recommendation was right. The default was not.</strong> We moved to a smaller, newer disk type three ways and read Google’s billing export. The default settings added performance fees that ate three quarters of the saving.</p>
+            <a href="lab.html#hyperdisk-default">Scope and billing notes →</a>
           </div>
         </div>
         <div id="resize" class="lab-cols" hidden>
@@ -144,17 +155,6 @@
           <div class="lab-detail-col">
             <p><strong>Passed the lab checks.</strong> Both sizes stored all 67,840 orders. Worst p95 latency improved from 62.6 to 59.0 ms.</p>
             <a href="lab.html#resize-result">Scope and billing notes →</a>
-          </div>
-        </div>
-        <div id="scale" class="lab-cols" hidden>
-          <div class="lab-main">
-            <h3>2.7% lower <span>estimated pod compute in a five-minute test</span></h3>
-            <div class="meter">Fixed<i style="--fill:100%"></i><b>100%</b></div>
-            <div class="meter">Autoscale<i style="--fill:97.3%"></i><b>97.3%</b></div>
-          </div>
-          <div class="lab-detail-col">
-            <p><strong>Keep the fixed setup for now.</strong> Both verified 4,170 orders. Test a longer quiet period before investing in automation.</p>
-            <a href="lab.html#autoscale-result">Scope of this screening →</a>
           </div>
         </div>
         <div id="revert" class="lab-cols" hidden>
@@ -198,7 +198,7 @@
     <div class="snap-head" id="fits">
       <div>
         <p class="eyebrow">Why not just use FinOps Hub or CAST AI?</p>
-        <h2 id="fits-title">Built to verify them — not replace them.</h2>
+        <h2 id="fits-title">Built to verify them, not replace them.</h2>
       </div>
       <p class="small">FinOps Hub finds ideas free. CAST AI auto-resizes. CloudZero tracks spend. Verispan adds the independent safety, default-trap, and invoice check before you commit.</p>
     </div>
@@ -208,7 +208,7 @@
         <thead><tr><th scope="col">Buyer question</th><th scope="col">Verispan</th><th scope="col">Google FinOps Hub</th><th scope="col">CAST AI</th><th scope="col">CloudZero</th></tr></thead>
         <tbody>
           <tr><th scope="row">Audits recommendations before you act (vs. raw estimates)</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>No</td><td>No</td><td>No</td></tr>
-          <tr><th scope="row">Checks peak latency &amp; lost/duplicate orders before approval</th><td class="vs-yes">Yes* <span class="stg">in pilot</span></td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Checks peak latency &amp; lost/duplicate orders before approval</th><td class="vs-yes">Yes* <span class="stg">lab-tested</span></td><td>No</td><td>No</td><td>No</td></tr>
           <tr><th scope="row">Human-only approval + rollback rule (never auto-modifies prod)</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>Partial</td><td>Auto-resizes</td><td>Recommends</td></tr>
           <tr><th scope="row">Start free with zero agent &amp; zero cloud credentials</th><td class="vs-yes">Yes</td><td>Billing role</td><td>Agent + key</td><td>Connection</td></tr>
         </tbody>
@@ -220,28 +220,28 @@
 
 <section class="block" id="trust" aria-labelledby="trust-title">
   <div class="wrap">
-    <p class="eyebrow">Trust &amp; 14-day pilot</p>
-    <h2 id="trust-title">Zero prod risk. Honest about our limits.</h2>
+    <p class="eyebrow">Trust &amp; free 14-day review</p>
+    <h2 id="trust-title">Nothing changes in production without you.</h2>
     <div class="trust-strip">
-      <div><strong>No agent</strong><span>Zero DaemonSets, sidecars, or webhooks.</span></div>
+      <div><strong>No agent</strong><span>Nothing to install in your cluster.</span></div>
       <div><strong>No write IAM</strong><span>Your team runs 1 read-only command locally.</span></div>
-      <div><strong>No raw PII</strong><span>Browser tool blocks network (<code>connect-src 'none'</code>); helper uses CSPRNG aliases.</span></div>
+      <div><strong>No raw PII</strong><span>The browser check cannot send your data anywhere. The export script swaps names for random codes.</span></div>
     </div>
     <div class="commit-note"><span class="pill amber">Early stage · honest</span><p>Verispan runs as a prototype with lab and fictional data. We have <strong>no paying customers</strong>, <strong>no production deployments</strong>, and <strong>no SOC 2 yet</strong>.</p><a href="security.html">1-page Security Sheet →</a></div>
     <div class="pilot pilot-inline" id="pilot">
       <div class="grid" id="partners">
         <div>
           <p class="eyebrow">Free for first 3 design partners</p>
-          <h3>What a 14-day pilot actually takes.</h3>
-          <p><strong>Your effort:</strong> 20 minutes to run 1 read-only command + 30-minute review call. <strong>Delivered in 48 hours:</strong> Gap + Risk brief, human-review-only YAML/<code>gcloud</code> diffs, and BigQuery verification SQL.</p>
-          <p class="small">One GKE workload or cluster, in exchange for 1 honest feedback call and an optional anonymized stat.</p>
+          <h3>Start with a free 14-day review.</h3>
+          <p><strong>From you:</strong> 20 minutes to run one read-only command, then a 30-minute call. <strong>From us, within 48 hours of your export:</strong> a one-page brief on which savings hold up, suggested fixes for your team to review, and the query that checks the result on your bill.</p>
+          <p class="small">One GKE workload or cluster, in exchange for one honest feedback call and an optional anonymized number. Testing a change afterwards is a separate supervised pilot, with scope and price agreed before any work.</p>
           <div class="ctas"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation <span aria-hidden="true">→</span></a><a class="btn ghost" href="pilot-scope.html">Read full pilot scope</a></div>
         </div>
         <div class="review-summary">
           <h3>Inspect every line first</h3>
-          <p>Read our stdlib-only intake helper before running it: strict CSV column allowlist, random aliases, zero cloud writes. <a href="tools/collect_redacted_summary.py">Read collect_redacted_summary.py →</a></p>
+          <p>Read the export script before you run it. It keeps only the columns it needs, replaces names with random codes and changes nothing in your cloud. <a href="tools/collect_redacted_summary.py">Read the script →</a></p>
           <h3>Try it right now (no call needed)</h3>
-          <p>Paste a redacted GKE JSON snippet in your browser and flag the top 6 billing traps in 60 seconds. <a href="assessment.html">Open free GKE check →</a></p>
+          <p>See a sample result in one click, or paste your own GKE export. It stays in your browser. <a href="assessment.html">Open free GKE check →</a></p>
           <p class="small ask-line">Security review: <a href="security.html">security.html</a> · Email: <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
         </div>
       </div>
@@ -300,11 +300,12 @@
       <p class="small">Still unsure? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>
     </div>
     <div class="faq">
-      <details><summary>Do we need to install an agent or share cloud credentials?</summary><p>No. Start in your browser with zero uploads, or run our public stdlib-only script locally to export redacted aggregates and config JSON. Zero write IAM, zero agents.</p></details>
-      <details><summary>How does Verispan fit with FinOps Hub or CAST AI?</summary><p>We don’t replace them. Bring a Google Cloud recommendation you’re unsure about — we audit projected vs. adjusted vs. unverified estimates, flag hidden GKE defaults, and attach review-only fix snippets. Nothing changes in prod without your team’s approval.</p></details>
+      <details><summary>Do we need to install an agent or share cloud credentials?</summary><p>No. Start in your browser with nothing uploaded, or run our public script on your own machine to export redacted totals and settings. No write access and no agent.</p></details>
+      <details><summary>How does Verispan fit with FinOps Hub or CAST AI?</summary><p>We don’t replace them. Bring a Google Cloud recommendation you’re unsure about. We show what it promises, what should reach the bill and what still needs proof, then suggest fixes for your team to review. Nothing changes in prod without your team’s approval.</p></details>
       <details><summary>Does it work on complex multi-service apps (not just checkout)?</summary><p>Yes for config/SKU audits: our offline checks cover node pools, Hyperdisk defaults, PDBs/autoscalers, DNS <code>ndots:5</code>, NAT egress, Load Balancers, and Cloud Logging across any GKE microservice, API, or worker. Per-order unit economics is optional Step 2.</p></details>
-      <details><summary>What does a pilot cost?</summary><p>Free for the first 3 design partners on one GKE workload or cluster (in exchange for 1 honest feedback call and an optional anonymized benchmark stat). Ongoing pricing has not been set.</p></details>
-      <details><summary>What about AWS, Azure, or SOC 2?</summary><p>Not yet. Through EMBA completion we focus exclusively on Google Cloud and GKE. We have no SOC 2/ISO attestations and no hosted multi-tenant SaaS today — see the <a href="security.html">1-page Security &amp; Zero-Trust Review Sheet</a>.</p></details>
+      <details><summary>What does it cost?</summary><p>The 14-day review is free for the first 3 design partners, for one GKE workload or cluster. If you then want to test a change, we agree the scope and price of a supervised pilot before any work starts. Ongoing pricing has not been set.</p></details>
+      <details><summary>Is this a fit for us?</summary><p>Yes, if you run GKE in production, pay enough for it that a few percent matters, and have a recommendation nobody has dared to act on. Not yet, if you are mainly on AWS or Azure, or want a tool that changes production by itself.</p></details>
+      <details><summary>What about AWS, Azure, or SOC 2?</summary><p>Not yet. Through EMBA completion we focus exclusively on Google Cloud and GKE. We have no SOC 2/ISO attestations and no hosted multi-tenant SaaS today — see the <a href="security.html">one-page security sheet</a>.</p></details>
     </div>
   </div>
 </section>

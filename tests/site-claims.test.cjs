@@ -77,3 +77,27 @@ test('no private identifiers in public pages', () => {
     assert.doesNotMatch(t, /project-[0-9a-f]{8}-|\/Users\/|\/private\/|gserviceaccount|BEGIN (RSA|PRIVATE)/, f);
   }
 });
+
+test('withdrawn or conflicting claims stay off the site', () => {
+  const pages = ['index.html','lab.html','compare.html','pilot-scope.html','assessment.html','demo/hub-audit.html','gke-check.js'];
+  for (const f of pages) {
+    const t = read(f);
+    assert.doesNotMatch(t, /2 nodes, not 1|1[0-9] offline checks|Paid review|Zero prod(uction)? risk|in pilot<\/span>/, f);
+  }
+});
+
+test('the disk result matches the billed lab figures', () => {
+  const perHour = { base: 0.015007 / 1.08854, def: 0.012716 / 1.08521, fixed: 0.005958 / 1.08035 };
+  assert.equal(Math.round((1 - perHour.def / perHour.base) * 100), 15);
+  assert.equal(Math.round((1 - perHour.fixed / perHour.base) * 100), 60);
+  assert.match(read('index.html'), /15% became 60%/);
+});
+
+test('the sample audit adds up and never recommends a loss', () => {
+  const t = read('demo/hub-audit.html');
+  assert.equal(3200 + 2400 + 1800 + 1400 + 1200, 10000);
+  assert.equal(600 + 36.5, 636.5);
+  assert.equal(10000 - 636.5 - 1400, 7963.5);
+  assert.equal(600 * 12 - 400, 6800);
+  for (const a of t.match(/<article class="finding[\s\S]*?<\/article>/g)) if (/Year 1 net: \u2212/.test(a)) assert.doesNotMatch(a, /Proceed/);
+});

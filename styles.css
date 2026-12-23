@@ -29,7 +29,7 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.92);ba
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .brand svg{flex:none}
-nav.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav.top ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
 nav.top a{text-decoration:none;color:var(--ink-2);font-size:.95rem;font-weight:550}
 nav.top a:hover{color:var(--teal)}
 @media (max-width:640px){nav.top ul{gap:14px} nav.top li.hide-sm{display:none}}

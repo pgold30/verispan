@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
 <meta name="robots" content="noindex" />
-<title>Verispan FinOps Hub Audit — Gap &amp; Risk Brief</title>
+<meta name="description" content="A fictional FinOps Hub export with $10,000 a month of projected savings, checked line by line: what would leave the bill, what would not, and what still needs proof." />
+<meta property="og:site_name" content="Verispan" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="$10,000 projected. Only $636.50 holds up. | Verispan" />
+<meta property="og:description" content="Five fictional cloud recommendations, checked line by line." />
+<meta property="og:url" content="https://pgold30.github.io/verispan/demo/hub-audit.html" />
+<meta property="og:image" content="https://pgold30.github.io/verispan/social/card-demo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<title>Sample FinOps Hub audit: $10,000 projected, $636.50 holds up | Verispan</title>
 <style>
   :root{--paper:#faf7f1;--card:#fffdf9;--ink:#14202b;--ink2:#3b4954;--muted:#5f6b74;--line:#e3dccf;--teal:#0f6f6a;--teal-soft:#e3f1ef;--amber:#8a5200;--amber-soft:#fbefdc;--slate:#64748b}
   *{box-sizing:border-box}
@@ -63,13 +72,18 @@
   .patch pre{margin:0;background:#14202b;color:#edf4f5;padding:10px 12px;border-radius:8px;overflow-x:auto;font:11.5px/1.45 ui-monospace,SFMono-Regular,monospace}
   .muted{color:var(--muted);font-size:12px}
   footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:5}
+  .recover a{color:var(--teal);font-weight:650}
+  header h1{margin-bottom:6px}
+  .recover{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);border:1px solid #b4dad6;font-size:14px}
   @media print{body{padding:0;background:white;font-size:11px}.sitenav,.cta-box{display:none!important}.big-card.primary{background:#fff;color:var(--ink);border:2px solid var(--ink)}.big-card.primary .lbl,.big-card.primary .sub{color:var(--ink2)}}
   @media(max-width:700px){.trio,.cfg-grid{grid-template-columns:minmax(0,1fr)}.f-amt{text-align:left}.cta-box{padding:18px}.sitenav-links a:not(.sitenav-cta){display:none}.sitenav{flex-wrap:nowrap;padding-bottom:10px;margin-bottom:16px}}
 </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="sitenav" aria-label="Main">
-    <a class="sitenav-brand" href="../index.html">Verispan</a>
+    <a class="sitenav-brand" href="../index.html"><img src="../logo.svg" width="26" height="26" alt="" /> Verispan</a>
     <div class="sitenav-links">
       <a href="hub-audit.html" aria-current="page">Audit sample</a>
       <a href="../assessment.html">Try it free</a>
@@ -78,60 +92,63 @@
       <a class="sitenav-cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Discuss a pilot</a>
     </div>
   </nav>
+  <main id="main">
   <header>
     <div>
-      <h1>FinOps Hub Audit — Gap &amp; Risk Brief</h1>
-      <div class="meta">Google Cloud recommends. Verispan verifies. · Bring Google&rsquo;s recommendations — we audit them offline.</div>
+      <h1>$10,000 projected. Only $636.50 holds up.</h1>
+      <div class="meta">FinOps Hub audit · Five recommendations, checked line by line</div>
     </div>
-    <div class="meta">Generated: 2026-12-20 17:50:47Z<br/>Pricing: <code>commercial_rates_excluding_trial_and_promotional_credits</code></div>
+    <div class="meta">20 December 2026<br/>Commercial rates, before trial and promotional credits</div>
   </header>
-  <div class="banner warn">SYNTHETIC / SAMPLE FINOPS HUB EXPORT — NOT CUSTOMER BILLING EVIDENCE OR REALIZED SAVINGS.</div>
+  <div class="banner warn">Fictional sample export. Not a customer bill and not realized savings.</div>
   <section class="trio">
     <div class="big-card">
-      <div class="lbl">(a) Google / Vendor Projected</div>
+      <div class="lbl">Projected</div>
       <div class="val">$10,000.00<span style="font-size:15px">/mo</span></div>
-      <div class="sub">Raw FinOps Hub / Recommender total (5 items)</div>
+      <div class="sub">What the five recommendations add up to</div>
     </div>
     <div class="big-card primary">
-      <div class="lbl">(b) Verispan-Adjusted Est.</div>
+      <div class="lbl">Should leave the bill</div>
       <div class="val">$636.50<span style="font-size:15px">/mo</span></div>
-      <div class="sub">After GKE defaults &amp; pinned pools · Y1 net after effort: <b>$6,738.00</b></div>
+      <div class="sub">Worth doing now: <b>$600.00/mo</b>, or $6,800.00 in year one after the work</div>
     </div>
     <div class="big-card warn">
-      <div class="lbl">(c) Still Unverified / Held</div>
+      <div class="lbl">Needs proof first</div>
       <div class="val">$1,400.00<span style="font-size:15px">/mo</span></div>
-      <div class="sub">Missing telemetry or credits · Gap removed: <b>$7,963.50/mo</b></div>
+      <div class="sub">Service checks are missing. The other <b>$7,963.50/mo</b> would not leave the bill as recommended</div>
     </div>
   </section>
 
   <section class="bar-panel" aria-label="Vendor projected vs Verispan adjusted comparison">
     <svg viewBox="0 0 800 98" width="100%" role="img" aria-label="Comparison bars for vendor projected, Verispan adjusted, and still unverified monthly amounts">
-      <text x="0" y="18" font-size="12" fill="#3b4954" font-weight="600">Google / Vendor Projected</text>
+      <text x="0" y="18" font-size="12" fill="#3b4954" font-weight="600">Projected</text>
       <rect x="200" y="6" width="520" height="16" rx="8" fill="#efe9dd"/>
       <rect x="200" y="6" width="520.0" height="16" rx="8" fill="#64748b"/>
       <text x="795" y="18" font-size="12" fill="#14202b" text-anchor="end" font-weight="700">$10,000.00</text>
 
-      <text x="0" y="52" font-size="12" fill="#0f6f6a" font-weight="700">Verispan-Adjusted Est.</text>
+      <text x="0" y="52" font-size="12" fill="#0f6f6a" font-weight="700">Should leave the bill</text>
       <rect x="200" y="40" width="520" height="16" rx="8" fill="#efe9dd"/>
       <rect x="200" y="40" width="33.3" height="16" rx="8" fill="#0f6f6a"/>
       <text x="795" y="52" font-size="12" fill="#0f6f6a" text-anchor="end" font-weight="700">$636.50</text>
 
-      <text x="0" y="86" font-size="12" fill="#8a5200" font-weight="600">Still Unverified / Held</text>
+      <text x="0" y="86" font-size="12" fill="#8a5200" font-weight="600">Needs proof first</text>
       <rect x="200" y="74" width="520" height="16" rx="8" fill="#efe9dd"/>
       <rect x="200" y="74" width="72.8" height="16" rx="8" fill="#d97706"/>
       <text x="795" y="86" font-size="12" fill="#8a5200" text-anchor="end" font-weight="700">$1,400.00</text>
     </svg>
   </section>
 
-  <h2>Recommendation-by-Recommendation Audit (5)</h2>
-  <article class="finding is-guard"><div class="f-head"><div><span class="rule">VP-RULE-003 · RIGHTSIZE_POD</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$3,200.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Impl: $1,200.00 · Y1 net: $0.00</span></div></div><h3>Reduce CPU requests on checkout-api pods by 40%</h3><p class="scope">Workload: <b>checkout-api</b> · Owner: Payments Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Node pool minimum is pinned: pod rightsizing releases capacity, not BigQuery node-hours ($0 cash).</li></ul></div><div><strong>Missing evidence</strong><p class=muted>None flagged beyond standard SKU verification.</p></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">VP-RULE-002 · DISK_RESIZE_HYPERDISK</span> <span class="badge act">Proceed with safeguards</span></div><div class="f-amt"><strong>$2,400.00 → $600.00/mo</strong><span>Unverified: $0.00/mo · Impl: $400.00 · Y1 net: $6,800.00</span></div></div><h3>Move 100 GiB pd-balanced boot disks to 50 GiB hyperdisk-balanced</h3><p class="scope">Workload: <b>payments-node-pool</b> · Owner: Core Infra</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Unpinned Hyperdisk Balanced defaults (IOPS/throughput) erase ~75% of expected disk savings until pinned to 3,000 IOPS / 140 MB/s.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Explicit --boot-disk-provisioned-iops=3000 --boot-disk-provisioned-throughput=140 flags</li><li>Settled BigQuery billing export matching workload scope &amp; comparison window</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>GKE Hyperdisk Balanced free-tier pinning (Terraform / gcloud — review before applying)</strong><span>Human review required · Never auto-applied</span></div><pre><code># Pin free included baseline (3,000 IOPS / 140 MB/s) so hidden SKU charges stay $0
+  <p class="recover"><strong>Up to $1,800.00/mo could come back.</strong> The disk change below loses 75% of its saving to default performance fees. Set the performance first and, if that is enough for the workload, the saving can return. In our lab the fix took a boot-disk saving from 15% to 60% on the bill. <a href="../lab.html#hyperdisk-default">See the lab result</a></p>
+
+  <h2>The five recommendations</h2>
+  <article class="finding is-guard"><div class="f-head"><div><span class="rule">VP-RULE-003 · RIGHTSIZE_POD</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$3,200.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Work: $1,200.00 · Year 1 net: $0.00</span></div></div><h3>Reduce CPU requests on checkout-api pods by 40%</h3><p class="scope">Workload: <b>checkout-api</b> · Owner: Payments Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>The node pool cannot shrink. Smaller pods free up room, but the same machines stay on the bill.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">VP-RULE-002 · DISK_RESIZE_HYPERDISK</span> <span class="badge act">Proceed with safeguards</span></div><div class="f-amt"><strong>$2,400.00 → $600.00/mo</strong><span>Unverified: $0.00/mo · Work: $400.00 · Year 1 net: $6,800.00</span></div></div><h3>Move 100 GiB pd-balanced boot disks to 50 GiB hyperdisk-balanced</h3><p class="scope">Workload: <b>payments-node-pool</b> · Owner: Core Infra</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Default IOPS and throughput add fees that erase about 75% of the saving. Pin them to the included 3,000 IOPS and 140 MB/s, if the workload can live with that.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Explicit --boot-disk-provisioned-iops=3000 --boot-disk-provisioned-throughput=140 flags</li><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>GKE Hyperdisk Balanced free-tier pinning (Terraform / gcloud — review before applying)</strong><span>Human review required · Never auto-applied</span></div><pre><code># Pin free included baseline (3,000 IOPS / 140 MB/s) so hidden SKU charges stay $0
 gcloud container node-pools create &lt;POOL_NAME&gt; \
   --cluster=&lt;CLUSTER&gt; --region=&lt;REGION&gt; \
   --disk-type=hyperdisk-balanced --disk-size=50 \
   --boot-disk-provisioned-iops=3000 \
   --boot-disk-provisioned-throughput=140
 
-# BigQuery check: confirm Hyperdisk IOPS &amp; Throughput SKUs settle at $0.00</code></pre></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-NAT-SCOPE-013 · CLOUD_NAT_OPTIMIZE</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$1,800.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Impl: $600.00 · Y1 net: $0.00</span></div></div><h3>Remove Cloud NAT egress charges for same-region GCS dataset reads</h3><p class="scope">Workload: <b>ml-gcs-loader</b> · Owner: Data Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Same-region GCS via Cloud NAT bills $0.00 NAT Data Processing in live lab — block false $0.045/GiB claim.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>None flagged beyond standard SKU verification.</p></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">HUB-AUDIT-GENERIC · RIGHTSIZE_WORKLOAD</span> <span class="badge guard">Insufficient evidence</span></div><div class="f-amt"><strong>$1,400.00 → $0.00/mo</strong><span>Unverified: $1,400.00/mo · Impl: $300.00 · Y1 net: $0.00</span></div></div><h3>Downsize search-indexer replicas during off-peak hours</h3><p class="scope">Workload: <b>search-indexer</b> · Owner: Search Team</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Missing rush-latency / order-integrity telemetry — held as Unverified until measurement is restored.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Peak rush p95 latency and missing/duplicate order counts</li></ul></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">PREVENT-LB-SPRAWL-012 · LB_CONSOLIDATION</span> <span class="badge act">Proceed with safeguards</span></div><div class="f-amt"><strong>$1,200.00 → $36.50/mo</strong><span>Unverified: $0.00/mo · Impl: $500.00 · Y1 net: $-62.00</span></div></div><h3>Consolidate 10 regional Internal Load Balancers behind shared Gateway</h3><p class="scope">Workload: <b>internal-lb-fleet</b> · Owner: Network SRE</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>10 rules -&gt; only rules #6+ (5 rules x $7.30/mo = $36.50) leave the bill.</li><li>One-time implementation cost ($500.00) exceeds Year-1 benefit ($438.00) — negative Year-1 return.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Settled BigQuery billing export matching workload scope &amp; comparison window</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Shared Gateway API route check (only saves $7.30/mo per rule #6+ in same scope)</strong><span>Human review required · Never auto-applied</span></div><pre><code>apiVersion: gateway.networking.k8s.io/v1
+# BigQuery check: confirm Hyperdisk IOPS &amp; Throughput SKUs settle at $0.00</code></pre></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-NAT-SCOPE-013 · CLOUD_NAT_OPTIMIZE</span> <span class="badge guard">Keep the current configuration</span></div><div class="f-amt"><strong>$1,800.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Work: $600.00 · Year 1 net: $0.00</span></div></div><h3>Remove Cloud NAT egress charges for same-region GCS dataset reads</h3><p class="scope">Workload: <b>ml-gcs-loader</b> · Owner: Data Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>In our lab, same-region storage traffic through Cloud NAT billed $0.00 for data processing. There is no $0.045/GiB charge to remove.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">HUB-AUDIT-GENERIC · RIGHTSIZE_WORKLOAD</span> <span class="badge guard">Insufficient evidence</span></div><div class="f-amt"><strong>$1,400.00 → $0.00/mo</strong><span>Unverified: $1,400.00/mo · Work: $300.00 · Year 1 net: $0.00</span></div></div><h3>Downsize search-indexer replicas during off-peak hours</h3><p class="scope">Workload: <b>search-indexer</b> · Owner: Search Team</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>No record of rush-hour speed or lost orders, so nobody can say this is safe yet.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Peak rush p95 latency and missing/duplicate order counts</li></ul></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-LB-SPRAWL-012 · LB_CONSOLIDATION</span> <span class="badge guard">Not worth it yet</span></div><div class="f-amt"><strong>$1,200.00 → $36.50/mo</strong><span>Unverified: $0.00/mo · Work: $500.00 · Year 1 net: −$62.00</span></div></div><h3>Consolidate 10 regional Internal Load Balancers behind shared Gateway</h3><p class="scope">Workload: <b>internal-lb-fleet</b> · Owner: Network SRE</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>The first five rules share one flat fee. Only the other five would leave the bill: 5 × $7.30 = $36.50/mo.</li><li>The work costs $500.00 and returns $438.00 in year one. That is a $62.00 loss.</li></ul></div><div><strong>Missing evidence</strong><ul><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Shared Gateway API route check (only saves $7.30/mo per rule #6+ in same scope)</strong><span>Human review required · Never auto-applied</span></div><pre><code>apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: &lt;ROUTE_NAME&gt;
@@ -142,17 +159,18 @@ spec:
 
   <section class="cta-box" aria-label="Run this check on your export">
     <div>
-      <h2>Want this exact audit on one redacted export?</h2>
-      <p>Zero agents, zero credentials, 15 minutes. Bring one Google Cloud recommendation you’re unsure about.</p>
+      <h2>Want this for your own recommendations?</h2>
+      <p>Bring one you’re unsure about. Fifteen minutes, no agent, no credentials.</p>
     </div>
     <div class="cta-actions">
       <a class="cta-btn light" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener">Book a 15-minute conversation →</a>
-      <a class="cta-btn ghost" href="../assessment.html">Assess your CSV</a>
+      <a class="cta-btn ghost" href="../assessment.html">Try the free check</a>
     </div>
   </section>
+  </main>
   <footer>
-    <strong>Source provenance:</strong> Synthetic redacted Google Cloud FinOps Hub export (Northstar demo — not customer data) ·
-    Offline read-only analysis; zero cloud access, zero automatic PRs or cluster writes.
+    <strong>Source provenance:</strong> A made-up FinOps Hub export from the Northstar demo, not customer data.
+    The check runs offline, reads only the export and changes nothing.
   </footer>
 </body>
 </html>

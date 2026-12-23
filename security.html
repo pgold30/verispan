@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://pgold30.github.io/verispan/security.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=75">
+<link rel="stylesheet" href="styles.css?v=76">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
         <tr><td>1</td><td><strong>Do we install an agent or DaemonSet?</strong></td><td><strong>No.</strong> Zero cluster agents, sidecars, DaemonSets, or MutatingWebhooks. Early pilots run 100% offline on customer-generated, redacted exports.</td></tr>
         <tr><td>2</td><td><strong>Do you get IAM access or cloud credentials?</strong></td><td><strong>No.</strong> Never share service account keys, OAuth tokens, or cloud console logins. Your engineer runs read-only commands inside your own environment.</td></tr>
         <tr><td>3</td><td><strong>Can Verispan modify production or auto-open PRs?</strong></td><td><strong>No.</strong> Read-only analysis only. Every YAML/<code>gcloud</code> remediation snippet is labeled <em>human review required — never auto-applied</em>, with a rollback trigger attached.</td></tr>
-        <tr><td>4</td><td><strong>What happens to our CSV on the website?</strong></td><td><strong>Nothing leaves your browser.</strong> <code>assessment.html</code> enforces a strict Content Security Policy (<code>connect-src 'none'</code>) — the browser physically blocks outbound network calls.</td></tr>
+        <tr><td>4</td><td><strong>What happens to our CSV on the website?</strong></td><td><strong>Nothing leaves your browser.</strong> <code>assessment.html</code> enforces a strict Content Security Policy (<code>connect-src 'none'</code>) — so the browser refuses to send data from the page.</td></tr>
         <tr><td>5</td><td><strong>Can we inspect the collection script before running it?</strong></td><td><strong>Yes.</strong> Every line of our stdlib-only helper is public: <a href="tools/collect_redacted_summary.py">tools/collect_redacted_summary.py</a> (~300 lines, zero pip installs, zero write APIs).</td></tr>
         <tr><td>6</td><td><strong>How are emails, IPs, and PII kept out?</strong></td><td>Two layers: (a) <strong>strict column allowlist</strong> in <code>--csv</code> mode drops all unexpected columns (<code>email</code>, <code>user_id</code>, <code>order_id</code>, <code>labels</code>, <code>ip</code>); (b) <strong>fail-closed regex gate</strong> blocks emails, IPv4, IPv6, billing account IDs, <code>projects/...</code> URIs, and key/JWT prefixes before writing — without echoing the matched value.</td></tr>
         <tr><td>7</td><td><strong>How are workload and team names anonymized?</strong></td><td>Per-run CSPRNG <strong>random aliases</strong> (e.g. <code>wl-b36c28</code>, <code>team-06b981</code>) — <em>not</em> deterministic unsalted SHA-256 hashes (which count as pseudonymization under GDPR). Optional <code>--save-map-local</code> stays inside your own VPC.</td></tr>
