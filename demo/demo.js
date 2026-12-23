@@ -123,13 +123,13 @@
       title: "Proposed 100-node GKE pool: 100 GiB pd-balanced boot disk",
       scope: "northstar-commerce-demo · terraform/catalog-pool",
       owner: "platform-core (declared)",
-      verdict: "Proceed with safeguards before provisioning: 50 GiB hyperdisk-balanced yields 21.5 GiB allocatable ephemeral + 3,000 free baseline IOPS.",
+      verdict: "Proceed with safeguards before provisioning: 50 GiB hyperdisk-balanced yields 21.5 GiB allocatable ephemeral + the included disk performance.",
       worth: "Avoided future spend ~$644/mo ($6,824 Year-1 net modeled; NOT verified cash savings).",
       safe: "⏸ Safeguard required: verify 7-day peak ephemeral storage < 15.0 GiB and confirm N2/E2/C3 compatibility.",
       bill: "Pre-provisioning estimate only — no bill yet because nodes are not created.",
       bars: [
         { label: "100 GiB pd-balanced", pct: 100, valueText: "$1,000/mo boot disks", warn: true },
-        { label: "50 GiB hyperdisk-balanced", pct: 35.6, valueText: "$356/mo (3,000 IOPS)", warn: false }
+        { label: "50 GiB hyperdisk-balanced", pct: 35.6, valueText: "$356/mo (included performance)", warn: false }
       ],
       gates: [
         { name: "Prevent Rule", value: "VP-RULE-002" },

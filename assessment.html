@@ -22,9 +22,9 @@
 <meta name="twitter:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=76">
-<link rel="stylesheet" href="assessment.css?v=9">
+<link rel="stylesheet" href="assessment.css?v=10">
 <script defer src="assessment.js?v=4"></script>
-<script defer src="gke-check.js?v=3"></script>
+<script defer src="gke-check.js?v=4"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -70,7 +70,7 @@ print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_
   <p id="gke-error" class="gke-error" role="alert" hidden></p>
   <div id="gke-results" tabindex="-1" hidden></div>
   <div id="gke-next" class="gke-next" hidden>
-    <div><h2>Which of these would change your bill?</h2><p>A flag shows where to look, not a dollar amount. Bring one to a free 15-minute call. The full review is free for the first 3 design partners.</p></div>
+    <div><h2 id="gke-next-title">Want the fix for one of these?</h2><p>This check shows where to look, not a dollar amount. Bring one finding to a free 15-minute call. The full review includes suggested fixes and is free for the first 3 design partners.</p></div>
     <div class="book"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Book a 15-minute call →</a><a href="demo/hub-audit.html">See a sample audit</a></div>
   </div>
 </section>
