@@ -16,27 +16,27 @@
 <link rel="icon" href="../logo.svg" type="image/svg+xml" />
 <title>Sample FinOps Hub audit: $10,000 projected, $600 worth doing | Verispan</title>
 <style>
-  :root{--paper:#faf7f1;--card:#fffdf9;--ink:#14202b;--ink2:#3b4954;--muted:#5f6b74;--line:#e3dccf;--teal:#0f6f6a;--teal-soft:#e3f1ef;--amber:#8a5200;--amber-soft:#fbefdc;--slate:#64748b}
+  :root{--paper:#f1f4f8;--card:#fff;--ink:#0d1117;--ink2:#334155;--muted:#475569;--line:#cbd5e1;--teal:#0d6e6e;--teal-soft:#e6f6f4;--amber:#92400e;--amber-soft:#fef3c7;--slate:#64748b}
   *{box-sizing:border-box}
   body{margin:0 auto;max-width:980px;padding:28px 24px 48px;background:var(--paper);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif}
   header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  h1{margin:0;font:700 28px/1.15 "Iowan Old Style",Georgia,serif}
-  h2{margin:24px 0 10px;font:700 18px/1.25 "Iowan Old Style",Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h1{margin:0;font:700 28px/1.15 -apple-system,"Segoe UI",Roboto,sans-serif}
+  h2{margin:24px 0 10px;font:700 18px/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line);padding-bottom:6px}
   h3{margin:6px 0 4px;font-size:15px}
   .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
   .meta code{overflow-wrap:anywhere;word-break:break-word;font-size:11px}
-  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 12px;margin:0 0 20px;border-bottom:1px solid var(--line);font-size:13.5px}
-  .sitenav-brand{display:inline-flex;align-items:center;gap:8px;font-weight:750;color:var(--ink)!important;font-size:15px}
-  .sitenav a{color:var(--ink2);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-  .sitenav a:hover,.sitenav a[aria-current="page"]{color:var(--teal)}
+  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 16px;margin:0 0 20px;background:#0d1117;border-radius:12px;font-size:13.5px}
+  .sitenav-brand{display:inline-flex;align-items:center;gap:8px;font-weight:750;color:#fff!important;font-size:15px}
+  .sitenav a{color:rgba(255,255,255,.84);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .sitenav a:hover,.sitenav a[aria-current="page"]{color:#fff}
   .sitenav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .sitenav-cta{background:var(--ink);color:#fff!important;padding:0 16px;border-radius:999px;font-size:13px;font-weight:650}
-  .sitenav-cta:hover{background:var(--teal)}
+  .sitenav-cta{background:#fff;color:#0d1117!important;padding:0 16px;border-radius:8px;font-size:13px;font-weight:650}
+  .sitenav-cta:hover{background:#5eead4}
   .cta-box{margin-top:26px;background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .cta-box h2{margin:0 0 4px;border:0;padding:0;color:#fff;font-size:20px}
   .cta-box p{margin:0;color:#d5e2e6;font-size:13.5px;max-width:46ch}
   .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .cta-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:650;font-size:13.5px;text-decoration:none;white-space:nowrap}
+  .cta-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:650;font-size:13.5px;text-decoration:none;white-space:nowrap}
   .cta-btn.light{background:#fff;color:var(--ink)}
   .cta-btn.ghost{border:1.5px solid #fff;color:#fff}
   .banner{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:18px;border:1px solid var(--line)}
@@ -47,13 +47,11 @@
   .big-card.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
   .big-card.primary .lbl{color:#91f4d3}
   .big-card.primary .sub{color:#d5e2e6}
-  .big-card.warn{border-top:4px solid var(--amber)}
   .big-card .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--muted)}
-  .big-card .val{font:700 30px/1.15 "Iowan Old Style",Georgia,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+  .big-card .val{font:700 30px/1.15 -apple-system,"Segoe UI",Roboto,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
   .big-card .sub{font-size:12px;color:var(--ink2);margin-top:4px}
   .bar-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
-  .finding{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px 16px;margin-bottom:12px;break-inside:avoid;min-width:0;overflow-wrap:anywhere}
-  .finding.is-guard{border-left-color:var(--amber)}
+  .finding{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;break-inside:avoid;min-width:0;overflow-wrap:anywhere}
   .f-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
   .rule{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11.5px;color:var(--ink2)}
   .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;margin-left:6px}
@@ -69,7 +67,7 @@
   .patch{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
   .patch-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-bottom:4px}
   .patch-hdr span{color:var(--amber);font-weight:700}
-  .patch pre{margin:0;background:#14202b;color:#edf4f5;padding:10px 12px;border-radius:8px;overflow-x:auto;font:11.5px/1.45 ui-monospace,SFMono-Regular,monospace}
+  .patch pre{margin:0;background:#0d1117;color:#edf4f5;padding:10px 12px;border-radius:8px;overflow-x:auto;font:11.5px/1.45 ui-monospace,SFMono-Regular,monospace}
   .muted{color:var(--muted);font-size:12px}
   footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
   .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:5}
@@ -83,7 +81,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav class="sitenav" aria-label="Main">
-    <a class="sitenav-brand" href="../index.html"><img src="../logo.svg" width="26" height="26" alt="" /> Verispan</a>
+    <a class="sitenav-brand" href="../index.html"><img src="../logo-dark.svg" width="26" height="26" alt="" /> Verispan</a>
     <div class="sitenav-links">
       <a href="../assessment.html">Free check</a>
       <a href="hub-audit.html" aria-current="page">Sample audit</a>
@@ -100,9 +98,9 @@
       <h1>$10,000 projected. Only $600 is worth doing.</h1>
       <div class="meta">FinOps Hub audit · Five recommendations, checked line by line</div>
     </div>
-    <div class="meta">20 December 2026<br/>Commercial rates, before trial and promotional credits</div>
+    <div class="meta">20 December 2026<br/>Normal prices, before credits</div>
   </header>
-  <div class="banner warn">Fictional sample export. Not a customer bill and not realized savings.</div>
+  <div class="banner warn">Fictional sample export. Not a customer bill and not a proven saving.</div>
   <section class="trio">
     <div class="big-card">
       <div class="lbl">Projected</div>
@@ -124,17 +122,17 @@
   <section class="bar-panel" aria-label="Projected savings compared with what is worth doing">
     <svg viewBox="0 0 800 98" width="100%" role="img" aria-label="Bars for what is projected, what is worth doing and what needs proof first, per month">
       <text x="0" y="18" font-size="12" fill="#3b4954" font-weight="600">Projected</text>
-      <rect x="200" y="6" width="520" height="16" rx="8" fill="#efe9dd"/>
+      <rect x="200" y="6" width="520" height="16" rx="8" fill="#e2e6ec"/>
       <rect x="200" y="6" width="520.0" height="16" rx="8" fill="#64748b"/>
-      <text x="795" y="18" font-size="12" fill="#14202b" text-anchor="end" font-weight="700">$10,000.00</text>
+      <text x="795" y="18" font-size="12" fill="#0d1117" text-anchor="end" font-weight="700">$10,000.00</text>
 
-      <text x="0" y="52" font-size="12" fill="#0f6f6a" font-weight="700">Worth doing</text>
-      <rect x="200" y="40" width="520" height="16" rx="8" fill="#efe9dd"/>
-      <rect x="200" y="40" width="31.2" height="16" rx="8" fill="#0f6f6a"/>
-      <text x="795" y="52" font-size="12" fill="#0f6f6a" text-anchor="end" font-weight="700">$600.00</text>
+      <text x="0" y="52" font-size="12" fill="#0d6e6e" font-weight="700">Worth doing</text>
+      <rect x="200" y="40" width="520" height="16" rx="8" fill="#e2e6ec"/>
+      <rect x="200" y="40" width="31.2" height="16" rx="8" fill="#0d6e6e"/>
+      <text x="795" y="52" font-size="12" fill="#0d6e6e" text-anchor="end" font-weight="700">$600.00</text>
 
       <text x="0" y="86" font-size="12" fill="#8a5200" font-weight="600">Needs proof first</text>
-      <rect x="200" y="74" width="520" height="16" rx="8" fill="#efe9dd"/>
+      <rect x="200" y="74" width="520" height="16" rx="8" fill="#e2e6ec"/>
       <rect x="200" y="74" width="72.8" height="16" rx="8" fill="#d97706"/>
       <text x="795" y="86" font-size="12" fill="#8a5200" text-anchor="end" font-weight="700">$1,400.00</text>
     </svg>
@@ -143,14 +141,14 @@
   <p class="recover"><strong>Up to $1,800.00/mo could come back.</strong> The disk change below loses 75% of its saving to default performance fees. If the workload runs well with lower settings, the saving can return. In our lab, that took a boot-disk saving from 15% to 60% on the bill. <a href="../lab.html#hyperdisk-default">See the lab result</a></p>
 
   <h2>The five recommendations</h2>
-  <article class="finding is-guard"><div class="f-head"><div><span class="rule">VP-RULE-003 · RIGHTSIZE_POD</span> <span class="badge guard">Leave as is</span></div><div class="f-amt"><strong>$3,200.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Work: $1,200.00 · Year 1 net: $0.00</span></div></div><h3>Reduce CPU requests on checkout-api pods by 40%</h3><p class="scope">Workload: <b>checkout-api</b> · Owner: Payments Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>The node pool cannot shrink. Smaller pods free up room, but the same machines stay on the bill.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">VP-RULE-002 · DISK_RESIZE_HYPERDISK</span> <span class="badge act">Worth doing</span></div><div class="f-amt"><strong>$2,400.00 → $600.00/mo</strong><span>Unverified: $0.00/mo · Work: $400.00 · Year 1 net: $6,800.00</span></div></div><h3>Move 100 GiB pd-balanced boot disks to 50 GiB hyperdisk-balanced</h3><p class="scope">Workload: <b>payments-node-pool</b> · Owner: Core Infra</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>Default IOPS and throughput add fees that erase about 75% of the saving. Setting them for the workload can avoid the fees, if it can live with lower performance.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Disk performance set explicitly for this workload</li><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Suggested disk change (values withheld in this public sample)</strong><span>Human review required · Never auto-applied</span></div><pre><code># Set disk performance to what the workload needs, so no hidden fees are added
+  <article class="finding is-guard"><div class="f-head"><div><span class="rule">VP-RULE-003 · RIGHTSIZE_POD</span> <span class="badge guard">Leave as is</span></div><div class="f-amt"><strong>$3,200.00 → $0.00/mo</strong><span>Needs proof: $0.00/mo · Work: $1,200.00 · Year 1 net: $0.00</span></div></div><h3>Reduce CPU requests on checkout-api pods by 40%</h3><p class="scope">Workload: <b>checkout-api</b> · Owner: Payments Platform</p><div class="cfg-grid"><div><strong>Why the number changed</strong><ul><li>The node pool cannot shrink. Smaller pods free up room, but the same machines stay on the bill.</li></ul></div><div><strong>Still missing</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-act"><div class="f-head"><div><span class="rule">VP-RULE-002 · DISK_RESIZE_HYPERDISK</span> <span class="badge act">Worth doing</span></div><div class="f-amt"><strong>$2,400.00 → $600.00/mo</strong><span>Needs proof: $0.00/mo · Work: $400.00 · Year 1 net: $6,800.00</span></div></div><h3>Move 100 GiB pd-balanced boot disks to 50 GiB hyperdisk-balanced</h3><p class="scope">Workload: <b>payments-node-pool</b> · Owner: Core Infra</p><div class="cfg-grid"><div><strong>Why the number changed</strong><ul><li>Default IOPS and throughput add fees that erase about 75% of the saving. Setting them for the workload can avoid the fees, if it can live with lower performance.</li></ul></div><div><strong>Still missing</strong><ul><li>Disk performance set explicitly for this workload</li><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Suggested disk change (values withheld in this public sample)</strong><span>Someone reviews it first · Never applied for you</span></div><pre><code># Set disk performance to what the workload needs, so no hidden fees are added
 gcloud container node-pools create &lt;POOL_NAME&gt; \
   --cluster=&lt;CLUSTER&gt; --region=&lt;REGION&gt; \
   --disk-type=hyperdisk-balanced --disk-size=50 \
   --boot-disk-provisioned-iops=&lt;SET_IN_YOUR_REVIEW&gt; \
   --boot-disk-provisioned-throughput=&lt;SET_IN_YOUR_REVIEW&gt;
 
-# BigQuery check: confirm Hyperdisk IOPS &amp; Throughput SKUs settle at $0.00</code></pre></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-NAT-SCOPE-013 · CLOUD_NAT_OPTIMIZE</span> <span class="badge guard">Leave as is</span></div><div class="f-amt"><strong>$1,800.00 → $0.00/mo</strong><span>Unverified: $0.00/mo · Work: $600.00 · Year 1 net: $0.00</span></div></div><h3>Remove Cloud NAT egress charges for same-region GCS dataset reads</h3><p class="scope">Workload: <b>ml-gcs-loader</b> · Owner: Data Platform</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>In our lab, same-region storage traffic through Cloud NAT billed $0.00 for data processing. There is no $0.045/GiB charge to remove.</li></ul></div><div><strong>Missing evidence</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">HUB-AUDIT-GENERIC · RIGHTSIZE_WORKLOAD</span> <span class="badge guard">Needs evidence</span></div><div class="f-amt"><strong>$1,400.00 → $0.00/mo</strong><span>Unverified: $1,400.00/mo · Work: $300.00 · Year 1 net: $0.00</span></div></div><h3>Downsize search-indexer replicas during off-peak hours</h3><p class="scope">Workload: <b>search-indexer</b> · Owner: Search Team</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>No record of rush-hour speed or lost orders, so nobody can say this is safe yet.</li></ul></div><div><strong>Missing evidence</strong><ul><li>Peak rush p95 latency and missing/duplicate order counts</li></ul></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-LB-SPRAWL-012 · LB_CONSOLIDATION</span> <span class="badge guard">Not worth it yet</span></div><div class="f-amt"><strong>$1,200.00 → $36.50/mo</strong><span>Unverified: $0.00/mo · Work: $500.00 · Year 1 net: −$62.00</span></div></div><h3>Consolidate 10 regional Internal Load Balancers behind shared Gateway</h3><p class="scope">Workload: <b>internal-lb-fleet</b> · Owner: Network SRE</p><div class="cfg-grid"><div><strong>Why Verispan adjusted it</strong><ul><li>The first five rules share one flat fee. Only the other five would leave the bill: 5 × $7.30 = $36.50/mo.</li><li>The work costs $500.00 and returns $438.00 in year one. That is a $62.00 loss.</li></ul></div><div><strong>Missing evidence</strong><ul><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Shared Gateway API route check (only saves $7.30/mo per rule #6+ in same scope)</strong><span>Human review required · Never auto-applied</span></div><pre><code>apiVersion: gateway.networking.k8s.io/v1
+# BigQuery check: the Hyperdisk IOPS and throughput lines should show $0.00</code></pre></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-NAT-SCOPE-013 · CLOUD_NAT_OPTIMIZE</span> <span class="badge guard">Leave as is</span></div><div class="f-amt"><strong>$1,800.00 → $0.00/mo</strong><span>Needs proof: $0.00/mo · Work: $600.00 · Year 1 net: $0.00</span></div></div><h3>Remove Cloud NAT egress charges for same-region GCS dataset reads</h3><p class="scope">Workload: <b>ml-gcs-loader</b> · Owner: Data Platform</p><div class="cfg-grid"><div><strong>Why the number changed</strong><ul><li>In our lab, same-region storage traffic through Cloud NAT billed $0.00 for data processing. There is no $0.045/GiB charge to remove.</li></ul></div><div><strong>Still missing</strong><p class=muted>Nothing beyond the usual bill check.</p></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">HUB-AUDIT-GENERIC · RIGHTSIZE_WORKLOAD</span> <span class="badge guard">Needs evidence</span></div><div class="f-amt"><strong>$1,400.00 → $0.00/mo</strong><span>Needs proof: $1,400.00/mo · Work: $300.00 · Year 1 net: $0.00</span></div></div><h3>Downsize search-indexer replicas during off-peak hours</h3><p class="scope">Workload: <b>search-indexer</b> · Owner: Search Team</p><div class="cfg-grid"><div><strong>Why the number changed</strong><ul><li>No record of rush-hour speed or lost orders, so nobody can say this is safe yet.</li></ul></div><div><strong>Still missing</strong><ul><li>Peak rush p95 latency and missing/duplicate order counts</li></ul></div></div></article><article class="finding is-guard"><div class="f-head"><div><span class="rule">PREVENT-LB-SPRAWL-012 · LB_CONSOLIDATION</span> <span class="badge guard">Not worth it yet</span></div><div class="f-amt"><strong>$1,200.00 → $36.50/mo</strong><span>Needs proof: $0.00/mo · Work: $500.00 · Year 1 net: −$62.00</span></div></div><h3>Consolidate 10 regional Internal Load Balancers behind shared Gateway</h3><p class="scope">Workload: <b>internal-lb-fleet</b> · Owner: Network SRE</p><div class="cfg-grid"><div><strong>Why the number changed</strong><ul><li>The first five rules share one flat fee. Only the other five would leave the bill: 5 × $7.30 = $36.50/mo.</li><li>The work costs $500.00 and returns $438.00 in year one. That is a $62.00 loss.</li></ul></div><div><strong>Still missing</strong><ul><li>The final bill for this workload over matching periods</li></ul></div></div><div class="patch"><div class="patch-hdr"><strong>Share one Gateway (saves $7.30 a month per rule after the fifth, in the same scope only)</strong><span>Someone reviews it first · Never applied for you</span></div><pre><code>apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: &lt;ROUTE_NAME&gt;
@@ -171,7 +169,7 @@ spec:
   </section>
   </main>
   <footer>
-    <strong>Source provenance:</strong> A made-up FinOps Hub export from the Northstar demo, not customer data.
+    <strong>Source:</strong> A made-up FinOps Hub export from the Northstar demo, not customer data.
     The check runs offline, reads only the export and changes nothing.
   </footer>
 </body>

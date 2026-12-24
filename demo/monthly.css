@@ -21,8 +21,8 @@
 .owners h3{color:var(--teal)}
 .report-links{gap:16px}
 @media(max-width:610px){
- .owners{grid-template-columns:1fr}.review-table{font-size:.86rem}.review-table td,.review-table th{padding:10px 4px}
- .summary-box{padding:20px}#cases button{padding:10px;font-size:.85rem}
+ .owners{grid-template-columns:1fr}.review-table{font-size:.88rem}.review-table td,.review-table th{padding:10px 4px}
+ .summary-box{padding:20px}#cases button{padding:10px;font-size:.88rem}
 }
 @page{size:A4;margin:16mm}
 @media print{

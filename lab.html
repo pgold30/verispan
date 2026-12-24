@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verispan lab results and payback calculator</title>
-<meta name="description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta name="description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verispan lab results and payback calculator">
-<meta property="og:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta property="og:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/lab.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
+<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verispan lab results and payback calculator">
-<meta name="twitter:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscale screening and a rollback drill. Plus a payback calculator.">
+<meta name="twitter:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=77">
+<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=82">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo-dark.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li class="hide-sm"><a href="assessment.html">Free check</a></li>
     <li class="hide-sm"><a href="demo/hub-audit.html">Sample audit</a></li>
@@ -39,9 +39,9 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Lab results</span></nav>
     <p class="eyebrow">Controlled Google Cloud lab · detail</p>
     <h1>What the lab numbers mean</h1>
-    <p class="lead">Every result here comes from our own GKE lab with synthetic traffic, priced before credits. Each one states what it covers.</p>
-    <p class="jump">Jump to: <a href="#layer2">Day-shaped run</a> <a href="#real-traps">Settings that cost you</a> <a href="#lab-detail">Resize and rollback</a> <a href="#payback">Payback calculator</a></p>
-    <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Scope stated per result</span><span class="pill line">Before credits</span><span class="pill amber">Not a customer result</span></div>
+    <p class="lead">Every result here comes from our own GKE lab with test traffic, priced before credits. Each one states what it covers.</p>
+    <p class="jump">Jump to: <a href="#layer2">Day-shaped run</a> <a href="#real-traps">Settings that cost you</a> <a href="#lab-detail">Resize and undo</a> <a href="#payback">Payback calculator</a></p>
+    <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Each result says what it covers</span><span class="pill line">Before credits</span><span class="pill amber">Not a customer result</span></div>
   </div>
 </div></section>
 <section class="block" style="padding-top:36px" id="layer2" aria-labelledby="layer2-title">
@@ -115,27 +115,27 @@
 <section class="block" id="lab-detail" aria-labelledby="labdetail-title">
   <div class="wrap">
     <p class="eyebrow">Shorter tests</p>
-    <h2 id="labdetail-title">Resizing, autoscaling and rollback</h2>
+    <h2 id="labdetail-title">Resizing, autoscaling and undoing a change</h2>
         <p>Three separate tests of one checkout service. Shared costs are not included. “p95” is the time within which 95% of requests finished. <a href="method.html">How the lab was run →</a></p>
     <div class="evidence-trio" id="lab-results">
       <article id="resize-result" aria-labelledby="resize-result-t">
         <p class="eyebrow">Resize · Controlled lab</p>
         <h3 id="resize-result-t">22.7% lower billed pod compute</h3>
-        <p><strong>Scope:</strong> checkout pods only, per 1,000 verified orders, before credits.</p>
-        <p>Matched runs in a 5.2-hour GKE lab. Both sizes stored all 67,840 synthetic orders. Billed pod compute fell from $0.00685 to $0.00529 per 1,000 orders (unit costs rounded). Worst p95 improved from 62.6 to 59.0 ms.</p>
+        <p><strong>Covers:</strong> checkout pods only, per 1,000 stored orders, before credits.</p>
+        <p>Matched runs in a 5.2-hour GKE lab. Both sizes stored all 67,840 test orders. Billed pod compute fell from $0.00685 to $0.00529 per 1,000 orders (unit costs rounded). Worst p95 improved from 62.6 to 59.0 ms.</p>
         <p class="small">Not a customer result and not cash savings: lab usage was covered by free trial credits.</p>
       </article>
       <article id="autoscale-result" aria-labelledby="autoscale-result-t">
         <p class="eyebrow">Autoscale · Short screening</p>
         <h3 id="autoscale-result-t">2.7% lower estimated pod compute</h3>
-        <p><strong>Scope:</strong> a five-minute test, estimated, not billed.</p>
+        <p><strong>Covers:</strong> a five-minute test, estimated, not billed.</p>
         <p>Both setups verified 4,170 orders and passed the latency limit. The difference is too small and the test too short to justify automation, so the fixed setup stays. A longer quiet-period test would be the next step.</p>
         <p class="small">A screening result. It is never annualized or counted as a saving.</p>
       </article>
       <article id="rollback-result" aria-labelledby="rollback-result-t">
-        <p class="eyebrow">Rollback · Deliberate drill</p>
+        <p class="eyebrow">Undo test · On purpose</p>
         <h3 id="rollback-result-t">531.7 ms against a 350 ms limit</h3>
-        <p><strong>Scope:</strong> an injected delay to prove the safety net works.</p>
+        <p><strong>Covers:</strong> a delay we added to prove the safety net works.</p>
         <p>Checkout p95 reached 531.7 ms, over the 350 ms limit. Google Cloud Deploy restored the previous release, and p95 returned to 32.3 ms. No lost or duplicate orders across the three checks.</p>
         <p class="small">A drill with a deliberate delay, not a production incident.</p>
       </article>
@@ -145,7 +145,7 @@
         <p class="eyebrow">Business case · USD</p>
         <h3 id="calc-title">Will the change pay for itself?</h3>
         <p class="small">Edit this fictional example. Include only monthly charges that could fall after discounts, commitments and credits.</p>
-        <label for="spend" class="flabel">Eligible monthly spend</label>
+        <label for="spend" class="flabel">Monthly spend that can fall</label>
         <div class="money"><span aria-hidden="true">$</span><input id="spend" type="number" min="0" max="1000000000" step="any" value="10000"></div>
         <label for="reduction" class="flabel">Expected reduction</label>
         <div class="money"><span aria-hidden="true">%</span><input id="reduction" type="number" min="0" max="100" step="any" value="5"></div>
@@ -178,7 +178,7 @@
         <a href="lab-routing-v2.png"><img src="lab-routing-v2.png" width="1440" height="810" loading="lazy" alt="Default routing sent 924 orders to a catalog in another zone. After one routing change, zero orders went to the other zone. Checkout p95 improved from 20.6 to 16.1 milliseconds. All 1,800 orders were stored in each run, and all 216 fallback orders were stored through the remote catalog."></a>
       </figure>
       <p class="small" style="margin:12px 0 0"><strong>*</strong> If the local catalog is unavailable, checkout can use the other zone. We withdrew the local endpoint and all 216 fallback orders were saved.</p>
-      <p class="small" style="margin:8px 0 0">Controlled Google Cloud test with synthetic orders. The network volumes come from sampled flow logs.</p>
+      <p class="small" style="margin:8px 0 0">Google Cloud test with generated orders. The network volumes come from sampled flow logs.</p>
     </div>
 
     <div class="demo" id="sizing-demo" aria-labelledby="sizing-demo-title">
@@ -187,9 +187,9 @@
       <div class="stats">
         <div class="stat"><div class="v">2,400 / 2,400</div><div class="l">orders stored</div><p class="s">1,200 per run, with zero missing or duplicate orders.</p></div>
         <div class="stat"><div class="v">15.3 → 15.8 ms</div><div class="l">checkout p95</div><p class="s">95% of requests finished within these times.</p></div>
-        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 verified orders using Google Cloud list rates.</p></div>
+        <div class="stat"><span class="tag">Modeled only</span><div class="v">79.1%</div><div class="l">lower checkout pod cost</div><p class="s">Estimated per 1,000 stored orders using Google Cloud list rates.</p></div>
       </div>
-      <p class="small" style="margin:12px 0 0">Synthetic checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
+      <p class="small" style="margin:12px 0 0">Test checkout traffic, 50 seconds per run. The estimate covers the checkout pods. Billing for this test is still being verified.</p>
     </div>
     </details>
   </div>
@@ -210,7 +210,7 @@
       <div><b>Evidence</b><ul><li><a href="lab.html">Lab results</a></li><li><a href="method.html">How the lab was run</a></li><li><a href="compare.html">Comparison</a></li><li><a href="record-format.html">Savings record format</a></li></ul></div>
       <div><b>Work with us</b><ul><li><a href="pilot-scope.html">Review and pilot scope</a></li><li><a href="security.html">Security sheet</a></li><li><a href="team.html">Team</a></li><li><a href="index.html#faq">Questions and contact</a></li></ul></div>
     </nav>
-    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from a controlled Google Cloud lab with synthetic traffic. No customer results yet.</p>
+    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
   </div>
 </footer>
 

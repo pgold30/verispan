@@ -59,7 +59,7 @@ function safeName(raw, fallback) {
 }
 
 function analyzeGkeExport(text) {
-  if (typeof text !== 'string' || !text.trim()) throw Error('Paste a redacted JSON export or click a sample button.');
+  if (typeof text !== 'string' || !text.trim()) throw Error('Paste a JSON export or click a sample button.');
   if (text.length > MAX_GKE_CHARS) throw Error('Keep pasted JSON under 256 KB. Export one namespace or cluster config only.');
 
   let parsed;
@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = { analyzeGkeExport, GKE_SAMP
 if (typeof document !== 'undefined') {
   const byId = (id) => document.getElementById(id);
   const FIRST_CARDS = 3;
-  function renderGke(result) {
+  function renderGke(result, quiet) {
     const out = byId('gke-results');
     if (!out) return;
     while (out.firstChild) out.removeChild(out.firstChild);
@@ -338,6 +338,7 @@ if (typeof document !== 'undefined') {
     }
     byId('gke-next-title').textContent = result.flagCount ? 'Want the fix for one of these?' : 'Want a second look?';
     out.hidden = false;
+    if (quiet) return;
     byId('gke-next').hidden = false;
     out.focus({ preventScroll: true });
     out.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -387,5 +388,10 @@ if (typeof document !== 'undefined') {
     tabGke.onclick = () => selectMode('gke');
     tabUnit.onclick = () => selectMode('unit');
     selectMode('gke');
+  }
+  if (byId('gke-results') && !byId('gke-input').value) {
+    const first = analyzeGkeExport(JSON.stringify(GKE_SAMPLE_RISKY));
+    first.sample = true;
+    renderGke(first, true);
   }
 }

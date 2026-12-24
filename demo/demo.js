@@ -5,143 +5,143 @@
     {
       id: "ns-checkout-resize-002",
       filterGroup: "verified",
-      statusText: "✓ Sandbox Eligible",
+      statusText: "✓ Worth doing",
       statusClass: "ok",
-      title: "Checkout pod rightsizing (250m → 150m CPU) at +30% order growth",
+      title: "Smaller checkout pods while orders grew 30%",
       scope: "northstar-commerce-demo · prod/checkout-api",
-      owner: "payments-sre (declared)",
-      verdict: "Proceed with matched-volume tracking; unit cost improved -$1.00 / 1k orders despite total invoice rising +$1,700 from +30% order volume.",
-      worth: "Matched-volume benefit $1,300 vs $2,000 one-time effort (-$700 first period net; requires $700 more to reach payback).",
-      safe: "✓ Passed — 1,300,000 verified orders stored, 0 missing/duplicates, rush p95 132.1 ms (≤ 350 ms limit).",
-      bill: "Gross invoice rose +$1,700 ($10,000 → $11,700) because demand added +$3,000 while efficiency saved -$1,300.",
+      owner: "payments-sre",
+      verdict: "Keep it and check the next bill. Each 1,000 orders cost $1.00 less. The bill still rose $1,700, because orders grew 30%.",
+      worth: "Not paid back yet. It saved $1,300 against $2,000 of work, so $700 is left to recover.",
+      safe: "Yes. All 1,300,000 orders were stored once. At peak, 95% of requests took under 132.1 ms. Limit: 350 ms.",
+      bill: "Yes, per order. The total rose from $10,000 to $11,700: growth added $3,000 and the change saved $1,300.",
       bars: [
-        { label: "Baseline ($10.00/1k)", pct: 100, valueText: "$10.00 / 1k", warn: false },
-        { label: "Current ($9.00/1k)", pct: 90, valueText: "$9.00 / 1k (-10%)", warn: false },
-        { label: "Rush p95 vs 350 ms", pct: 37.7, valueText: "132.1 / 350 ms", warn: false }
+        { label: "Before, per 1,000 orders", pct: 100, valueText: "$10.00", warn: false },
+        { label: "After, per 1,000 orders", pct: 90, valueText: "$9.00 (10% less)", warn: false },
+        { label: "Peak response (p95)", pct: 37.7, valueText: "132.1 of 350 ms", warn: false }
       ],
       gates: [
-        { name: "Service Gate", value: "✓ Passed (132.1 ms)" },
-        { name: "Data Quality", value: "✓ Complete USD billing" },
-        { name: "Persistence", value: "✓ Day-30 stable (Nov 10)" },
-        { name: "Claim Status", value: "✓ Sandbox verified (fictional)" }
+        { name: "Service at peak", value: "✓ Passed" },
+        { name: "Bill data", value: "✓ Complete" },
+        { name: "After 30 days", value: "✓ Still holding (10 Nov)" },
+        { name: "Finance", value: "✓ Accepted (fictional)" }
       ],
       memory: {
-        banner: "Matched prior forecast · $300.00 below $1,600.00 pre-decision forecast",
-        decisionAndReason: "Assessed on Oct 08: Forecasted $1,600 matched-volume gross benefit for 1.3M orders.",
-        expectedFinance: "$300.00 below forecast ($1,300 observed vs $1,600 frozen plan; Demand +$3,000, Efficiency -$1,300, Net -$700 after $2,000 work).",
-        expectedEng: "p95 132.1 ms ≤ 350 ms; zero order drops across 1.3M orders; Day-30 recheck stable on Nov 10.",
-        whatChanged: "Order volume rose +30% (1.0M → 1.3M); efficiency held steady cleanly.",
-        revisitWhen: "Check Dec settled invoice for remaining $700 payback breakeven · Accountable: payments-sre."
+        banner: "Saved $1,300. The team expected $1,600.",
+        decisionAndReason: "8 October: go ahead. Expected to save $1,600 at 1.3 million orders.",
+        expectedFinance: "$300 less than expected. After $2,000 of work, the first month is $700 short.",
+        expectedEng: "Service held: 132.1 ms at peak, no lost orders, and the same result after 30 days.",
+        whatChanged: "Orders grew from 1.0 to 1.3 million. The saving per order held.",
+        revisitWhen: "The December bill closes. Is the $700 paid back? Owner: payments-sre."
       },
       chain: [
-        { seq: 1, kind: "import", actor: "payments-sre · 2026-10-08T10:00Z", digest: "sha256:9f2c81b0...e41a" },
-        { seq: 2, kind: "review (engineering)", actor: "sre-reviewer · 2026-10-09T14:20Z", digest: "sha256:4a7d109c...8b02" },
-        { seq: 3, kind: "review (finance)", actor: "finops-advisory · 2026-10-10T09:15Z", digest: "sha256:c1829e3f...019d" },
-        { seq: 4, kind: "recheck (day-30)", actor: "verispan-check · 2026-11-10T08:00Z", digest: "sha256:7d3b44a1...f772" }
+        { seq: 1, kind: "Data added", actor: "payments-sre · 2026-10-08T10:00Z", digest: "sha256:9f2c81b0...e41a" },
+        { seq: 2, kind: "Engineering review", actor: "sre-reviewer · 2026-10-09T14:20Z", digest: "sha256:4a7d109c...8b02" },
+        { seq: 3, kind: "Finance review", actor: "finops-advisory · 2026-10-10T09:15Z", digest: "sha256:c1829e3f...019d" },
+        { seq: 4, kind: "30-day check", actor: "verispan-check · 2026-11-10T08:00Z", digest: "sha256:7d3b44a1...f772" }
       ],
-      handoff: "# Verispan Review Brief: ns-checkout-resize-002\n[FICTIONAL EXAMPLE — NORTHSTAR-COMMERCE-DEMO]\n\n- Verdict: Keep tracking payback ($700 remaining after $2,000 work).\n- Service Gate: PASS (132.1 ms rush p95 ≤ 350 ms; 1.3M orders).\n- Observed Decomposition: Demand +$3,000 | Efficiency -$1,300 | Gross Delta +$1,700.\n- Decision Memory Variance: -$300.00 vs frozen $1,600 plan."
+      handoff: "# Smaller checkout pods\n[Fictional example]\n\n- Our advice: keep it. $700 is left to pay back after $2,000 of work.\n- Service: passed. 132.1 ms at peak, limit 350 ms, 1.3 million orders.\n- Bill: growth added $3,000, the change saved $1,300, so the total rose $1,700.\n- Last time: we expected $1,600, so it saved $300 less."
     },
     {
       id: "ns-checkout-autoscale-001",
       filterGroup: "hold",
-      statusText: "⏸ Hold / Worth Retesting",
+      statusText: "⏸ On hold",
       statusClass: "hold",
-      title: "Checkout HPA autoscaling screening (5m trace vs 1h quiet window)",
+      title: "Let checkout add and remove copies by itself",
       scope: "northstar-commerce-demo · staging/checkout-pod",
-      owner: "platform-core (declared)",
-      verdict: "Keep the fixed setup for now. Extended 1-hour quiet trace triggered Decision Memory: Worth retesting without claiming cash savings.",
-      worth: "Not proven (~2.68% compute-only screening difference; unverified against bill).",
-      safe: "✓ Passed latency limit (rush p95 107.8 ms vs 110.8 ms baseline ≤ 350 ms; 4,170 orders/arm).",
-      bill: "Unknown (no BigQuery billing export attached; short test must never be annualized).",
+      owner: "platform-core",
+      verdict: "Leave it as is for now. A short test showed a small difference. A longer one is worth running, but no saving counts yet.",
+      worth: "Not proven. A short test showed about 2.68% less compute, and no bill confirms it.",
+      safe: "Yes, in the short test. 107.8 ms at peak against 110.8 ms before, with 4,170 orders on each setup.",
+      bill: "Not known. No bill is attached, and a short test says nothing about a year.",
       bars: [
-        { label: "Fixed setup", pct: 100, valueText: "100% compute", warn: false },
-        { label: "Flex candidate (est.)", pct: 97.3, valueText: "97.3% (est.)", warn: false },
-        { label: "Rush p95 vs 250 ms SLO", pct: 43.1, valueText: "107.8 / 250 ms", warn: false }
+        { label: "Fixed number of copies", pct: 100, valueText: "100% compute", warn: false },
+        { label: "Automatic (estimate)", pct: 97.3, valueText: "97.3%", warn: false },
+        { label: "Peak response (p95)", pct: 43.1, valueText: "107.8 of 250 ms", warn: false }
       ],
       gates: [
-        { name: "Service Gate", value: "✓ Passed (107.8 ms)" },
-        { name: "Data Quality", value: "⏸ Incomplete (no billing)" },
-        { name: "Persistence", value: "⏸ Modeled only" },
-        { name: "Claim Status", value: "⏸ $0.00 (Hold)" }
+        { name: "Service at peak", value: "✓ Passed" },
+        { name: "Bill data", value: "⏸ No bill yet" },
+        { name: "After 30 days", value: "⏸ Not started" },
+        { name: "Finance", value: "⏸ $0.00 counted" }
       ],
       memory: {
-        banner: "Worth retesting · Quiet trace extended + tightened 250 ms SLO",
-        decisionAndReason: "Held previously: keep fixed baseline (0 realized savings attributed to hold).",
-        expectedFinance: "Variance unavailable — short screening trace has zero frozen invoice forecast.",
-        expectedEng: "SLO tightened from 350 ms to 250 ms; extra replica lingered during cool-down.",
-        whatChanged: "Follow-up uses a longer quiet window and tighter 250 ms SLO; fresh check required.",
-        revisitWhen: "Retest only if multi-hour quiet trace + BigQuery export show >$2,000/yr net · Accountable: platform-core."
+        banner: "Worth another test, with a longer quiet period and a tighter limit",
+        decisionAndReason: "Held. The fixed setup stayed, and no saving was counted.",
+        expectedFinance: "Nothing to compare. The short test had no forecast.",
+        expectedEng: "The response limit went from 350 to 250 ms. One extra copy stayed on after the rush.",
+        whatChanged: "The next test has a longer quiet period and the tighter limit.",
+        revisitWhen: "A test of several hours and a bill show over $2,000 a year after the work. Owner: platform-core."
       },
       chain: [
-        { seq: 1, kind: "import", actor: "platform-core · 2026-11-28T16:00Z", digest: "sha256:1b4f903e...9d2c" },
-        { seq: 2, kind: "review (engineering)", actor: "platform-core · 2026-11-29T11:00Z", digest: "sha256:6e8a21f4...3c11" },
-        { seq: 3, kind: "memory (revisit_note)", actor: "finops-advisory · 2026-12-06T12:10Z", digest: "sha256:aa1904d2...550e" }
+        { seq: 1, kind: "Data added", actor: "platform-core · 2026-11-28T16:00Z", digest: "sha256:1b4f903e...9d2c" },
+        { seq: 2, kind: "Engineering review", actor: "platform-core · 2026-11-29T11:00Z", digest: "sha256:6e8a21f4...3c11" },
+        { seq: 3, kind: "Note for next time", actor: "finops-advisory · 2026-12-06T12:10Z", digest: "sha256:aa1904d2...550e" }
       ],
-      handoff: "# Verispan Review Brief: ns-checkout-autoscale-001\n[HOLD — ZERO REALIZED SAVINGS CLAIMED]\n\n- Next Action: Replay multi-hour quiet window against 250 ms SLO and attach scoped billing.\n- Do not deploy HPA automation until cool-down cost < engineering work."
+      handoff: "# Automatic checkout copies\n[Fictional example · On hold · No saving counted]\n\n- Next: test several quiet hours against the 250 ms limit, and attach the bill for this service.\n- Do not switch it on until it saves more than the work costs."
     },
     {
       id: "ns-metrics-gap-003",
       filterGroup: "evidence",
-      statusText: "⚠ Restore Telemetry",
+      statusText: "⚠ Needs evidence",
       statusClass: "hold",
-      title: "Apparent idle batch workers blocked by metrics permission gap",
+      title: "Batch workers look idle, but nobody can see their data",
       scope: "northstar-commerce-demo · prod/batch-workers",
-      owner: "unassigned (requires team confirmation)",
-      verdict: "Restore measurement and repeat the check. Never scale down or shut down workloads from an empty chart.",
-      worth: "Blocked — permission_denied prevented peak CPU/order telemetry collection.",
-      safe: "⚠ Unknown — blank monitoring window cannot verify peak latency or queue depth.",
-      bill: "Blocked — zero quantified savings attributed until telemetry coverage is restored.",
+      owner: "nobody yet",
+      verdict: "Get the data first, then check again. An empty chart is not a reason to switch something off.",
+      worth: "Not known. Access was denied, so there is no peak CPU or order data.",
+      safe: "Not known. Without data, nobody can say how it behaves at peak.",
+      bill: "Not known. No saving counts until the data is back.",
       bars: [
-        { label: "Telemetry coverage", pct: 12, valueText: "12% (permission denied)", warn: true },
-        { label: "Verified cash claim", pct: 0, valueText: "$0.00 (blocked)", warn: true }
+        { label: "Data we could read", pct: 12, valueText: "12% (access denied)", warn: true },
+        { label: "Saving counted", pct: 0, valueText: "$0.00", warn: true }
       ],
       gates: [
-        { name: "Service Gate", value: "⚠ Unknown telemetry" },
-        { name: "Data Quality", value: "⚠ Incomplete (denied)" },
-        { name: "Ownership", value: "⚠ Unassigned team" },
-        { name: "Claim Status", value: "⚠ Blocked ($0.00)" }
+        { name: "Service at peak", value: "⚠ No data" },
+        { name: "Bill data", value: "⚠ Incomplete" },
+        { name: "Owner", value: "⚠ Nobody yet" },
+        { name: "Finance", value: "⚠ $0.00 counted" }
       ],
       memory: {
-        banner: "No comparable evidence — measurement must be restored before review",
-        decisionAndReason: "Flagged Dec 08: Monitoring SA returned permission_denied during peak batch hours.",
-        expectedFinance: "Variance unavailable — cannot estimate waste without verified utilization denominator.",
-        expectedEng: "Grant roles/monitoring.viewer on batch-workers namespace and capture 7-day peak trace.",
-        whatChanged: "No technical or financial baseline exists yet.",
-        revisitWhen: "Re-import metrics + confirm accountable team alias · Accountable: unassigned."
+        banner: "Nothing to compare yet",
+        decisionAndReason: "8 December: held. The monitoring account was refused access during the busiest hours.",
+        expectedFinance: "No estimate. Waste cannot be measured without knowing the use.",
+        expectedEng: "Give read-only monitoring access and collect 7 days, including the peak.",
+        whatChanged: "Nothing yet. There is no starting point to compare with.",
+        revisitWhen: "The data is back and a team owns this service."
       },
       chain: [
-        { seq: 1, kind: "import", actor: "export-scanner · 2026-12-08T09:30Z", digest: "sha256:3c9a712b...110f" },
-        { seq: 2, kind: "handoff (help_request)", actor: "finops-advisory · 2026-12-08T10:05Z", digest: "sha256:884c12ea...441b" }
+        { seq: 1, kind: "Data added", actor: "export-scanner · 2026-12-08T09:30Z", digest: "sha256:3c9a712b...110f" },
+        { seq: 2, kind: "Asked for help", actor: "finops-advisory · 2026-12-08T10:05Z", digest: "sha256:884c12ea...441b" }
       ],
-      handoff: "# Verispan Review Brief: ns-metrics-gap-003\n[EVIDENCE-BEFORE-IDLE HOLD — NON-EXECUTABLE]\n\n- Finding: Monitoring read permission denied caused zero-CPU appearance.\n- Next Action: Grant scoped read-only Monitoring Viewer and assign accountable team alias."
+      handoff: "# Batch workers that look idle\n[Fictional example · Needs evidence]\n\n- Found: access to the monitoring data was denied, so CPU looked like zero.\n- Next: give read-only monitoring access and name an owner."
     },
     {
       id: "ns-catalog-pool-004",
       filterGroup: "hold",
-      statusText: "⏸ Prevent Pre-Check",
+      statusText: "⏸ Check before you build",
       statusClass: "wait",
-      title: "Proposed 100-node GKE pool: 100 GiB pd-balanced boot disk",
+      title: "New pool of 100 machines with large boot disks",
       scope: "northstar-commerce-demo · terraform/catalog-pool",
-      owner: "platform-core (declared)",
-      verdict: "Proceed with safeguards before provisioning: 50 GiB hyperdisk-balanced yields 21.5 GiB allocatable ephemeral + the included disk performance.",
-      worth: "Avoided future spend ~$644/mo ($6,824 Year-1 net modeled; NOT verified cash savings).",
-      safe: "⏸ Safeguard required: verify 7-day peak ephemeral storage < 15.0 GiB and confirm N2/E2/C3 compatibility.",
-      bill: "Pre-provisioning estimate only — no bill yet because nodes are not created.",
+      owner: "platform-core",
+      verdict: "Change the disks before the machines exist. A smaller, newer disk type costs less, if the workload fits on it.",
+      worth: "Likely. About $644 a month never gets spent, or $6,824 in the first year after the work. An estimate, not a proven saving.",
+      safe: "Not checked yet. Measure how much disk space similar machines use at peak first.",
+      bill: "No bill yet. The machines do not exist.",
       bars: [
-        { label: "100 GiB pd-balanced", pct: 100, valueText: "$1,000/mo boot disks", warn: true },
-        { label: "50 GiB hyperdisk-balanced", pct: 35.6, valueText: "$356/mo (included performance)", warn: false }
+        { label: "Planned disks", pct: 100, valueText: "$1,000 a month", warn: true },
+        { label: "Suggested disks", pct: 35.6, valueText: "$356 a month", warn: false }
       ],
       gates: [
-        { name: "Prevent Rule", value: "VP-RULE-002" },
-        { name: "Allocatable Ephemeral", value: "21.50 GiB (at 50 GiB)" },
-        { name: "Premature CUD Check", value: "⏸ Blocked pre-rightsize" },
-        { name: "Value Category", value: "Avoided future spend" }
+        { name: "Machines and disks", value: "✓ Work together" },
+        { name: "Disk space at peak", value: "⏸ Not measured" },
+        { name: "Commitment", value: "⏸ Wait until use is steady" },
+        { name: "Kind of saving", value: "Money not spent" }
       ],
       memory: null,
       chain: [
-        { seq: 1, kind: "prevent_scan", actor: "platform-core · 2026-12-10T15:12Z", digest: "sha256:d45e901a...228c" }
+        { seq: 1, kind: "Settings checked", actor: "platform-core · 2026-12-10T15:12Z", digest: "sha256:d45e901a...228c" }
       ],
-      handoff: "# Verispan Prevent Brief: ns-catalog-pool-004\n[PRE-PROVISIONING ESTIMATE — NOT REALIZED CASH]\n\n- Current Plan: 100 x 100 GiB pd-balanced.\n- Proposed Plan: 100 x 50 GiB hyperdisk-balanced (after 7d ephemeral check < 15 GiB).\n- Note: Hold 1-yr/3-yr CUD commitments until post-deploy utilization stabilizes."
+      handoff: "# New pool with large boot disks\n[Fictional example · Estimate, not a proven saving]\n\n- Planned: 100 machines with 100 GiB disks.\n- Suggested: a smaller, newer disk type, once peak disk use is measured.\n- Wait with any 1-year or 3-year commitment until use is steady."
     }
   ];
 
@@ -209,7 +209,7 @@
     const stEl = document.getElementById("brief-status");
     stEl.className = `pill ${rec.statusClass}`;
     stEl.textContent = rec.statusText;
-    document.getElementById("brief-owner").textContent = `Owner: ${rec.owner} · Scope: ${rec.scope}`;
+    document.getElementById("brief-owner").textContent = `Owner: ${rec.owner} · Covers: ${rec.scope}`;
     document.getElementById("brief-title").textContent = rec.title;
     document.getElementById("brief-verdict").textContent = rec.verdict;
     document.getElementById("q-worth").textContent = rec.worth;
@@ -249,12 +249,12 @@
       document.getElementById("mem-banner").textContent = rec.memory.banner;
       const expectedText = state.lens === "eng"
         ? rec.memory.expectedEng
-        : (state.lens === "fin" ? rec.memory.expectedFinance : `${rec.memory.expectedFinance} | ${rec.memory.expectedEng}`);
+        : (state.lens === "fin" ? rec.memory.expectedFinance : `${rec.memory.expectedFinance} ${rec.memory.expectedEng}`);
       [
         ["1. Decision and reason", rec.memory.decisionAndReason],
-        ["2. Expected and observed", expectedText],
+        ["2. Expected and actual", expectedText],
         ["3. What changed", rec.memory.whatChanged],
-        ["4. Revisit when", rec.memory.revisitWhen]
+        ["4. Look again when", rec.memory.revisitWhen]
       ].forEach(([k, v]) => {
         const box = el("div", "mem-item");
         box.appendChild(el("dt", "", k));
@@ -309,11 +309,11 @@
     const status = document.getElementById("copy-status");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        () => { status.textContent = "Copied Markdown handoff brief locally."; },
-        () => { status.textContent = "Copy blocked by browser; select the text box above to copy."; }
+        () => { status.textContent = "Summary copied."; },
+        () => { status.textContent = "Your browser blocked the copy. Select the text above instead."; }
       );
     } else {
-      status.textContent = "Select the Markdown box above to copy manually.";
+      status.textContent = "Select the text above to copy it.";
     }
   });
 
@@ -322,7 +322,7 @@
     const status = document.getElementById("csv-status");
     if (!file) return;
     if (file.size > 4096) {
-      status.textContent = "Rejected: local demo accepts concise 4-column summary CSVs under 4 KB.";
+      status.textContent = "This file is too large. Use a CSV with one row, under 4 KB.";
       return;
     }
     const reader = new FileReader();
@@ -330,12 +330,12 @@
       const lines = String(reader.result || "").trim().split(/\r?\n/);
       const hdr = (lines[0] || "").trim();
       if (hdr !== "prior_verified,current_verified,prior_usd,current_usd" || lines.length !== 2) {
-        status.textContent = "Expected header 'prior_verified,current_verified,prior_usd,current_usd' and 1 row.";
+        status.textContent = "The first line must be prior_verified,current_verified,prior_usd,current_usd, followed by one row.";
         return;
       }
       const cols = lines[1].split(",").map((s) => Number(s.trim()));
       if (cols.length !== 4 || cols.some((n) => !Number.isFinite(n)) || cols[0] <= 0 || cols[1] <= 0 || cols[2] < 0 || cols[3] < 0) {
-        status.textContent = "Invalid numbers in 4-column CSV row.";
+        status.textContent = "The row needs four numbers.";
         return;
       }
       const [pVer, cVer, pUsd, cUsd] = cols;
@@ -345,34 +345,34 @@
       const customRec = {
         id: "browser-csv-draft-001",
         filterGroup: "evidence",
-        statusText: "⚠ Incomplete CSV Draft",
+        statusText: "⚠ Needs evidence",
         statusClass: "hold",
-        title: "Browser-loaded 4-column summary CSV draft (incomplete)",
-        scope: "local-browser-tab · unverified scope",
-        owner: "unassigned",
-        verdict: "Incomplete 4-column summary draft — requires verified service gates, timestamps, and matched billing before counting savings.",
-        worth: `Equal-volume matched diff: $${diffMatched.toFixed(2)} (cannot verify causation or net cash without telemetry & credits).`,
-        safe: "⚠ Unverified — no latency p95, missing-order, or duplicate-order checks in a 4-column CSV.",
-        bill: `Prior unit rate $${pRate.toFixed(2)}/1k vs Current $${cRate.toFixed(2)}/1k (gross before-credit estimate only).`,
+        title: "Your own four totals",
+        scope: "this browser tab only",
+        owner: "nobody yet",
+        verdict: "Four totals are a start. Service checks, dates and the bill for both periods are needed before any saving counts.",
+        worth: `At the same number of orders, the difference is $${diffMatched.toFixed(2)}. Four totals cannot show what caused it.`,
+        safe: "Not known. The file has no response times and no lost or double orders.",
+        bill: `Per 1,000 orders: $${pRate.toFixed(2)} before, $${cRate.toFixed(2)} now. Before credits.`,
         bars: [
-          { label: "Prior rate / 1k", pct: 100, valueText: `$${pRate.toFixed(2)} / 1k`, warn: false },
-          { label: "Current rate / 1k", pct: pRate > 0 ? Math.min(100, (cRate / pRate) * 100) : 0, valueText: `$${cRate.toFixed(2)} / 1k`, warn: cRate > pRate }
+          { label: "Before, per 1,000 orders", pct: 100, valueText: `$${pRate.toFixed(2)}`, warn: false },
+          { label: "Now, per 1,000 orders", pct: pRate > 0 ? Math.min(100, (cRate / pRate) * 100) : 0, valueText: `$${cRate.toFixed(2)}`, warn: cRate > pRate }
         ],
         gates: [
-          { name: "Service Gate", value: "⚠ Missing in CSV" },
-          { name: "Data Quality", value: "⚠ Incomplete (4 cols)" },
-          { name: "Approvals", value: "⚠ None inferred" },
-          { name: "Verified Savings", value: "⚠ $0.00 (Draft only)" }
+          { name: "Service at peak", value: "⚠ Not in the file" },
+          { name: "Bill data", value: "⚠ Totals only" },
+          { name: "Approval", value: "⚠ None yet" },
+          { name: "Finance", value: "⚠ $0.00 counted" }
         ],
         memory: null,
-        chain: [{ seq: 1, kind: "csv_draft (browser only)", actor: "local-user · stays in tab", digest: "sha256:in-memory-draft" }],
-        handoff: `# Incomplete 4-Column CSV Draft\n- Prior orders: ${pVer}, Prior USD: ${pUsd}\n- Current orders: ${cVer}, Current USD: ${cUsd}\n- Blocker: Attach service p95 telemetry, order integrity counts, timestamps, and approval records.`
+        chain: [{ seq: 1, kind: "Totals added", actor: "you · stays in this tab", digest: "not saved" }],
+        handoff: `# Your own four totals\n- Before: ${pVer} orders, $${pUsd}\n- Now: ${cVer} orders, $${cUsd}\n- Still missing: response times, lost or double orders, dates and an approval.`
       };
       state.records = [customRec, ...FICTIONAL_RECORDS];
       state.filter = "all";
       state.selectedId = customRec.id;
       document.querySelectorAll(".pill-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
-      status.textContent = "Loaded 4-column CSV draft locally inside this browser tab (zero upload).";
+      status.textContent = "Your totals are loaded in this tab only. Nothing was uploaded.";
       renderQueue();
       renderDetail();
     };

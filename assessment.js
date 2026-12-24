@@ -84,7 +84,7 @@ function assess(d){
     revisit='If volume per period reaches about '+num(Math.ceil(orders/p)*p)+' verified orders, the benefit would cover the one-time cost.';
   }
   return {headline,explanation,service,quality,gap,revisit,
-    source:(d.origin==='example'?'Fictional sample':d.origin==='lab'?'Synthetic lab data':'Your CSV · Self-reported')+(d.period_hours?' · '+num(d.period_hours)+' hours per period':''),
+    source:(d.origin==='example'?'Fictional sample':d.origin==='lab'?'Lab data':'Your CSV · Self-reported')+(d.period_hours?' · '+num(d.period_hours)+' hours per period':''),
     unit:money(a*1000)+' → '+money(b*1000),
     volume:num(d.prior_verified)+' → '+num(d.current_verified)+' verified orders. Before credits.',
     delta:Math.abs(diff)<1e-8?'No difference':money(Math.abs(diff))+(diff>0?' less':' more'),

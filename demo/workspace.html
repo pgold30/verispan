@@ -7,29 +7,29 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Detailed workspace · Verispan demo</title>
-<meta name="description" content="The detailed technical workspace behind the fictional Northstar checkout example: evidence, service checks and decisions. Read-only, fictional data.">
+<meta name="description" content="The detailed technical workspace behind the fictional Northstar checkout example: service checks, the bill and past decisions. Read-only, fictional data.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Detailed workspace · Verispan demo">
-<meta property="og:description" content="The detailed technical workspace behind the fictional Northstar checkout example: evidence, service checks and decisions. Read-only, fictional data.">
+<meta property="og:description" content="The detailed technical workspace behind the fictional Northstar checkout example: service checks, the bill and past decisions. Read-only, fictional data.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/demo/workspace.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-demo.png">
 <meta property="og:image:alt" content="Verispan demo card: the bill rose $1,700, checkout held at 132 ms and $700 is still to recover. Fictional example.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Detailed workspace · Verispan demo">
-<meta name="twitter:description" content="The detailed technical workspace behind the fictional Northstar checkout example: evidence, service checks and decisions. Read-only, fictional data.">
+<meta name="twitter:description" content="The detailed technical workspace behind the fictional Northstar checkout example: service checks, the bill and past decisions. Read-only, fictional data.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-demo.png">
 <meta name="twitter:image:alt" content="Verispan demo card: the bill rose $1,700, checkout held at 132 ms and $700 is still to recover. Fictional example.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=77">
-<link rel="stylesheet" href="demo.css?v=5">
-<script defer src="demo.js?v=3"></script>
+<link rel="stylesheet" href="../styles.css?v=82">
+<link rel="stylesheet" href="demo.css?v=6">
+<script defer src="demo.js?v=4"></script>
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site"><div class="wrap">
-  <a class="brand" href="../index.html" aria-label="Verispan, home"><img src="../logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <a class="brand" href="../index.html" aria-label="Verispan, home"><img src="../logo-dark.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li class="hide-sm"><a href="../assessment.html">Free check</a></li>
     <li class="hide-sm"><a href="../demo/hub-audit.html">Sample audit</a></li>
@@ -48,24 +48,24 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="./">Checkout story</a> / <span>Detailed workspace</span></nav>
       <div class="demo-notice" role="note">
         <strong>Demo with fictional data. No customer has used it.</strong>
-        <span>Sample workspace: <code>Northstar Commerce</code> (<code>northstar-commerce-demo</code>). Zero logins, zero network requests, and zero real credentials.</span>
+        <span>Sample workspace: <code>Northstar Commerce</code> (<code>northstar-commerce-demo</code>). No login, nothing sent, no real data.</span>
       </div>
-      <p class="eyebrow">Read-only UI Prototype · GKE Verification Workspace</p>
-      <h1>Verispan interactive prototype</h1>
-      <p class="lead">Select a queued fictional recommendation to inspect its service checks, demand-adjusted billing bridge, append-only evidence chain, Decision Memory history, and sanitized engineering handoff brief.</p>
+      <p class="eyebrow">Clickable example · Read only</p>
+      <h1>Four decisions, checked</h1>
+      <p class="lead">Pick a fictional change. See if it is worth doing, if it is safe, if the bill fell, and what the team decided last time.</p>
     </div>
   </section>
 
-  <section class="block demo-workspace" aria-label="Audit Register and Decision Inspector">
+  <section class="block demo-workspace" aria-label="Decisions and details">
     <div class="wrap demo-grid">
       <aside class="queue-col" aria-labelledby="queue-heading">
         <div class="s-card">
-          <h2 id="queue-heading">Audit Register</h2>
+          <h2 id="queue-heading">All decisions</h2>
           <p class="small">Pick a decision record to see its evidence and history.</p>
           <div class="filter-pills" role="group" aria-label="Filter queue by status">
             <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All (4)</button>
-            <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Sandbox verified</button>
-            <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">Held / retest</button>
+            <button type="button" class="pill-btn" data-filter="verified" aria-pressed="false">Worth doing</button>
+            <button type="button" class="pill-btn" data-filter="hold" aria-pressed="false">On hold</button>
             <button type="button" class="pill-btn" data-filter="evidence" aria-pressed="false">Needs evidence</button>
           </div>
           <ul id="audit-list" class="audit-list"></ul>
@@ -97,19 +97,19 @@
           </div>
 
           <section class="bars-sec" aria-labelledby="bars-heading">
-            <h3 id="bars-heading">Before vs. After Verification Bars</h3>
+            <h3 id="bars-heading">Before and after</h3>
             <div id="bars-root" class="bars-root"></div>
           </section>
 
           <section class="axes-sec" aria-labelledby="axes-heading">
-            <h3 id="axes-heading">Independent Eligibility Gates</h3>
+            <h3 id="axes-heading">What was checked</h3>
             <div id="axes-root" class="axes-grid"></div>
           </section>
 
           <section class="memory-sec" id="decision-memory" aria-labelledby="mem-heading">
             <div class="mem-head">
               <div>
-                <h3 id="mem-heading">Last Time We Considered This (Decision Memory)</h3>
+                <h3 id="mem-heading">Last time we considered this</h3>
                 <p id="mem-banner" class="small"></p>
               </div>
               <div class="lens-switch" role="group" aria-label="Switch perspective">
@@ -122,10 +122,10 @@
           </section>
 
           <section class="chain-sec" aria-labelledby="chain-heading">
-            <h3 id="chain-heading">Append-Only Evidence Chain</h3>
+            <h3 id="chain-heading">Who did what, and when</h3>
             <div class="s-table"><div class="scroll">
               <table>
-                <thead><tr><th scope="col">Seq</th><th scope="col">Event</th><th scope="col">Actor / Timestamp</th><th scope="col">SHA-256 Chain Digest</th></tr></thead>
+                <thead><tr><th scope="col">No.</th><th scope="col">Step</th><th scope="col">Who and when</th><th scope="col">Fingerprint</th></tr></thead>
                 <tbody id="chain-rows"></tbody>
               </table>
             </div></div>
@@ -133,8 +133,8 @@
 
           <section class="handoff-sec" aria-labelledby="handoff-heading">
             <div class="mem-head">
-              <h3 id="handoff-heading">Sanitized Engineering / Finance Handoff Brief (Markdown)</h3>
-              <button type="button" id="copy-handoff" class="btn ghost sm-btn">Copy Markdown Brief</button>
+              <h3 id="handoff-heading">Summary to share</h3>
+              <button type="button" id="copy-handoff" class="btn ghost sm-btn">Copy summary</button>
             </div>
             <pre id="handoff-preview" class="codewin handoff-pre" tabindex="0"></pre>
             <p id="copy-status" class="small" role="status" aria-live="polite"></p>
@@ -147,9 +147,9 @@
   <section class="closing" aria-labelledby="close-title">
     <div class="wrap">
       <h2 id="close-title">Bring one real GKE recommendation to test.</h2>
-      <p>Start locally with redacted exports in 15 minutes. No agents or production cluster credentials required.</p>
+      <p>Start with an export that has the names removed. No agent and no cluster access needed.</p>
       <div class="ctas center-ctas">
-        <a class="btn light" href="../assessment.html">Try the free assessment <span aria-hidden="true">→</span></a>
+        <a class="btn light" href="../assessment.html">Try the free check <span aria-hidden="true">→</span></a>
         <a class="btn ghost-light" href="../index.html">Back to Verispan home</a>
       </div>
       <p class="closing-alt">Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a>.</p>

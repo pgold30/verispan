@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the lab was run · Verispan</title>
-<meta name="description" content="How the controlled GKE lab measured service checks, order integrity and billed pod compute, and what the results do not show.">
+<meta name="description" content="How the controlled GKE lab measured service checks, stored orders and billed pod compute, and what the results do not show.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How the lab was run · Verispan">
-<meta property="og:description" content="How the controlled GKE lab measured service checks, order integrity and billed pod compute, and what the results do not show.">
+<meta property="og:description" content="How the controlled GKE lab measured service checks, stored orders and billed pod compute, and what the results do not show.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/method.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
+<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How the lab was run · Verispan">
-<meta name="twitter:description" content="How the controlled GKE lab measured service checks, order integrity and billed pod compute, and what the results do not show.">
+<meta name="twitter:description" content="How the controlled GKE lab measured service checks, stored orders and billed pod compute, and what the results do not show.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=77">
+<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=82">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo-dark.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li class="hide-sm"><a href="assessment.html">Free check</a></li>
     <li class="hide-sm"><a href="demo/hub-audit.html">Sample audit</a></li>
@@ -39,18 +39,18 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Lab method</span></nav>
     <p class="eyebrow">Controlled Google Cloud lab · method summary</p>
     <h1>How the lab was run</h1>
-    <p class="lead">A private storefront with a real database ran on a temporary Google Kubernetes Engine cluster. An order counted only after it was committed to the database. Traffic was synthetic, so these results show the method works on tested pod compute; they are not customer results.</p>
-    <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Synthetic traffic</span><span class="pill line">Pod compute only</span><span class="pill amber">Not a customer result</span></div>
+    <p class="lead">A private storefront with a real database ran on a temporary Google Kubernetes Engine cluster. An order counted only after it was committed to the database. Traffic was generated for the test, so these results show the method works on tested pod compute; they are not customer results.</p>
+    <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Test traffic</span><span class="pill line">Pod compute only</span><span class="pill amber">Not a customer result</span></div>
   </div>
 </div></section>
 <div class="wrap sub-body">
-  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and gates</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a><a href="#capacity">Capacity vs. bill</a><a href="#standards">Standards</a></nav>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#setups">Setups</a><a href="#traffic">Traffic and limits</a><a href="#happened">What happened</a><a href="#cost">Cost result</a><a href="#limits">Limits</a><a href="#capacity">Capacity vs. bill</a><a href="#standards">Standards</a></nav>
   <div class="sub-content">
     <section class="sub-sec" id="setups" aria-labelledby="setups-t"><h2 id="setups-t">Setups compared</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><span class="pill line tag">Original</span><h3>250m CPU, 256Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill tag">Rightsized</span><h3>150m CPU, 160Mi memory</h3><p>4 copies, fixed</p></div><div class="s-card"><span class="pill amber tag">Combined</span><h3>150m CPU, 160Mi memory</h3><p>Plus autoscaling and scheduled work. 2 to 8 copies.</p></div></div></section>
-    <section class="sub-sec" id="traffic" aria-labelledby="traffic-t"><h2 id="traffic-t">Traffic and gates</h2><div class="cards"><div class="s-card"><h3>Each run</h3><p>Quiet (8 orders/s for 120 s), rush (48 orders/s for 310 s), recovery (14 orders/s for 70 s): 16,820 orders.</p></div><div class="s-card"><h3>Order</h3><p>Six runs in reverse order (original, rightsized, combined, combined, rightsized, original) to balance out drift.</p></div><div class="s-card"><h3>Gates a setup had to pass</h3><p>Zero errors, duplicates or skipped requests; rush p95 at or below 350 ms; every confirmed order found in the database.</p></div></div></section>
-    <section class="sub-sec" id="happened" aria-labelledby="happened-t"><h2 id="happened-t">What happened</h2><div class="s-table"><div class="scroll"><table><thead><tr><th scope="col">Stage</th><th scope="col">Orders saved</th><th scope="col">Rush p95</th><th scope="col">Gate</th></tr></thead><tbody><tr><td>Calibration · combined, first try</td><td>2,120 / 2,120</td><td>509.3 ms</td><td><span class="pill amber">⏸ Held</span></td></tr><tr><td>Calibration · combined, after fixes</td><td>2,120 / 2,120</td><td>219.6 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Calibration · rightsized</td><td>2,120 / 2,120</td><td>33.2 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Six-run benchmark (all setups)</td><td>100,920 / 100,920</td><td>28.3 to 38.9 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Live rollback during rush</td><td>3,550 / 3,550</td><td>37.4 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>5.2-hour two-namespace check</td><td>135,680 / 135,680</td><td>peak 62.6 ms</td><td><span class="pill">✓ Pass</span></td></tr></tbody></table></div></div><p class="small">Why the first combined try was held: autoscaling took about 21 to 22 seconds to add copies at the start of the rush, and client connections stayed on the first copies. Warming up copies 15 seconds before the rush and rotating connections fixed it.</p></section>
+    <section class="sub-sec" id="traffic" aria-labelledby="traffic-t"><h2 id="traffic-t">Traffic and limits</h2><div class="cards"><div class="s-card"><h3>Each run</h3><p>Quiet (8 orders/s for 120 s), rush (48 orders/s for 310 s), recovery (14 orders/s for 70 s): 16,820 orders.</p></div><div class="s-card"><h3>Order</h3><p>Six runs in reverse order (original, rightsized, combined, combined, rightsized, original) so that changes over time cancel out.</p></div><div class="s-card"><h3>Limits a setup had to meet</h3><p>Zero errors, duplicates or skipped requests; rush p95 at or below 350 ms; every confirmed order found in the database.</p></div></div></section>
+    <section class="sub-sec" id="happened" aria-labelledby="happened-t"><h2 id="happened-t">What happened</h2><div class="s-table"><div class="scroll"><table><thead><tr><th scope="col">Stage</th><th scope="col">Orders saved</th><th scope="col">Rush p95</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Calibration · combined, first try</td><td>2,120 / 2,120</td><td>509.3 ms</td><td><span class="pill amber">⏸ Held</span></td></tr><tr><td>Calibration · combined, after fixes</td><td>2,120 / 2,120</td><td>219.6 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Calibration · rightsized</td><td>2,120 / 2,120</td><td>33.2 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Six-run benchmark (all setups)</td><td>100,920 / 100,920</td><td>28.3 to 38.9 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>Undone live during the rush</td><td>3,550 / 3,550</td><td>37.4 ms</td><td><span class="pill">✓ Pass</span></td></tr><tr><td>5.2-hour two-namespace check</td><td>135,680 / 135,680</td><td>peak 62.6 ms</td><td><span class="pill">✓ Pass</span></td></tr></tbody></table></div></div><p class="small">Why the first combined try was held: autoscaling took about 21 to 22 seconds to add copies at the start of the rush, and client connections stayed on the first copies. Warming up copies 15 seconds before the rush and rotating connections fixed it.</p></section>
     <section class="sub-sec" id="cost" aria-labelledby="cost-t"><h2 id="cost-t">Cost result</h2><div class="cards"><div class="s-card"><span class="big">−22.5%</span><p>Modeled pod compute per 1,000 orders: $0.000721 → $0.000559, from the six short, busy runs above. The <a href="lab.html#resize-result">5.2-hour test</a> had about a tenth of the traffic per hour, so each order cost more there ($0.00685 → $0.00529 billed).</p></div><div class="s-card"><span class="big">−22.7%</span><p>Billed pod compute before credits, 5.2-hour check: $0.4647 → $0.3590.</p></div><div class="s-card"><span class="big amber">−15.0%</span><p>Combined setup, modeled. Less than rightsizing alone, because on a rush-heavy profile scaling up and cooling down offset the quiet-hour savings.</p></div></div><div class="s-card amber" style="margin-top:16px"><h3>Shared costs: 46.9% could not be attributed</h3><p>In the 5.2-hour billing window, 46.9% of the cluster’s spend (cluster management, monitoring, networking) could not be attributed to the tested workloads. That is why a workload saving should never be scaled up to a whole bill.</p></div></section>
-    <section class="sub-sec" id="limits" aria-labelledby="limits-t"><h2 id="limits-t">Limits</h2><ul class="ticks open"><li>Synthetic traffic and a single small storefront; real workloads behave differently.</li><li>Modeled costs use list prices for one region; discounts and credits were excluded.</li><li>Zero failures in 33,640 orders per setup bounds the true failure rate below about 0.009% (one-sided 95%), assuming failures are independent, which real failures may not be.</li></ul></section>
+    <section class="sub-sec" id="limits" aria-labelledby="limits-t"><h2 id="limits-t">Limits</h2><ul class="ticks open"><li>Test traffic and a single small storefront; real workloads behave differently.</li><li>Modeled costs use list prices for one region; discounts and credits were excluded.</li><li>Zero failures in 33,640 orders per setup bounds the true failure rate below about 0.009% (one-sided 95%), assuming failures are independent, which real failures may not be.</li></ul></section>
 
     <section class="sub-sec capacity" id="capacity" aria-labelledby="capacity-t">
       <p class="eyebrow">Fictional example · Local prototype</p>
@@ -85,9 +85,9 @@
             <p class="cap-out"><b class="zero">$0</b><span>reduction this period. The commitment is still paid.</span></p>
             <dl class="cap-checks">
               <div><dt>Engineering checks</dt><dd>Nothing more on service: the checks passed.</dd></div>
-              <div><dt>Finance checks</dt><dd>Whether the freed commitment can cover other eligible usage.</dd></div>
+              <div><dt>Finance checks</dt><dd>Whether the freed commitment can cover other usage.</dd></div>
             </dl>
-            <p class="cap-next"><b>Next action</b> Ask finance if the commitment can cover other eligible usage.</p>
+            <p class="cap-next"><b>Next action</b> Ask finance if the commitment can cover other usage.</p>
           </article>
         </div>
       </div>
@@ -114,7 +114,7 @@
       <div><b>Evidence</b><ul><li><a href="lab.html">Lab results</a></li><li><a href="method.html">How the lab was run</a></li><li><a href="compare.html">Comparison</a></li><li><a href="record-format.html">Savings record format</a></li></ul></div>
       <div><b>Work with us</b><ul><li><a href="pilot-scope.html">Review and pilot scope</a></li><li><a href="security.html">Security sheet</a></li><li><a href="team.html">Team</a></li><li><a href="index.html#faq">Questions and contact</a></li></ul></div>
     </nav>
-    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from a controlled Google Cloud lab with synthetic traffic. No customer results yet.</p>
+    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
   </div>
 </footer>
 <script src="capacity.js?v=1" defer></script>

@@ -10,18 +10,18 @@
 <meta property="og:description" content="What each tool’s public documentation describes, with sources, and where Verispan fits: one record of service checks, payback and next actions. Reviewed December 2026.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/compare.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic.">
+<meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verispan vs Google FinOps Hub, CAST AI and CloudZero">
 <meta name="twitter:description" content="What each tool’s public documentation describes, with sources, and where Verispan fits: one record of service checks, payback and next actions. Reviewed December 2026.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
-<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from synthetic traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=79">
+<meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=82">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+  <a class="brand" href="index.html" aria-label="Verispan, home"><img src="logo-dark.svg" width="30" height="30" alt=""> Verispan</a>
   <nav class="top" aria-label="Main"><ul>
     <li class="hide-sm"><a href="assessment.html">Free check</a></li>
     <li class="hide-sm"><a href="demo/hub-audit.html">Sample audit</a></li>
@@ -59,7 +59,7 @@
 <tr><th scope="row">A rush test for slow, lost or double orders</th><td data-brand="Verispan"><a href="lab.html#rollback-result" aria-label="Yes, tested in our lab. See the rollback experiment in the lab">Yes*</a><span class="stg">lab-tested</span></td><td data-brand="Google FinOps Hub">No<span class="vh"> (not found in the linked vendor documentation)</span></td><td data-brand="CAST AI">No<span class="vh"> (not found in the linked vendor documentation)</span></td><td data-brand="CloudZero">No<span class="vh"> (not found in the linked vendor documentation)</span></td></tr>
 <tr><th scope="row">Who approved it, and when to undo it</th><td data-brand="Verispan"><a href="decision-memory.html" aria-label="Yes, in the prototype. See sample decision records">Yes*</a><span class="stg">prototype</span></td><td data-brand="Google FinOps Hub">Partial<sup><a href="#src-2" aria-label="Source 2">2</a></sup></td><td data-brand="CAST AI">Partial<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td><td data-brand="CloudZero">No<span class="vh"> (not found in the linked vendor documentation)</span></td></tr>
 <tr><th scope="row">Automatic resizing</th><td data-brand="Verispan">No</td><td data-brand="Google FinOps Hub">You apply<sup><a href="#src-2" aria-label="Source 2">2</a></sup></td><td data-brand="CAST AI">Yes<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td><td data-brand="CloudZero">Suggests<sup><a href="#src-9" aria-label="Source 9">9</a></sup></td></tr>
-<tr><th scope="row">The fix, the undo step and a bill check</th><td data-brand="Verispan"><a href="compare.html#proto-adds" aria-label="Yes, in the prototype. See Terraform diffs and rollbacks">Yes*</a><span class="stg">prototype</span></td><td data-brand="Google FinOps Hub">No<span class="vh"> (not found in the linked vendor documentation)</span></td><td data-brand="CAST AI">Partial<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td><td data-brand="CloudZero">No<span class="vh"> (not found in the linked vendor documentation)</span></td></tr>
+<tr><th scope="row">The fix, the undo step and a bill check</th><td data-brand="Verispan"><a href="compare.html#proto-adds" aria-label="Yes, in the prototype. See suggested changes and how to undo them">Yes*</a><span class="stg">prototype</span></td><td data-brand="Google FinOps Hub">No<span class="vh"> (not found in the linked vendor documentation)</span></td><td data-brand="CAST AI">Partial<sup><a href="#src-5" aria-label="Source 5">5</a></sup></td><td data-brand="CloudZero">No<span class="vh"> (not found in the linked vendor documentation)</span></td></tr>
 </tbody>
 <tbody>
 <tr class="grp"><th scope="rowgroup" colspan="5">Did it pay off?</th></tr>
@@ -111,19 +111,19 @@
 <div class="fit-points">
 <div><span class="pill amber">Prototype</span><h3>Savings are re-checked every month</h3><p>Each closed month is compared with the old and the accepted new cost per 1,000 verified orders. If savings fade or service slips, the claim pauses and earlier accepted months stay on record.</p></div>
 <div><span class="pill amber">Prototype</span><h3>Staff time and cash kept apart</h3><p>Work estimates keep staff time apart from cash cost. Missing effort shows as unknown, never $0.</p></div>
-<div><span class="pill amber">Prototype</span><h3>Planning never counts as proof</h3><p>Within a set number of engineering hours, a planner suggests what to try first. Its suggestions never count as realized savings.</p></div>
-<div><span class="pill amber">Prototype</span><h3>Intake rejects what should not be there</h3><p>A redacted CSV is screened in your browser. Emails, IP addresses, keys and project IDs are rejected without being repeated, and a minimal CSV never proves safety or cash savings.</p></div>
-<div><span class="pill amber">Prototype</span><h3>Old problems are caught when they return</h3><p>Compares an earlier and a later settings export and flags costly settings that came back, with a suggested fix, a rollback and the query that checks the bill.</p></div>
-<div><span class="pill amber">Prototype</span><h3>One view for finance, one for engineering</h3><p>Finance sees how sure each saving is and what waiting costs, in a one-page brief to print. Engineering sees the suggested change, the rollback and the access it needs.</p></div>
+<div><span class="pill amber">Prototype</span><h3>Planning never counts as proof</h3><p>Within a set number of engineering hours, a planner suggests what to try first. Its suggestions never count as proven savings.</p></div>
+<div><span class="pill amber">Prototype</span><h3>Intake rejects what should not be there</h3><p>A CSV with names removed is screened in your browser. Emails, IP addresses, keys and project IDs are rejected without being repeated, and a minimal CSV never proves safety or cash savings.</p></div>
+<div><span class="pill amber">Prototype</span><h3>Old problems are caught when they return</h3><p>Compares an earlier and a later settings export and flags costly settings that came back, with a suggested fix, a way to undo it and the query that checks the bill.</p></div>
+<div><span class="pill amber">Prototype</span><h3>One view for finance, one for engineering</h3><p>Finance sees how sure each saving is and what waiting costs, in a one-page brief to print. Engineering sees the suggested change, how to undo it and the access it needs.</p></div>
 <div><span class="pill amber">Prototype</span><h3>Two bills, compared line by line</h3><p>See what moved per service and per 1,000 orders, before and after credits, with a page to print for finance. It warns you when the comparison is unfair, and never calls the result a proven saving.</p></div>
 <div><span class="pill amber">Prototype</span><h3>Asks only what Google cannot know</h3><p>An unused disk needs no performance data, so it counts at once. A smaller machine waits until your team confirms that peak response times held, and the brief says the answer came from you.</p></div>
 </div>
 <div class="coop" id="cooperative-mode">
   <p style="margin-bottom:6px"><span class="pill amber">Prototype · opt-in, off by default</span></p>
-  <h3>Cooperative mode (Team Impact): no leaderboards, no blame</h3>
+  <h3>Team progress: no leaderboards, no blame</h3>
   <p class="small">An optional part of the private prototype. Engineering and finance share one goal: savings that keep the service safe. It credits teams for savings that last 30 days, and for holding a change that was unsafe or cost more than it saved. Teams appear only as random names, with no scores or rankings, and can opt out at any time. Not compared with other tools or tested with customers yet.</p>
 </div>
-</section><p class="proto-note"><span class="pill amber">Offline prototype check</span> More than a dozen checks look for common GKE billing traps. They also read a redacted FinOps Hub export and show what should reach the bill and what still needs proof. Nothing is changed for you. <a href="demo/hub-audit.html">See a fictional FinOps Hub audit →</a> · <a href="lab.html#layer2">12-hours-per-setup lab run →</a></p>
+</section><p class="proto-note"><span class="pill amber">Offline prototype check</span> More than a dozen checks look for common GKE billing traps. They also read a FinOps Hub export with names removed and show what should reach the bill and what still needs proof. Nothing is changed for you. <a href="demo/hub-audit.html">See a fictional FinOps Hub audit →</a> · <a href="lab.html#layer2">12-hours-per-setup lab run →</a></p>
 <div class="buyer-case">
   <div><p class="eyebrow">Inside a Verispan decision · Fictional example</p>
   <h2>What happens on the next bill?</h2>
@@ -147,7 +147,7 @@
       <div><b>Evidence</b><ul><li><a href="lab.html">Lab results</a></li><li><a href="method.html">How the lab was run</a></li><li><a href="compare.html">Comparison</a></li><li><a href="record-format.html">Savings record format</a></li></ul></div>
       <div><b>Work with us</b><ul><li><a href="pilot-scope.html">Review and pilot scope</a></li><li><a href="security.html">Security sheet</a></li><li><a href="team.html">Team</a></li><li><a href="index.html#faq">Questions and contact</a></li></ul></div>
     </nav>
-    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from a controlled Google Cloud lab with synthetic traffic. No customer results yet.</p>
+    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
   </div>
 </footer>
 </body></html>

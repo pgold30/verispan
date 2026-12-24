@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Free GKE cost-trap &amp; unit-cost check | Verispan</title>
-<meta name="description" content="Paste a redacted GKE node-pool or kubectl JSON snippet to flag the top 6 billing traps in seconds, or check unit cost with 4 numbers. Runs 100% in your browser — nothing is uploaded.">
+<meta name="description" content="Paste a GKE node-pool or kubectl JSON snippet to flag the top 6 billing traps in seconds, or check unit cost with 4 numbers. Runs 100% in your browser — nothing is uploaded.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free cloud cost assessment | Verispan">
@@ -17,18 +17,18 @@
 <meta property="og:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free cloud cost assessment | Verispan">
-<meta name="twitter:description" content="Check whether a higher bill came from more orders or a higher cost per order. Use sample data or a redacted CSV. It runs in your browser and nothing is uploaded.">
+<meta name="twitter:description" content="Check whether a higher bill came from more orders or a higher cost per order. Use sample data or your own CSV. It runs in your browser and nothing is uploaded.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-assessment.png">
 <meta name="twitter:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=76">
-<link rel="stylesheet" href="assessment.css?v=11">
-<script defer src="assessment.js?v=4"></script>
-<script defer src="gke-check.js?v=6"></script>
+<link rel="stylesheet" href="styles.css?v=82">
+<link rel="stylesheet" href="assessment.css?v=13">
+<script defer src="assessment.js?v=5"></script>
+<script defer src="gke-check.js?v=8"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt=""> Verispan</a>
+<a class="brand" href="./"><img src="logo-dark.svg" width="30" height="30" alt=""> Verispan</a>
 <div class="tool-links"><a class="back" href="demo/hub-audit.html">Sample audit</a><a class="back" href="./">Back to site</a></div>
 </div></header>
 <main class="wrap">
@@ -44,6 +44,13 @@
 
 <section id="pane-gke" class="gke-pane" aria-label="GKE Export Quick Check">
   <p class="small instructions">Looks for seven common traps: disk performance fees, node pools that cannot shrink, slow scale-down, traffic between zones, load balancer fees, overhead on small machines, and highly available test databases.</p>
+  <div class="controls">
+    <button type="button" id="gke-sample-risky" class="btn primary quick-btn">Sample with problems</button>
+    <button type="button" id="gke-sample-clean">Healthy sample</button>
+    <button type="button" id="gke-clear">Clear</button>
+  </div>
+  <div id="gke-results" tabindex="-1" hidden></div>
+  <h2 class="gke-own">Now try your own</h2>
   <details class="helper-box" id="kubectl-helper">
     <summary>How to export your own setup (one read-only command)</summary>
     <pre class="sql-win"><code id="kubectl-cmd">python3 -c 'import json,subprocess as s
@@ -56,19 +63,13 @@ print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_
     <div class="helper-actions"><button type="button" id="copy-kubectl">Copy command</button><span class="small" id="copy-kubectl-note" role="status"></span></div>
     <p class="small">Read-only. It does not export Secrets or ConfigMaps. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
   </details>
-  <div class="controls">
-    <button type="button" id="gke-sample-risky" class="btn primary quick-btn">See a sample result →</button>
-    <button type="button" id="gke-sample-clean">Healthy sample</button>
-    <button type="button" id="gke-clear">Clear</button>
-  </div>
-  <label for="gke-input" class="gke-label">Or paste your own <code>gcloud</code> or <code>kubectl</code> JSON (max 256 KB)</label>
+  <label for="gke-input" class="gke-label">Paste your <code>gcloud</code> or <code>kubectl</code> JSON (max 256 KB)</label>
   <textarea id="gke-input" class="gke-input" rows="8" spellcheck="false" placeholder='{"nodePools": [...], "items": [...]}'></textarea>
   <div class="gke-actions">
     <button type="button" id="gke-run" class="btn primary quick-btn">Check my export →</button>
     <span class="small">Stays in this tab. Emails, IP addresses and project names are never shown back.</span>
   </div>
   <p id="gke-error" class="gke-error" role="alert" hidden></p>
-  <div id="gke-results" tabindex="-1" hidden></div>
   <div id="gke-next" class="gke-next" hidden>
     <div><h2 id="gke-next-title">Want the fix for one of these?</h2><p>This check shows where to look, not a dollar amount. Bring one finding to a free 15-minute call. The full review includes suggested fixes and is free for the first 3 design partners.</p></div>
     <div class="book"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Book a 15-minute call →</a><a href="demo/hub-audit.html">See a sample audit</a></div>
@@ -129,7 +130,7 @@ GROUP BY 1 ORDER BY 1'</code></pre>
 <div><p class="eyebrow">Free for the first 3 design partners</p>
 <h2>Should your team act on this?</h2>
 <p id="gap">A quick comparison can flag a difference. A full review investigates what caused it.</p></div>
-<ul><li><b>Engineering</b> gets a proceed, hold or retest recommendation, one alternative and a rollback trigger.</li>
+<ul><li><b>Engineering</b> gets a proceed, hold or retest recommendation, one alternative and an undo rule.</li>
 <li><b>Finance</b> gets a check against billing records, credits and engineering effort, with unresolved amounts flagged.</li>
 <li><b>Both teams</b> get a written decision and a joint review. Live testing is scoped separately.</li></ul>
 <div class="book"><a class="btn primary" id="book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Discuss a review →</a><p class="small">Free 15-minute call. No CSV or results sent. Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a> · <a href="pilot-scope.html">What a review covers</a></p></div>
