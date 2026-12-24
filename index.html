@@ -19,7 +19,7 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=82">
+<link rel="stylesheet" href="styles.css?v=83">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +92,35 @@
   </div>
 </section>
 
-<section class="block" id="film" aria-labelledby="film-title">
+<section class="block" id="receipt" aria-labelledby="receipt-title">
+  <div class="wrap receipt-grid">
+    <div>
+      <p class="eyebrow">The savings receipt · Working prototype</p>
+      <h2 id="receipt-title">You already made the change. Did the saving reach your bill?</h2>
+      <p>Bring a change from this year and the bills from before and after it. You get one page that shows what was promised, what arrived, and where the rest went.</p>
+      <ul class="receipt-points">
+        <li><strong>Nothing to install.</strong> It works on bills you already have.</li>
+        <li><strong>Only what the bill can show.</strong> If the bill cannot explain a gap, the receipt says so.</li>
+        <li><strong>Room for two signatures.</strong> Finance and Engineering sign the same page.</li>
+      </ul>
+      <p class="receipt-cta"><a class="btn primary" href="#pilot">Get one in the free review <span aria-hidden="true">→</span></a></p>
+    </div>
+    <figure class="receipt-paper">
+      <div class="receipt-top"><strong>Savings receipt</strong><span>Our own lab, not a customer</span></div>
+      <p class="receipt-what">Smaller, newer boot disks</p>
+      <dl>
+        <div><dt>Promised</dt><dd>60% less</dd></div>
+        <div class="miss"><dt>Reached the bill</dt><dd>15% less</dd></div>
+        <div class="sub"><dt>Lost to new performance fees</dt><dd>45 points</dd></div>
+        <div class="sub"><dt>Not explained</dt><dd>0 points</dd></div>
+        <div class="hit"><dt>After the fix</dt><dd>60% less</dd></div>
+      </dl>
+      <figcaption>From Google’s bill, before credits. One machine, about one hour per setup. Disk cost only; service speed was not measured. <a href="lab.html#hyperdisk-default">See the lab →</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="film" aria-labelledby="film-title" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="film-head">
       <div>
