@@ -50,6 +50,7 @@
         <a class="btn ghost" href="demo/hub-audit.html">See the $10k → $600 audit</a>
       </div>
       <p class="small">No agent · No upload · No account · <a href="#film">36s film</a></p>
+      <p class="small"><a class="textlink" href="#best-price">Fictional best case: $35,032 down to $19,826 a month →</a></p>
     </div>
     <a class="audit-hero-card" href="demo/hub-audit.html">
       <div class="lab-head"><strong>Sample FinOps Hub audit</strong><span>Fictional export · 5 items</span></div>
@@ -130,28 +131,29 @@
     <div class="film-head">
       <div>
         <p class="eyebrow">Best price for what you run · Fictional example</p>
-        <h2 id="price-title">Are you paying the best price?</h2>
+        <h2 id="price-title">Best case: 43% less. What has to be true?</h2>
       </div>
-      <p class="small">We put each machine and disk you run next to the other sensible options in your region. Sometimes the answer is to leave it alone.</p>
+      <p class="small">An online shop in Frankfurt pays <strong>$35,032</strong> a month. If every check below passes, the same work could cost <strong>$19,826</strong>. That is <strong>$15,207 a month less</strong>.</p>
     </div>
     <div class="snap-table-wrap">
       <table class="snap-table" style="min-width:0">
-        <caption class="vh">Fictional online shop in Frankfurt: what it runs, what it pays and what we would tell the team</caption>
-        <thead><tr><th scope="col">An online shop in Frankfurt runs</th><th scope="col">What we would tell the team</th><th scope="col">A month</th></tr></thead>
+        <caption class="vh">Fictional online shop in Frankfurt: each step to a lower price, what we check first and the monthly difference</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">What we check first</th><th scope="col">A month</th></tr></thead>
         <tbody>
-          <tr><th scope="row">20 web servers<br><span class="small" style="font-weight:400">$3,894 a month</span></th><td>Test a newer machine of the same size. No software change.</td><td class="vs-yes">$786 less</td></tr>
-          <tr><th scope="row">Order database disk<br><span class="small" style="font-weight:400">$204 a month</span></th><td>A cheaper disk still covers the busiest hour, with 25% to spare.</td><td class="vs-yes">$84 less</td></tr>
-          <tr><th scope="row">A disk nobody uses<br><span class="small" style="font-weight:400">$96 a month</span></th><td>Ask the owner, keep a copy, then delete it.</td><td class="vs-yes">$96 less</td></tr>
-          <tr><th scope="row">4 cache servers<br><span class="small" style="font-weight:400">$284 a month</span></th><td>Already the best price. Leave them.</td><td>No change</td></tr>
+          <tr><th scope="row">Delete a disk nobody uses</th><td>The owner agrees, and a copy is kept.</td><td class="vs-yes">$600 less</td></tr>
+          <tr><th scope="row">Cheaper machines and disks, same software</th><td>They keep up in the shop’s busiest hour.</td><td class="vs-yes">$4,234 less</td></tr>
+          <tr><th scope="row">Machines Google may stop, for reports and tests</th><td>That work can stop at any moment and start again.</td><td class="vs-yes">$4,620 less</td></tr>
+          <tr><th scope="row">A cheaper region, still in the EU</th><td>Everything moves together, about 350 km away.</td><td class="vs-yes">$5,753 less</td></tr>
+          <tr><th scope="row">16 cache servers</th><td>Already the best price for that size. Keep them.</td><td>No change</td></tr>
         </tbody>
       </table>
     </div>
     <div class="diff-cards" style="margin-top:28px">
       <article class="diff-card"><h3>Cheap first, with a way back</h3><p>If Google runs out of the cheaper machine, today’s machine takes over by itself. Your service does not wait for a bargain.</p></article>
       <article class="diff-card"><h3>A low price is not enough</h3><p>Each machine shows how much of today’s work it must do to still be cheaper. Your own busy hour decides.</p></article>
-      <article class="diff-card"><h3>Would another region cost less?</h3><p>The same setup would cost this shop <strong>14.3% less</strong> elsewhere in the EU. We show the distance to your users and what a move involves too.</p></article>
+      <article class="diff-card"><h3>Close to your users</h3><p>Pick where most of your users are. Every region shows its price, its distance and the shortest possible response time.</p></article>
     </div>
-    <p class="small" style="margin-top:16px"><span class="pill amber">Prototype</span> Google’s public list prices for Frankfurt, 24 December 2026. These are price differences, not proven savings. They leave out the cost of the work, and only a bill can confirm them.</p>
+    <p class="small" style="margin-top:16px"><span class="pill amber">Prototype</span> Google’s public list prices of 24 December 2026 for machines that run all month, after Google’s automatic discount. This is the most we could find, not a forecast or a proven saving. Each step starts from the one before, so nothing counts twice. The work and the data move are not included, and only a bill can confirm it.</p>
   </div>
 </section>
 
@@ -265,6 +267,7 @@
         <tbody>
           <tr><th scope="row">Audits Google’s recommendations before you act</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>No</td><td>No</td><td>No</td></tr>
           <tr><th scope="row">Tests peak speed and lost or duplicate orders before approval</th><td class="vs-yes">Yes* <span class="stg">lab-tested</span></td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Says how much work a cheaper machine must do to stay cheaper</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>No</td><td>No</td><td>No</td></tr>
           <tr><th scope="row">Needs human approval and a rollback rule, never changes production itself</th><td class="vs-yes">Yes* <span class="stg">prototype</span></td><td>Partial</td><td>Auto-resizes</td><td>Recommends</td></tr>
           <tr><th scope="row">Starts free, with no agent and no cloud credentials</th><td class="vs-yes">Yes</td><td>Billing role</td><td>Agent + key</td><td>Connection</td></tr>
         </tbody>
