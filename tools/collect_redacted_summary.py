@@ -78,6 +78,7 @@ ALLOWED_CSV_COLUMNS = frozenset({
     "sku",
     "gross_usd",
     "credits_usd",
+    "promotions_usd",
     "currency",
     "workload",
     "owner",
@@ -137,6 +138,9 @@ def redact_text(value: str, project_id: str | None = None) -> str:
     txt = PROJECT_URI_RE.sub("projects/<REDACTED_PROJECT>", txt)
     txt = BILLING_ID_RE.sub("<REDACTED_BILLING_ID>", txt)
     return txt
+
+
+HOUR_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:00:00Z")
 
 
 def assert_redacted(payload: dict[str, Any], project_id: str | None = None) -> None:
@@ -291,6 +295,7 @@ def collect_sample() -> dict[str, Any]:
             {"service": "Compute Engine", "sku": "C3 Instance Core running in Americas", "gross_usd": 420.50, "credits_usd": 0.0},
             {"service": "Compute Engine", "sku": "Hyperdisk Balanced IOPS in Iowa", "gross_usd": 48.20, "credits_usd": 0.0},
         ],
+        "bigquery_period": {"first_hour": "2026-11-01T00:00:00Z", "last_hour": "2026-12-01T00:00:00Z"},
         "gke_settings": {
             "cluster": "cluster-sample-a",
             "autopilot": False,
@@ -340,6 +345,7 @@ def collect_from_csv(
         )
 
     sku_totals: dict[tuple[str, str], list[Decimal]] = {}
+    split = "promotions_usd" in kept_headers
     recs_out: list[dict[str, Any]] = []
     unit_rows: list[dict[str, Any]] = []
 
@@ -351,9 +357,10 @@ def collect_from_csv(
             sku = redact_text(row.get("sku") or "Unknown SKU", project_id)
             gross = _to_decimal(row.get("gross_usd"), "0")
             credits = _to_decimal(row.get("credits_usd"), "0")
-            acc = sku_totals.setdefault((svc, sku), [Decimal("0"), Decimal("0")])
+            acc = sku_totals.setdefault((svc, sku), [Decimal("0")] * 3)
             acc[0] += gross
             acc[1] += credits
+            acc[2] += _to_decimal(row.get("promotions_usd"), "0")
 
         if row.get("recommender_subtype"):
             subtype = redact_text(row["recommender_subtype"], project_id)
@@ -398,6 +405,7 @@ def collect_from_csv(
             "sku": sku,
             "gross_usd": float(vals[0].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
             "credits_usd": float(vals[1].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+            **({"promotions_usd": float(vals[2].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))} if split else {}),
         }
         for (svc, sku), vals in sorted(sku_totals.items(), key=lambda kv: kv[1][0], reverse=True)
     ]
@@ -465,11 +473,17 @@ def collect_live_readonly(
 
     # 2. Optional read-only aggregate BigQuery SKU totals (last 30 days, NO resource names/labels/IDs)
     skus: list[dict[str, Any]] = []
+    period: dict[str, str] | None = None
     if billing_table:
         query = (
             "SELECT service.description AS service, sku.description AS sku, "
             "ROUND(SUM(cost), 2) AS gross_usd, "
-            "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c)), 2) AS credits_usd "
+            "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c)), 2) AS credits_usd, "
+            # Trial, promotional and free-tier credits apart, so that commitment discounts count as part of the price.
+            "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c WHERE c.type IN ('PROMOTION', 'FREE_TIER'))), 2) AS promotions_usd, "
+            # The whole period, not only that of the 100 lines kept: a new export can hold less than 30 days.
+            "FORMAT_TIMESTAMP('%Y-%m-%dT%H:00:00Z', MIN(MIN(usage_start_time)) OVER ()) AS first_hour, "
+            "FORMAT_TIMESTAMP('%Y-%m-%dT%H:00:00Z', MAX(MAX(usage_end_time)) OVER ()) AS last_hour "
             f"FROM `{billing_table}` "
             "WHERE usage_start_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY) "
             "GROUP BY 1, 2 ORDER BY gross_usd DESC LIMIT 100"
@@ -478,11 +492,14 @@ def collect_live_readonly(
             "bq", "query", f"--project_id={project}", "--use_legacy_sql=false", "--format=json", "--quiet", query
         ])
         for row in json.loads(raw_bq or "[]"):
+            if period is None and HOUR_RE.fullmatch(str(row.get("first_hour"))) and HOUR_RE.fullmatch(str(row.get("last_hour"))):
+                period = {"first_hour": row["first_hour"], "last_hour": row["last_hour"]}
             skus.append({
                 "service": redact_text(row.get("service", ""), project),
                 "sku": redact_text(row.get("sku", ""), project),
                 "gross_usd": float(_to_decimal(row.get("gross_usd"), "0").quantize(Decimal("0.01"))),
                 "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
+                "promotions_usd": float(_to_decimal(row.get("promotions_usd"), "0").quantize(Decimal("0.01"))),
             })
 
     # 3. Optional read-only settings of one cluster (allowlisted fields only, names aliased)
@@ -502,6 +519,7 @@ def collect_live_readonly(
         "privacy_mode": "random_local_aliases_no_raw_descriptions",
         "recommendations": recs_out,
         "bigquery_aggregate_skus": skus,
+        "bigquery_period": period,
         "gke_settings": settings,
         "redaction_verified": True,
     }
