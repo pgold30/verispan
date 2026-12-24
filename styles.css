@@ -1164,8 +1164,14 @@ header.site :focus-visible{outline-color:#5eead4}
 .receipt-points li{padding:9px 0;border-top:1px solid var(--line)}
 .receipt-cta{margin:0}
 .receipt-paper{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:0 18px 40px -26px rgba(13,17,23,.45)}
-.receipt-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.receipt-top strong{font-size:1.15rem}
+.receipt-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.receipt-top strong{display:block;font-size:1.15rem}
+.receipt-stamp{flex:none;text-align:center}
+.receipt-stamp svg{display:block;width:92px;height:auto;margin:0 auto 3px}
+.receipt-stamp path{fill:none;stroke:var(--teal);stroke-width:3.5}
+.receipt-stamp circle{fill:var(--teal)}
+.receipt-stamp .tick{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.receipt-top .receipt-stamp span{font-size:.82rem;font-weight:650;color:var(--teal)}
 .receipt-top span{font-size:.88rem;color:var(--muted)}
 .receipt-what{margin:4px 0 12px;color:var(--ink-2)}
 .receipt-paper dl{margin:0;font-variant-numeric:tabular-nums}
