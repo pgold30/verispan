@@ -474,9 +474,12 @@ def collect_live_readonly(
     # 2. Optional read-only aggregate BigQuery SKU totals (last 30 days, NO resource names/labels/IDs)
     skus: list[dict[str, Any]] = []
     period: dict[str, str] | None = None
+    billing_currency: str | None = None
     if billing_table:
         query = (
             "SELECT service.description AS service, sku.description AS sku, "
+            # The columns are called _usd for older readers. The amounts are in the billing account's currency, named here.
+            "ANY_VALUE(currency) AS currency, "
             "ROUND(SUM(cost), 2) AS gross_usd, "
             "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c)), 2) AS credits_usd, "
             # Trial, promotional and free-tier credits apart, so that commitment discounts count as part of the price.
@@ -492,6 +495,9 @@ def collect_live_readonly(
             "bq", "query", f"--project_id={project}", "--use_legacy_sql=false", "--format=json", "--quiet", query
         ])
         for row in json.loads(raw_bq or "[]"):
+            code = str(row.get("currency") or "")
+            if len(code) == 3 and code.isalpha() and code.isupper():
+                billing_currency = code
             if period is None and HOUR_RE.fullmatch(str(row.get("first_hour"))) and HOUR_RE.fullmatch(str(row.get("last_hour"))):
                 period = {"first_hour": row["first_hour"], "last_hour": row["last_hour"]}
             skus.append({
@@ -520,6 +526,7 @@ def collect_live_readonly(
         "recommendations": recs_out,
         "bigquery_aggregate_skus": skus,
         "bigquery_period": period,
+        "bigquery_currency": billing_currency,
         "gke_settings": settings,
         "redaction_verified": True,
     }
