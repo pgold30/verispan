@@ -57,8 +57,8 @@
     </div>
     <details class="more-lab" id="diurnal-result">
       <summary><span>How the day-shaped run worked</span><span class="small">Setup, orders and limits</span></summary>
-      <p>We replayed a day-shaped load on c3-standard-4 nodes, 12 hours per setup, one after the other. The fixed setup kept three nodes and six pods running. The flexible one ran one node and two pods, with its boot disk sized to match, under the same service limits. Neither setup needed to autoscale.</p>
-      <p>Every order the shop acknowledged was stored once: 112,783 in the fixed setup and 112,777 in the flexible one, none missing and none duplicated. Each setup also had a few failed requests (17 and 23), all in the first five-minute warm-up, which are not counted. This is one workload, not a whole bill.</p>
+      <p>We replayed a day of traffic on c3-standard-4 machines, 12 hours per setup, one after the other. The fixed setup ran three machines and six pods. The flexible one ran one machine and two pods with a matching boot disk, under the same service limits. Neither needed to autoscale.</p>
+      <p>Every accepted order was stored exactly once: 112,783 in the fixed setup and 112,777 in the flexible one. A few requests failed (17 and 23), all in the five-minute warm-up, which we don’t count. This is one workload, not a whole bill.</p>
     </details>
   </div>
 </section>
@@ -85,7 +85,7 @@
       <article aria-labelledby="trap-xz-t">
         <p class="eyebrow">Zone traffic · Measured</p>
         <h3 id="trap-xz-t">Cross-zone calls fell from 67% to 0%</h3>
-        <p>One routing change kept all 20,480 calls in the same zone, with no errors. The catch: p95 rose from 46.6 to 52.8 ms with a single local copy. Compressing repetitive data cut volume by <strong>96.7%</strong>, but slowed the median response from 22.4 to 38.3 ms. Mixed real data will compress less.</p>
+        <p>One routing change kept all 20,480 calls in the same zone, with no errors, but p95 rose from 46.6 to 52.8 ms with a single local copy. Compressing repetitive data cut volume by <strong>96.7%</strong> and slowed the median response from 22.4 to 38.3 ms. Real data will compress less.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS · Measured</p>
@@ -105,7 +105,7 @@
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling · Provisional</p>
         <h3 id="trap-pdb-t">One autoscaler setting cut machine time about 9%</h3>
-        <p>A stricter autoscaler profile used about <strong>9% fewer</strong> machine-minutes in three matched pairs and 19% in the fourth, where system pods held a second machine for about an hour. All eight runs got back to <strong>one machine</strong>. A shorter test had pointed to a disruption rule instead; that rule is still untested.</p>
+        <p>A stricter autoscaler profile used about <strong>9% fewer</strong> machine-minutes in three of four matched pairs. The fourth showed 19%, because system pods held a second machine for about an hour. All eight runs got back to <strong>one machine</strong>. We have not tested disruption rules yet.</p>
       </article>
     </div>
     <p class="proto-note"><span class="pill amber">Not tested yet</span> Spot and GPU discounts. “Up to 91% off” leaves out restarts, saved checkpoints and data transfer. Measuring what is really left is next on our list.</p>

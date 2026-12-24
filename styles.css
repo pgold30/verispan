@@ -1121,3 +1121,32 @@ footer.site .wrap{display:block}
 @media(max-width:860px){.lab-wide .lab-detail-col p{border-top:0;padding-top:0;margin-top:0}}
 .table-notes{margin:14px 0 0;padding-left:18px;max-width:80ch}
 .table-notes li{margin:6px 0}
+
+/* v79: compact comparison */
+.buyer tbody th,.buyer tbody td{padding-block:11px}
+.buyer .grp th:first-child{width:auto;padding-block:9px;background:var(--paper-2);color:var(--teal);font-size:.88rem;font-weight:700;text-align:left}
+.buyer tbody+tbody .grp th{border-top:1px solid var(--line)}
+.fine{margin:12px 0 0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.fine summary{cursor:pointer;font-weight:650;color:var(--teal);padding:6px 0;width:max-content}
+.fine ul{list-style:none;padding:0;margin:4px 0 12px;columns:2;column-gap:32px}
+.fine li{break-inside:avoid;margin:0 0 6px}
+.fine ol.sources{columns:3;column-gap:28px;font-size:.78rem;margin:0}
+.fine ol.sources li{margin:0 0 2px;scroll-margin-top:96px}
+@media(max-width:780px){
+ .fine ul,.fine ol.sources{columns:1}
+ .buyer tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .buyer tbody th:first-child{padding:11px 14px 7px;background:none}
+ .buyer .grp th:first-child{padding-block:8px;background:var(--paper-2)}
+ .buyer tbody td{font-size:.78rem;padding:6px 2px 9px;border-top:0}
+ .buyer sup a{padding:0}
+ .buyer tbody tr+tr>td{border-top:0}
+ .buyer td:before{font-size:.68rem;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+ table.buyer td[data-brand="Verispan"] .stg{font-size:.68rem}
+}
+@media(max-width:700px){
+ .s-table.qa,.s-table.qa tbody{display:block}
+ .s-table.qa thead,.s-table.qa td:first-child{display:none}
+ .s-table.qa tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .s-table.qa tr:last-child{border-bottom:0}
+ .s-table.qa td{display:block;padding:2px 0;border:0;background:none}
+}

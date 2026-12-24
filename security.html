@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security &amp; Zero-Trust Review Sheet | Verispan</title>
+<title>Security review sheet | Verispan</title>
 <meta name="description" content="One-page printable answer sheet for the 10 security, privacy, and IAM questions banks and enterprises ask before a Verispan GKE pilot. Zero agents, zero write access, zero raw PII.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Security &amp; Zero-Trust Review Sheet | Verispan">
+<meta property="og:title" content="Security review sheet | Verispan">
 <meta property="og:description" content="Answers to the 10 security, privacy, and IAM questions banks and enterprises ask before a read-only GKE pilot.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/security.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=77">
+<link rel="stylesheet" href="styles.css?v=79">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,41 +35,35 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="pilot-scope.html">Pilot scope</a> / <span>Security sheet</span></nav>
     <p class="eyebrow">For security and privacy teams · Printable</p>
     <h1>Security review sheet</h1>
-    <p class="lead">Direct answers to 10 questions security, privacy and compliance teams ask before a read-only GKE pilot.</p>
+    <p class="lead">Short answers to the 10 questions security and privacy teams ask first.</p>
     <div class="facts"><span class="pill ok">No cluster agent</span><span class="pill ok">No write access</span><span class="pill ok">No raw personal data</span><span class="pill amber">No SOC 2 yet</span></div>
   </div>
 </div></section>
 
 <section class="wrap" style="padding:34px 24px 64px">
-  <div class="s-card" style="overflow-x:auto">
-    <table class="s-table">
+  <div style="overflow-x:auto">
+    <table class="s-table qa">
       <caption class="vh">Ten security and privacy review questions for a Verispan pilot</caption>
-      <thead><tr><th scope="col" style="width:4%">#</th><th scope="col" style="width:28%">Question</th><th scope="col">Direct Answer</th></tr></thead>
+      <thead><tr><th scope="col" style="width:4%">#</th><th scope="col" style="width:28%">Question</th><th scope="col">Answer</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><strong>Do we install an agent or DaemonSet?</strong></td><td><strong>No.</strong> Zero cluster agents, sidecars, DaemonSets, or MutatingWebhooks. Early pilots run 100% offline on customer-generated, redacted exports.</td></tr>
-        <tr><td>2</td><td><strong>Do you get IAM access or cloud credentials?</strong></td><td><strong>No.</strong> Never share service account keys, OAuth tokens, or cloud console logins. Your engineer runs read-only commands inside your own environment.</td></tr>
-        <tr><td>3</td><td><strong>Can Verispan modify production or auto-open PRs?</strong></td><td><strong>No.</strong> Read-only analysis only. Every YAML/<code>gcloud</code> remediation snippet is labeled <em>human review required — never auto-applied</em>, with a rollback trigger attached.</td></tr>
-        <tr><td>4</td><td><strong>What happens to our CSV on the website?</strong></td><td><strong>Nothing leaves your browser.</strong> <code>assessment.html</code> enforces a strict Content Security Policy (<code>connect-src 'none'</code>) — so the browser refuses to send data from the page.</td></tr>
-        <tr><td>5</td><td><strong>Can we inspect the collection script before running it?</strong></td><td><strong>Yes.</strong> Every line of our stdlib-only helper is public: <a href="tools/collect_redacted_summary.py">tools/collect_redacted_summary.py</a> (about 570 lines, zero pip installs, zero write APIs).</td></tr>
-        <tr><td>6</td><td><strong>How are emails, IPs, and PII kept out?</strong></td><td>Two layers: (a) <strong>strict column allowlist</strong> in <code>--csv</code> mode drops all unexpected columns (<code>email</code>, <code>user_id</code>, <code>order_id</code>, <code>labels</code>, <code>ip</code>); (b) <strong>fail-closed regex gate</strong> blocks emails, IPv4, IPv6, billing account IDs, <code>projects/...</code> URIs, and key/JWT prefixes before writing — without echoing the matched value.</td></tr>
-        <tr><td>7</td><td><strong>How are workload and team names anonymized?</strong></td><td>Per-run CSPRNG <strong>random aliases</strong> (e.g. <code>wl-b36c28</code>, <code>team-06b981</code>) — <em>not</em> deterministic unsalted SHA-256 hashes (which count as pseudonymization under GDPR). Optional <code>--save-map-local</code> stays inside your own VPC.</td></tr>
-        <tr><td>8</td><td><strong>Do you store raw customer billing exports or order rows?</strong></td><td><strong>No.</strong> Pilots use aggregate 30-day SKU totals with their dates and currency (<code>service, sku, gross_usd, credits_usd, promotions_usd</code>), node pool settings (machine type, disk, node counts, autoscaling) and Google’s own recommendations (type, estimated saving, current and suggested CPU) only. No individual transaction or order rows are requested or accepted.</td></tr>
-        <tr><td>9</td><td><strong>Do you have SOC 2, ISO 27001, or HIPAA today?</strong></td><td><strong>No.</strong> Verispan is an early-stage prototype with no formal compliance attestations, no hosted multi-tenant SaaS, and no paying customers. Zero-agent + zero-PII intake keeps Pilot #1 outside production risk and PII processing.</td></tr>
-        <tr><td>10</td><td><strong>How do we stop or delete everything?</strong></td><td>Stop sharing exports at any time. For any redacted pilot export sent to us by email/channel, request deletion and we delete local working copies immediately. (No persistent multi-tenant cloud database exists today.)</td></tr>
+        <tr><td>1</td><td><strong>Do we install an agent?</strong></td><td><strong>No.</strong> Nothing runs in your cluster: no agents, sidecars, DaemonSets or webhooks. Early pilots use redacted files that you export.</td></tr>
+        <tr><td>2</td><td><strong>Do you need access to our cloud?</strong></td><td><strong>No.</strong> Never send us keys, tokens or logins. Your engineer runs read-only commands in your own environment.</td></tr>
+        <tr><td>3</td><td><strong>Can you change production or open pull requests?</strong></td><td><strong>No.</strong> We only read and suggest. Every suggested fix needs a person to review it and comes with a way to undo it.</td></tr>
+        <tr><td>4</td><td><strong>What happens to a file we open on the website?</strong></td><td><strong>It stays in your browser.</strong> The page’s security policy (<code>connect-src 'none'</code>) stops it from sending data.</td></tr>
+        <tr><td>5</td><td><strong>Can we read the collection script first?</strong></td><td><strong>Yes.</strong> <a href="tools/collect_redacted_summary.py">The whole script is public</a>: about 570 lines, nothing extra to install, and it writes nothing to your cloud. Try it with <code>--sample</code> first.</td></tr>
+        <tr><td>6</td><td><strong>How do you keep personal data out?</strong></td><td><strong>Two checks.</strong> With <code>--csv</code>, only approved columns are kept. Then the script stops if it finds an email, IP address, billing account, project path or key, and never repeats what it found.</td></tr>
+        <tr><td>7</td><td><strong>How are workload and team names hidden?</strong></td><td><strong>Random codes</strong>, new on every run, such as <code>wl-b36c28</code>. They are not hashes of the real names. If you save the list that matches codes to names (<code>--save-map-local</code>), it stays with you.</td></tr>
+        <tr><td>8</td><td><strong>Do you store our raw bill or orders?</strong></td><td><strong>No.</strong> We use only 30-day totals per service, node pool settings and Google’s own recommendations. We don’t ask for or accept single orders or transactions.</td></tr>
+        <tr><td>9</td><td><strong>Do you have SOC 2, ISO 27001 or HIPAA?</strong></td><td><strong>Not today.</strong> Verispan is an early-stage prototype with no hosted service for customers and no paying customers yet.</td></tr>
+        <tr><td>10</td><td><strong>How do we stop and delete everything?</strong></td><td><strong>Stop sharing at any time.</strong> Ask us to delete the files you sent, and we delete our copies immediately. There is no shared customer database.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="commit-note" style="margin-top:24px">
-    <span class="pill line">Inspectable source</span>
-    <p>Read every line of the local intake script yourself — zero dependencies, zero cloud writes, includes <code>--sample</code> dry-run mode.</p>
-    <a href="tools/collect_redacted_summary.py">Open collect_redacted_summary.py →</a>
-  </div>
-
   <div class="s-card" style="margin-top:24px">
-    <p class="eyebrow">Post-CSV monthly checks · Least privilege</p>
-    <h2 style="margin:4px 0 8px">Read-Only Terraform IAM Role</h2>
-    <p class="small">Once an offline pilot succeeds, give your CISO this exact custom role — table reads limited to the billing export dataset, plus Monitoring metrics and GKE recommendations. <strong>Zero <code>container.*</code> write, zero Secrets access.</strong></p>
+    <p class="eyebrow">Only after a successful pilot</p>
+    <h2 style="margin:4px 0 8px">The read-only role for monthly checks</h2>
+    <p class="small">It can read your billing export, monitoring metrics and GKE recommendations. <strong>It can’t change your clusters or read secrets.</strong> Show your security team the exact Terraform:</p>
     <pre class="sql-win" tabindex="0" aria-label="Terraform for the read-only role"><code># Verispan read-only IAM (no write permissions, no Secret Manager access).
 # Table reads are limited to the billing export dataset by the dataset binding below.
 # The custom role must NOT include bigquery.tables.getData: at project level it reads every table.
