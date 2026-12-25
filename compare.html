@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="What each tool’s public documentation describes, with sources, and where Verispan fits: one record of service checks, payback and next actions. Reviewed December 2026.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=84">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=85">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -106,30 +106,29 @@
 
 <section class="fit-extra" aria-labelledby="proto-adds">
 <p class="eyebrow">Built in our private preview app · Not compared with other tools</p>
-<h2 id="proto-adds">What Verispan adds</h2>
+<div class="sec-head-row"><h2 id="proto-adds">What Verispan adds</h2><span class="pill ok">Implemented</span></div>
 <p class="small">Tested with fictional and lab data. No paying customers yet, and we haven’t compared these with other products.</p>
 <div class="fit-points">
-<div><span class="pill ok">Implemented</span><h3>Two bills, compared line by line</h3><p>See what moved per service and per 1,000 orders, before and after credits, with a page to print for finance. It warns you when the comparison is unfair, and never calls the result a proven saving.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Old problems are caught when they return</h3><p>Compares an earlier and a later settings export and flags costly settings that came back, with a suggested fix, a way to undo it and the query that checks the bill.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Savings are re-checked every month</h3><p>Each closed month is compared with the old and the accepted new cost per 1,000 verified orders. If savings fade or service slips, the claim pauses and earlier accepted months stay on record.</p></div>
-<div><span class="pill ok">Implemented</span><h3>One view for finance, one for engineering</h3><p>Finance sees how sure each saving is and what waiting costs, in a one-page brief to print. Engineering sees the suggested change, how to undo it and the access it needs.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Asks only what Google cannot know</h3><p>An unused disk needs no performance data, so it counts at once. A smaller machine waits until your team confirms that peak response times held, and the brief says the answer came from you.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Intake rejects what should not be there</h3><p>A CSV with names removed is screened in your browser. Emails, IP addresses, keys and project IDs are rejected without being repeated, and a minimal CSV never proves safety or cash savings.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Staff time and cash kept apart</h3><p>Work estimates keep staff time apart from cash cost. Missing effort shows as unknown, never $0.</p></div>
-<div><span class="pill ok">Implemented</span><h3>Planning never counts as proof</h3><p>Within a set number of engineering hours, a planner suggests what to try first. Its suggestions never count as proven savings.</p></div>
+<div><h3>Two bills, compared line by line</h3><p>See what moved per service and per 1,000 orders, before and after credits, with a page to print for finance. It warns you when the comparison is unfair, and never calls the result a proven saving.</p></div>
+<div><h3>Old problems are caught when they return</h3><p>Compares an earlier and a later settings export and flags costly settings that came back, with a suggested fix, a way to undo it and the query that checks the bill.</p></div>
+<div><h3>Savings are re-checked every month</h3><p>Each closed month is compared with the old and the accepted new cost per 1,000 verified orders. If savings fade or service slips, the claim pauses and earlier accepted months stay on record.</p></div>
+<div><h3>One view for finance, one for engineering</h3><p>Finance sees how sure each saving is and what waiting costs, in a one-page brief to print. Engineering sees the suggested change, how to undo it and the access it needs.</p></div>
+<div><h3>Asks only what Google cannot know</h3><p>An unused disk needs no performance data, so it counts at once. A smaller machine waits until your team confirms that peak response times held, and the brief says the answer came from you.</p></div>
+<div><h3>Intake rejects what should not be there</h3><p>A CSV with names removed is screened in your browser. Emails, IP addresses, keys and project IDs are rejected without being repeated, and a minimal CSV never proves safety or cash savings.</p></div>
+<div><h3>Staff time and cash kept apart</h3><p>Work estimates keep staff time apart from cash cost. Missing effort shows as unknown, never $0.</p></div>
+<div><h3>Planning never counts as proof</h3><p>Within a set number of engineering hours, a planner suggests what to try first. Its suggestions never count as proven savings.</p></div>
 </div>
 <div class="coop" id="cooperative-mode">
-  <p style="margin-bottom:6px"><span class="pill amber">Implemented · opt-in, off by default</span></p>
-  <h3>Team progress: no leaderboards, no blame</h3>
+  <div class="sec-head-row"><h3>Team progress: no leaderboards, no blame</h3><span class="pill amber">Opt-in · off by default</span></div>
   <p class="small">An optional part of the private preview app. Engineering and finance share one goal: savings that keep the service safe. It credits teams for savings that last 30 days, and for holding a change that was unsafe or cost more than it saved. Teams appear only as random names, with no scores or rankings, and can opt out at any time. Not compared with other tools or tested with customers yet.</p>
 </div>
 <div class="coop" id="roadmap">
   <p class="eyebrow">On the roadmap · Not built yet</p>
-  <h3>What comes next</h3>
-  <div class="fit-points">
-    <div><span class="pill wait">Planned</span><h3>Automatic read-only Google Cloud sync</h3><p>Keyless Workload Identity and an authorized BigQuery view so monthly bill checks run without manual CSV exports.</p></div>
-    <div><span class="pill wait">Planned</span><h3>Pull-request pre-merge checks</h3><p>Flag costly Terraform and Helm traps directly in a PR comment, then check the same change on the bill 30 days later.</p></div>
-    <div><span class="pill wait">Planned</span><h3>SSO sign-offs &amp; multi-tenant history</h3><p>Verified Engineering and Finance identities with persistent audit records for ongoing enterprise use.</p></div>
+  <div class="sec-head-row"><h3>What comes next</h3><span class="pill wait">Planned</span></div>
+  <div class="fit-points cols-3">
+    <div><h3>Automatic read-only Google Cloud sync</h3><p>Keyless Workload Identity and an authorized BigQuery view so monthly bill checks run without manual CSV exports.</p></div>
+    <div><h3>Pull-request pre-merge checks</h3><p>Flag costly Terraform and Helm traps directly in a PR comment, then check the same change on the bill 30 days later.</p></div>
+    <div><h3>SSO sign-offs &amp; multi-tenant history</h3><p>Verified Engineering and Finance identities with persistent audit records for ongoing enterprise use.</p></div>
   </div>
   <p class="small">AWS, Azure, and Oracle Cloud wait until after Google Cloud is proven with paying customers. No delivery dates promised yet.</p>
 </div>

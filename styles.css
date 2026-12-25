@@ -1183,3 +1183,8 @@ header.site :focus-visible{outline-color:#5eead4}
 .receipt-paper .hit{color:var(--teal);border-top:2px solid var(--ink)}
 .receipt-paper figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.5}
 @media(max-width:860px){.receipt-grid{grid-template-columns:minmax(0,1fr);gap:28px}.receipt-paper{padding:22px 18px}}
+
+.sec-head-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.sec-head-row h2,.sec-head-row h3{margin:0}
+.fit-points.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.fit-points.cols-3{grid-template-columns:1fr}}
