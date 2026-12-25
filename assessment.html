@@ -61,7 +61,7 @@ k8=json.loads(s.check_output(["kubectl","get","svc,pdb","-n",NS,"-o","json"]))
 sq=json.loads(s.run(["gcloud","sql","instances","list","--quiet","--format=json(name,settings.availabilityType,settings.userLabels)"],capture_output=True).stdout or "[]")
 print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_sql_instances":sq},indent=2))' &gt; gke-export.json</code></pre>
     <div class="helper-actions"><button type="button" id="copy-kubectl">Copy command</button><span class="small" id="copy-kubectl-note" role="status"></span></div>
-    <p class="small">Read-only. It does not export Secrets or ConfigMaps. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
+    <p class="small">Read-only. It does not export Secrets or ConfigMaps, but full <code>nodePools</code> JSON can include instance metadata, startup scripts, and service account emails — review <code>gke-export.json</code> before sharing. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
   </details>
   <label for="gke-input" class="gke-label">Paste your <code>gcloud</code> or <code>kubectl</code> JSON (max 256 KB)</label>
   <textarea id="gke-input" class="gke-input" rows="8" spellcheck="false" placeholder='{"nodePools": [...], "items": [...]}'></textarea>
@@ -97,14 +97,15 @@ print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_
 </details>
 <details class="helper-box" id="bq-helper">
   <summary>Where do I get those 4 numbers? Copy read-only BigQuery command</summary>
-  <p class="small">Run this yourself in Cloud Shell or BigQuery Console — zero credentials leave your account. Replace the table, workload label and dates with your own.</p>
-  <pre class="sql-win"><code id="bq-cmd">bq query --use_legacy_sql=false --format=csv '
+  <p class="small">Run this yourself in Cloud Shell or BigQuery Console — zero credentials leave your account. Replace the table, workload label and dates with your own. On a shared billing-account export table, also add <code>AND project.id = "YOUR_PROJECT"</code> so rows from other projects are excluded.</p>
+  <pre class="sql-win"><code id="bq-cmd">bq query --use_legacy_sql=false --maximum_bytes_billed=1073741824 --format=csv '
 SELECT
   IF(usage_start_time &lt; TIMESTAMP("2026-12-01"), "prior", "current") AS period,
   ROUND(SUM(cost), 2) AS gross_usd_before_credits
 FROM `YOUR_PROJECT.YOUR_DATASET.gcp_billing_export_resource_v1_XXXXXX`
 WHERE usage_start_time &gt;= TIMESTAMP("2026-11-01")
   AND usage_start_time &lt;  TIMESTAMP("2027-01-01")
+  AND project.id = "YOUR_PROJECT"
   AND EXISTS (SELECT 1 FROM UNNEST(labels) l WHERE l.key = "app" AND l.value = "YOUR_WORKLOAD")
 GROUP BY 1 ORDER BY 1'</code></pre>
   <div class="helper-actions"><button type="button" id="copy-bq">Copy command</button><span class="small" id="copy-bq-note" role="status"></span></div>

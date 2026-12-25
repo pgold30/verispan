@@ -48,6 +48,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import datetime, timezone
+import hashlib
 import itertools
 import json
 import re
@@ -95,7 +97,44 @@ ALLOWED_CSV_COLUMNS = frozenset({
 # Machine, disk and profile names are plain Google product words; anything else is dropped.
 SETTING_WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,39}")
 
+# Strict regex allowlists for BigQuery table and project filter inputs
+BILLING_TABLE_RE = re.compile(r"^[a-z][a-z0-9-]{1,62}\.[A-Za-z_][A-Za-z0-9_]{0,1023}\.[A-Za-z_][A-Za-z0-9_]{0,1023}$")
+PROJECT_FILTER_RE = re.compile(r"^[a-z][a-z0-9-]{1,62}$")
+DEFAULT_MAX_BYTES_BILLED = 1073741824  # 1 GiB
+BQ_SKU_LIMIT = 500
+REDACTION_PATTERNS_CHECKED = [
+    "project_id",
+    "email",
+    "ipv4",
+    "ipv6",
+    "billing_id",
+    "secret_or_token",
+    "project_uri",
+]
+
 MAX_CSV_BYTES = 10 * 1024 * 1024  # 10 MiB local guard
+
+
+def _tool_sha256() -> str:
+    return hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest()
+
+
+def _build_redaction_manifest(
+    *,
+    project_filter_applied: bool,
+    max_bytes_billed: int | None,
+    columns_dropped: int,
+    truncated_sku_count: int = 0,
+) -> dict[str, Any]:
+    return {
+        "tool_sha256": _tool_sha256(),
+        "project_filter_applied": project_filter_applied,
+        "max_bytes_billed": max_bytes_billed,
+        "columns_dropped": columns_dropped,
+        "truncated_sku_count": truncated_sku_count,
+        "patterns_checked": list(REDACTION_PATTERNS_CHECKED),
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
 
 
 class AliasMap:
@@ -166,6 +205,9 @@ def assert_redacted(payload: dict[str, Any], project_id: str | None = None) -> N
 
 def _to_decimal(raw: Any, default: str = "0") -> Decimal:
     txt = str(raw if raw not in (None, "") else default).strip()
+    # Handle comma-formatted amounts such as "1,200.50" or "-1,234,567.89"
+    if re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?", txt):
+        txt = txt.replace(",", "")
     try:
         val = Decimal(txt)
     except InvalidOperation as exc:
@@ -244,8 +286,12 @@ def summarize_cluster(cluster: dict[str, Any], aliases: AliasMap) -> dict[str, A
         disk = cfg.get("bootDisk") or {}
         scaling = pool.get("autoscaling") or {}
         enabled = scaling.get("enabled") is True
-        low = _count(scaling.get("totalMinNodeCount")) or _count(scaling.get("minNodeCount")) or 0
-        high = _count(scaling.get("totalMaxNodeCount")) or _count(scaling.get("maxNodeCount")) or 0
+        total_min = _count(scaling.get("totalMinNodeCount"))
+        zone_min = _count(scaling.get("minNodeCount"))
+        total_max = _count(scaling.get("totalMaxNodeCount"))
+        zone_max = _count(scaling.get("maxNodeCount"))
+        low = total_min if total_min is not None else (zone_min if zone_min is not None else 0)
+        high = total_max if total_max is not None else (zone_max if zone_max is not None else 0)
         pools.append({
             "pool": aliases.alias("pool", str(pool.get("name") or "")),
             "machine_type": _word(cfg.get("machineType")),
@@ -259,7 +305,7 @@ def summarize_cluster(cluster: dict[str, Any], aliases: AliasMap) -> dict[str, A
             "autoscaling_enabled": enabled,
             "min_nodes": low if enabled else None,
             "max_nodes": high if enabled else None,
-            "limits_apply_to": ("whole pool" if _count(scaling.get("totalMaxNodeCount")) else "each zone") if enabled else None,
+            "limits_apply_to": ("whole pool" if total_max is not None else "each zone") if enabled else None,
             # Autopilot manages its own nodes, so the question does not apply there.
             "pool_can_shrink": None if autopilot else enabled and high > low,
         })
@@ -296,6 +342,7 @@ def collect_sample() -> dict[str, Any]:
             {"service": "Compute Engine", "sku": "Hyperdisk Balanced IOPS in Iowa", "gross_usd": 48.20, "credits_usd": 0.0},
         ],
         "bigquery_period": {"first_hour": "2026-11-01T00:00:00Z", "last_hour": "2026-12-01T00:00:00Z"},
+        "bigquery_currency": "USD",
         "gke_settings": {
             "cluster": "cluster-sample-a",
             "autopilot": False,
@@ -319,6 +366,11 @@ def collect_sample() -> dict[str, Any]:
             }],
         },
         "redaction_verified": True,
+        "redaction_manifest": _build_redaction_manifest(
+            project_filter_applied=False,
+            max_bytes_billed=None,
+            columns_dropped=0,
+        ),
     }
 
 
@@ -328,6 +380,9 @@ def collect_from_csv(
     project_id: str | None = None,
 ) -> dict[str, Any]:
     """Allowlist columns from a local CSV, alias identifiers randomly, aggregate SKUs."""
+    # Check file size BEFORE reading full bytes into memory
+    if csv_path.stat().st_size > MAX_CSV_BYTES:
+        raise ValueError(f"CSV exceeds {MAX_CSV_BYTES} byte local limit.")
     raw_bytes = csv_path.read_bytes()
     if len(raw_bytes) > MAX_CSV_BYTES:
         raise ValueError(f"CSV exceeds {MAX_CSV_BYTES} byte local limit.")
@@ -348,11 +403,21 @@ def collect_from_csv(
     split = "promotions_usd" in kept_headers
     recs_out: list[dict[str, Any]] = []
     unit_rows: list[dict[str, Any]] = []
+    sku_currencies: set[str] = set()
+    rec_currencies: set[str] = set()
 
     for row_raw in reader:
         row = {k.strip().lower(): (v or "").strip() for k, v in row_raw.items() if k and k.strip().lower() in ALLOWED_CSV_COLUMNS}
+        raw_cur = (row.get("currency") or "").strip().upper()
+        valid_cur = raw_cur if (len(raw_cur) == 3 and raw_cur.isalpha()) else None
 
         if row.get("service") or row.get("sku"):
+            if valid_cur:
+                sku_currencies.add(valid_cur)
+                if len(sku_currencies) > 1:
+                    raise ValueError(
+                        f"Mixed currencies in CSV SKU rows ({', '.join(sorted(sku_currencies))}); cannot sum safely."
+                    )
             svc = redact_text(row.get("service") or "Unknown Service", project_id)
             sku = redact_text(row.get("sku") or "Unknown SKU", project_id)
             gross = _to_decimal(row.get("gross_usd"), "0")
@@ -368,9 +433,8 @@ def collect_from_csv(
             team_alias = aliases.alias("team", row.get("owner", ""))
             proj_amt = _to_decimal(row.get("projected_monthly_usd"), "0")
             units = int(proj_amt.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-            currency = (row.get("currency") or "USD").upper()[:3]
-            if not currency.isalpha():
-                currency = "USD"
+            currency = valid_cur or "USD"
+            rec_currencies.add(currency)
             rec: dict[str, Any] = {
                 "id": aliases.alias("rec", f"{subtype}:{row.get('workload', '')}:{len(recs_out)}"),
                 "recommenderSubtype": subtype,
@@ -399,6 +463,12 @@ def collect_from_csv(
                 "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
             })
 
+    billing_currency: str | None = (
+        next(iter(sku_currencies))
+        if len(sku_currencies) == 1
+        else (next(iter(rec_currencies)) if len(rec_currencies) == 1 else None)
+    )
+
     skus_out = [
         {
             "service": svc,
@@ -417,7 +487,13 @@ def collect_from_csv(
         "dropped_non_allowlisted_columns": dropped_count,
         "recommendations": recs_out,
         "bigquery_aggregate_skus": skus_out,
+        "bigquery_currency": billing_currency,
         "redaction_verified": True,
+        "redaction_manifest": _build_redaction_manifest(
+            project_filter_applied=False,
+            max_bytes_billed=None,
+            columns_dropped=dropped_count,
+        ),
     }
     if unit_rows:
         payload["unit_economics_aggregates"] = unit_rows
@@ -433,7 +509,20 @@ def collect_live_readonly(
     aliases: AliasMap,
     cluster: str | None = None,
     cluster_location: str | None = None,
+    project_filter: str | None = None,
+    maximum_bytes_billed: int = DEFAULT_MAX_BYTES_BILLED,
 ) -> dict[str, Any]:
+    if maximum_bytes_billed <= 0:
+        raise ValueError("maximum_bytes_billed must be a positive integer.")
+    if billing_table and not BILLING_TABLE_RE.fullmatch(billing_table):
+        raise ValueError(
+            "Invalid --billing-table format; expected strict project.dataset.table identifier."
+        )
+    if project_filter and not PROJECT_FILTER_RE.fullmatch(project_filter):
+        raise ValueError(
+            "Invalid --project-filter value; expected a valid GCP project ID."
+        )
+
     recs_out: list[dict[str, Any]] = []
     # 1. Read-only GKE / Compute recommender listing (no write calls)
     recommenders = (
@@ -475,7 +564,16 @@ def collect_live_readonly(
     skus: list[dict[str, Any]] = []
     period: dict[str, str] | None = None
     billing_currency: str | None = None
+    truncated_sku_count = 0
     if billing_table:
+        if project_filter:
+            where_project = f" AND project.id = '{project_filter}'"
+        else:
+            where_project = ""
+            sys.stderr.write(
+                "Warning: --project-filter omitted; if this is a shared billing-account export table, "
+                "rows from every project will be aggregated.\n"
+            )
         query = (
             "SELECT service.description AS service, sku.description AS sku, "
             # The columns are called _usd for older readers. The amounts are in the billing account's currency, named here.
@@ -484,22 +582,33 @@ def collect_live_readonly(
             "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c)), 2) AS credits_usd, "
             # Trial, promotional and free-tier credits apart, so that commitment discounts count as part of the price.
             "ROUND(SUM((SELECT IFNULL(SUM(c.amount), 0) FROM UNNEST(credits) c WHERE c.type IN ('PROMOTION', 'FREE_TIER'))), 2) AS promotions_usd, "
-            # The whole period, not only that of the 100 lines kept: a new export can hold less than 30 days.
+            # The whole period, not only that of the kept lines: a new export can hold less than 30 days.
             "FORMAT_TIMESTAMP('%Y-%m-%dT%H:00:00Z', MIN(MIN(usage_start_time)) OVER ()) AS first_hour, "
-            "FORMAT_TIMESTAMP('%Y-%m-%dT%H:00:00Z', MAX(MAX(usage_end_time)) OVER ()) AS last_hour "
+            "FORMAT_TIMESTAMP('%Y-%m-%dT%H:00:00Z', MAX(MAX(usage_end_time)) OVER ()) AS last_hour, "
+            "COUNT(*) OVER () AS total_skus "
             f"FROM `{billing_table}` "
-            "WHERE usage_start_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY) "
-            "GROUP BY 1, 2 ORDER BY gross_usd DESC LIMIT 100"
+            f"WHERE usage_start_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY){where_project} "
+            f"GROUP BY 1, 2 ORDER BY gross_usd DESC LIMIT {BQ_SKU_LIMIT}"
         )
         raw_bq = _run_readonly([
-            "bq", "query", f"--project_id={project}", "--use_legacy_sql=false", "--format=json", "--quiet", query
+            "bq", "query",
+            f"--project_id={project}",
+            "--use_legacy_sql=false",
+            f"--maximum_bytes_billed={maximum_bytes_billed}",
+            "--format=json",
+            "--quiet",
+            query,
         ])
-        for row in json.loads(raw_bq or "[]"):
+        bq_rows = json.loads(raw_bq or "[]")
+        total_skus = None
+        for row in bq_rows:
             code = str(row.get("currency") or "")
             if len(code) == 3 and code.isalpha() and code.isupper():
                 billing_currency = code
             if period is None and HOUR_RE.fullmatch(str(row.get("first_hour"))) and HOUR_RE.fullmatch(str(row.get("last_hour"))):
                 period = {"first_hour": row["first_hour"], "last_hour": row["last_hour"]}
+            if total_skus is None:
+                total_skus = _count(row.get("total_skus"))
             skus.append({
                 "service": redact_text(row.get("service", ""), project),
                 "sku": redact_text(row.get("sku", ""), project),
@@ -507,6 +616,12 @@ def collect_live_readonly(
                 "credits_usd": float(_to_decimal(row.get("credits_usd"), "0").quantize(Decimal("0.01"))),
                 "promotions_usd": float(_to_decimal(row.get("promotions_usd"), "0").quantize(Decimal("0.01"))),
             })
+        if total_skus is not None and total_skus > len(skus):
+            truncated_sku_count = total_skus - len(skus)
+            sys.stderr.write(
+                f"Note: {truncated_sku_count} tail SKU row(s) omitted above LIMIT {BQ_SKU_LIMIT} "
+                f"({len(skus)} of {total_skus} returned).\n"
+            )
 
     # 3. Optional read-only settings of one cluster (allowlisted fields only, names aliased)
     settings: dict[str, Any] | None = None
@@ -529,6 +644,12 @@ def collect_live_readonly(
         "bigquery_currency": billing_currency,
         "gke_settings": settings,
         "redaction_verified": True,
+        "redaction_manifest": _build_redaction_manifest(
+            project_filter_applied=bool(project_filter),
+            max_bytes_billed=maximum_bytes_billed if billing_table else None,
+            columns_dropped=0,
+            truncated_sku_count=truncated_sku_count,
+        ),
     }
     assert_redacted(payload, project)
     return payload
@@ -542,7 +663,9 @@ def main() -> int:
     ap.add_argument("--csv", default=None, help="Local CSV path to scrub via strict column allowlist + random aliases")
     ap.add_argument("--project", default=None, help="GCP project ID (stripped from output; required for live mode)")
     ap.add_argument("--region", default="us-central1", help="Region to read recommendations from, including its zones; a single zone also works")
-    ap.add_argument("--billing-table", default=None, help="Optional BigQuery billing export table (aggregate SKUs only)")
+    ap.add_argument("--billing-table", default=None, help="Optional BigQuery billing export table (project.dataset.table; aggregate SKUs only)")
+    ap.add_argument("--project-filter", default=None, help="Optional project.id filter for shared BigQuery billing export tables")
+    ap.add_argument("--maximum-bytes-billed", type=int, default=DEFAULT_MAX_BYTES_BILLED, help="BigQuery scan cap in bytes (default: 1073741824 / 1 GiB)")
     ap.add_argument("--cluster", default=None, help="Optional GKE cluster to read node pool settings from (name is aliased)")
     ap.add_argument("--cluster-location", default=None, help="Region or zone of --cluster (defaults to --region)")
     ap.add_argument("--save-map-local", default=None, help="Optional LOCAL-ONLY alias lookup file (never send to Verispan)")
@@ -559,7 +682,16 @@ def main() -> int:
     else:
         if not args.project:
             ap.error("Provide --csv <file>, --project <ID>, or --sample for offline dry-run.")
-        data = collect_live_readonly(args.project, args.region, args.billing_table, aliases, args.cluster, args.cluster_location)
+        data = collect_live_readonly(
+            args.project,
+            args.region,
+            args.billing_table,
+            aliases,
+            args.cluster,
+            args.cluster_location,
+            project_filter=args.project_filter,
+            maximum_bytes_billed=args.maximum_bytes_billed,
+        )
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)

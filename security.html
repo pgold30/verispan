@@ -50,7 +50,7 @@
         <tr><td>2</td><td><strong>Do you need access to our cloud?</strong></td><td><strong>No.</strong> Never send us keys, tokens or logins. Your engineer runs read-only commands in your own environment.</td></tr>
         <tr><td>3</td><td><strong>Can you change production or open pull requests?</strong></td><td><strong>No.</strong> We only read and suggest. Every suggested fix needs a person to review it and comes with a way to undo it.</td></tr>
         <tr><td>4</td><td><strong>What happens to a file we open on the website?</strong></td><td><strong>It stays in your browser.</strong> The page’s security policy (<code>connect-src 'none'</code>) stops it from sending data.</td></tr>
-        <tr><td>5</td><td><strong>Can we read the collection script first?</strong></td><td><strong>Yes.</strong> <a href="tools/collect_redacted_summary.py">The whole script is public</a>: about 570 lines, nothing extra to install, and it writes nothing to your cloud. Try it with <code>--sample</code> first.</td></tr>
+        <tr><td>5</td><td><strong>Can we read the collection script first?</strong></td><td><strong>Yes.</strong> <a href="tools/collect_redacted_summary.py">The whole script is public</a>: about 715 lines, nothing extra to install, and it writes nothing to your cloud. Every output includes a <code>redaction_manifest</code> header recording the script hash, scan cap, project filter status, and checks run. Try it with <code>--sample</code> first.</td></tr>
         <tr><td>6</td><td><strong>How do you keep personal data out?</strong></td><td><strong>Two checks.</strong> With <code>--csv</code>, only approved columns are kept. Then the script stops if it finds an email, IP address, billing account, project path or key, and never repeats what it found.</td></tr>
         <tr><td>7</td><td><strong>How are workload and team names hidden?</strong></td><td><strong>Random codes</strong>, new on every run, such as <code>wl-b36c28</code>. They are not hashes of the real names. If you save the list that matches codes to names (<code>--save-map-local</code>), it stays with you.</td></tr>
         <tr><td>8</td><td><strong>Do you store our raw bill or orders?</strong></td><td><strong>No.</strong> We use only 30-day totals per service, node pool settings and Google’s own recommendations. We don’t ask for or accept single orders or transactions.</td></tr>
@@ -65,19 +65,78 @@
     <h2 style="margin:4px 0 8px">The read-only role for monthly checks</h2>
     <p class="small">It can read your billing export, monitoring metrics and GKE recommendations. <strong>It can’t change your clusters or read secrets.</strong> Show your security team the exact Terraform:</p>
     <pre class="sql-win" tabindex="0" aria-label="Terraform for the read-only role"><code># Verispan read-only IAM (no write permissions, no Secret Manager access).
-# Table reads are limited to the billing export dataset by the dataset binding below.
+# Default posture: scope billing reads to a single AUTHORIZED VIEW (set
+# billing_authorized_view_id) rather than granting dataset-wide access.
 # The custom role must NOT include bigquery.tables.getData: at project level it reads every table.
-variable "project_id" { type = string }
-variable "billing_export_dataset_id" { type = string }
-variable "verispan_reader_sa_email" { type = string }
+#
+# Cost guardrail note: BigQuery IAM conditions do not cap bytes scanned directly.
+# Always pass --maximum_bytes_billed (default 1073741824 / 1 GiB in collect_redacted_summary.py)
+# on every query job, and optionally attach a dedicated BigQuery query reservation.
+#
+# Workload Identity Federation (WIF): preferred over long-lived JSON keys.
+# Set enable_wif = true plus wif_issuer_uri and wif_allowed_principal_subject
+# to bind your external IdP / CI identity directly to the reader service account.
 
+variable "project_id" {
+  type        = string
+  description = "GCP project ID that hosts the billing export / monitored resources."
+}
+
+variable "billing_export_dataset_id" {
+  type        = string
+  description = "BigQuery dataset containing the billing export or authorized view."
+}
+
+variable "verispan_reader_sa_email" {
+  type        = string
+  description = "Dedicated read-only service account email (no keys stored outside customer VPC)."
+}
+
+variable "billing_authorized_view_id" {
+  type        = string
+  default     = ""
+  description = "Recommended: table/view ID of an authorized view restricted to one project and aggregate columns. Leave empty only if falling back to dataset-level read access."
+}
+
+variable "enable_wif" {
+  type        = bool
+  default     = false
+  description = "Optional: create a Workload Identity Federation pool and provider for keyless impersonation."
+}
+
+variable "wif_pool_id" {
+  type        = string
+  default     = "verispan-readonly-pool"
+  description = "Workload Identity Pool ID when enable_wif = true."
+}
+
+variable "wif_issuer_uri" {
+  type        = string
+  default     = ""
+  description = "OIDC issuer URI for Workload Identity Federation when enable_wif = true."
+}
+
+variable "wif_allowed_principal_subject" {
+  type        = string
+  default     = ""
+  description = "Exact OIDC subject allowed to impersonate verispan_reader_sa_email when enable_wif = true."
+}
+
+# Reconciled with tools/collect_redacted_summary.py and docs/agentless-onboarding.md.
+# Optional future roles (NOT granted here by default): roles/clouddeploy.viewer,
+# roles/logging.viewAccessor (scoped log view for clouddeploy.googleapis.com only).
 resource "google_project_iam_custom_role" "verispan_readonly" {
   project = var.project_id
   role_id = "verispanReadOnlyAudit"
   title   = "Verispan Read-Only FinOps Verification"
   permissions = [
     "bigquery.jobs.create",
+    "compute.zones.list",
+    "container.clusters.get",
     "monitoring.timeSeries.list",
+    "recommender.computeDiskIdleResourceRecommendations.list",
+    "recommender.computeInstanceIdleResourceRecommendations.list",
+    "recommender.computeInstanceMachineTypeRecommendations.list",
     "recommender.containerDiagnosisInsights.list",
     "recommender.containerDiagnosisRecommendations.list",
   ]
@@ -89,11 +148,55 @@ resource "google_project_iam_member" "verispan_readonly" {
   member  = "serviceAccount:${var.verispan_reader_sa_email}"
 }
 
+# Preferred: authorized-view-only read access (set billing_authorized_view_id).
+resource "google_bigquery_table_iam_member" "verispan_billing_view_ro" {
+  count      = var.billing_authorized_view_id != "" ? 1 : 0
+  project    = var.project_id
+  dataset_id = var.billing_export_dataset_id
+  table_id   = var.billing_authorized_view_id
+  role       = "roles/bigquery.dataViewer"
+  member     = "serviceAccount:${var.verispan_reader_sa_email}"
+}
+
+# Fallback only when no authorized view is configured yet.
+# Prefer setting billing_authorized_view_id so Verispan never sees unrelated tables.
 resource "google_bigquery_dataset_iam_member" "verispan_billing_ro" {
+  count      = var.billing_authorized_view_id == "" ? 1 : 0
   project    = var.project_id
   dataset_id = var.billing_export_dataset_id
   role       = "roles/bigquery.dataViewer"
   member     = "serviceAccount:${var.verispan_reader_sa_email}"
+}
+
+# Optional keyless Workload Identity Federation (zero static service account JSON keys).
+resource "google_iam_workload_identity_pool" "verispan" {
+  count                     = var.enable_wif ? 1 : 0
+  project                   = var.project_id
+  workload_identity_pool_id = var.wif_pool_id
+  display_name              = "Verispan Read-Only Pool"
+  description               = "Short-lived federated identities for read-only Verispan checks."
+}
+
+resource "google_iam_workload_identity_pool_provider" "verispan_oidc" {
+  count                              = var.enable_wif ? 1 : 0
+  project                            = var.project_id
+  workload_identity_pool_id          = google_iam_workload_identity_pool.verispan[0].workload_identity_pool_id
+  workload_identity_pool_provider_id = "verispan-oidc"
+  display_name                       = "Verispan OIDC Provider"
+  attribute_mapping = {
+    "google.subject" = "assertion.sub"
+  }
+  attribute_condition = "assertion.sub == '${var.wif_allowed_principal_subject}'"
+  oidc {
+    issuer_uri = var.wif_issuer_uri
+  }
+}
+
+resource "google_service_account_iam_member" "verispan_wif_user" {
+  count              = var.enable_wif ? 1 : 0
+  service_account_id = "projects/${var.project_id}/serviceAccounts/${var.verispan_reader_sa_email}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principal://iam.googleapis.com/${google_iam_workload_identity_pool.verispan[0].name}/subject/${var.wif_allowed_principal_subject}"
 }</code></pre>
   </div>
 
