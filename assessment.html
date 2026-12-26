@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-assessment.png">
 <meta name="twitter:image:alt" content="Verispan free assessment card: runs locally in your browser, no upload and no account.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=84">
+<link rel="stylesheet" href="styles.css?v=85">
 <link rel="stylesheet" href="assessment.css?v=13">
 <script defer src="assessment.js?v=5"></script>
 <script defer src="gke-check.js?v=8"></script>
@@ -32,7 +32,7 @@
 <div class="tool-links"><a class="back" href="demo/hub-audit.html">Sample audit</a><a class="back" href="./">Back to site</a></div>
 </div></header>
 <main class="wrap">
-<p class="eyebrow">Free check · Runs in your browser</p>
+<p class="eyebrow">Free check that runs in your browser</p>
 <h1>Spot GKE billing traps in 60 seconds.</h1>
 <p class="lead">See which settings could stop a saving from reaching your bill. No agent, no login and no upload.</p>
 <noscript>This assessment requires JavaScript to calculate results in your browser.</noscript>
@@ -61,18 +61,18 @@ k8=json.loads(s.check_output(["kubectl","get","svc,pdb","-n",NS,"-o","json"]))
 sq=json.loads(s.run(["gcloud","sql","instances","list","--quiet","--format=json(name,settings.availabilityType,settings.userLabels)"],capture_output=True).stdout or "[]")
 print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_sql_instances":sq},indent=2))' &gt; gke-export.json</code></pre>
     <div class="helper-actions"><button type="button" id="copy-kubectl">Copy command</button><span class="small" id="copy-kubectl-note" role="status"></span></div>
-    <p class="small">Read-only. It does not export Secrets or ConfigMaps, but full <code>nodePools</code> JSON can include instance metadata, startup scripts, and service account emails — review <code>gke-export.json</code> before sharing. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
+    <p class="small">Read-only. It does not export Secrets or ConfigMaps, but full <code>nodePools</code> JSON can include instance metadata, startup scripts, and service account emails. Review <code>gke-export.json</code> before sharing. Open <code>gke-export.json</code> and paste it below (or paste any single <code>gcloud</code> / <code>kubectl -o json</code> output). Nothing leaves this tab.</p>
   </details>
   <label for="gke-input" class="gke-label">Paste your <code>gcloud</code> or <code>kubectl</code> JSON (max 256 KB)</label>
   <textarea id="gke-input" class="gke-input" rows="8" spellcheck="false" placeholder='{"nodePools": [...], "items": [...]}'></textarea>
   <div class="gke-actions">
-    <button type="button" id="gke-run" class="btn primary quick-btn">Check my export →</button>
+    <button type="button" id="gke-run" class="btn primary quick-btn">Check my export</button>
     <span class="small">Stays in this tab. Emails, IP addresses and project names are never shown back.</span>
   </div>
   <p id="gke-error" class="gke-error" role="alert" hidden></p>
   <div id="gke-next" class="gke-next" hidden>
     <div><h2 id="gke-next-title">Want the fix for one of these?</h2><p>This check shows where to look, not a dollar amount. Bring one finding to a free 15-minute call. The full review includes suggested fixes and is free for the first 3 design partners.</p></div>
-    <div class="book"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Book a 15-minute call →</a><a href="demo/hub-audit.html">See a sample audit</a></div>
+    <div class="book"><a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a><a href="demo/hub-audit.html">See a sample audit</a></div>
   </div>
 </section>
 
@@ -84,7 +84,7 @@ print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_
 <input id="file" type="file" accept=".csv,text/csv" hidden>
 <a href="verispan-template.csv" download>Get template ↓</a>
 </div>
-<p class="small instructions">Runs 100% locally in your browser — network blocked by policy. Pick a sample, <strong>type 4 totals below</strong>, or open a CSV. Use verified orders and USD before credits.</p>
+<p class="small instructions">Runs only in your browser. The page cannot send anything. Pick a sample, <strong>type 4 totals below</strong>, or open a CSV. Use verified orders and USD before credits.</p>
 <details class="helper-box" id="quick-box">
   <summary>Enter 4 numbers directly (no CSV needed)</summary>
   <form id="quick-form" class="quick-grid">
@@ -92,12 +92,12 @@ print(json.dumps({"cluster":cl,"nodePools":np,"items":k8.get("items",[]),"cloud_
     <label>Current orders<input id="q-curr-n" type="number" min="1" step="1" value="1300000" required></label>
     <label>Prior USD (before credits)<input id="q-prior-usd" type="number" min="0" step="any" value="10000" required></label>
     <label>Current USD (before credits)<input id="q-curr-usd" type="number" min="0" step="any" value="11700" required></label>
-    <button type="submit" class="btn primary quick-btn">Run local check →</button>
+    <button type="submit" class="btn primary quick-btn">Run local check</button>
   </form>
 </details>
 <details class="helper-box" id="bq-helper">
   <summary>Where do I get those 4 numbers? Copy read-only BigQuery command</summary>
-  <p class="small">Run this yourself in Cloud Shell or BigQuery Console — zero credentials leave your account. Replace the table, workload label and dates with your own. On a shared billing-account export table, also add <code>AND project.id = "YOUR_PROJECT"</code> so rows from other projects are excluded.</p>
+  <p class="small">Run this yourself in Cloud Shell or the BigQuery console. No credentials leave your account. Replace the table, workload label and dates with your own. On a shared billing-account export table, also add <code>AND project.id = "YOUR_PROJECT"</code> so rows from other projects are excluded.</p>
   <pre class="sql-win"><code id="bq-cmd">bq query --use_legacy_sql=false --maximum_bytes_billed=1073741824 --format=csv '
 SELECT
   IF(usage_start_time &lt; TIMESTAMP("2026-12-01"), "prior", "current") AS period,
@@ -134,7 +134,7 @@ GROUP BY 1 ORDER BY 1'</code></pre>
 <ul><li><b>Engineering</b> gets a proceed, hold or retest recommendation, one alternative and an undo rule.</li>
 <li><b>Finance</b> gets a check against billing records, credits and engineering effort, with unresolved amounts flagged.</li>
 <li><b>Both teams</b> get a written decision and a joint review. Live testing is scoped separately.</li></ul>
-<div class="book"><a class="btn primary" id="book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Discuss a review →</a><p class="small">Free 15-minute call. No CSV or results sent. Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a> · <a href="pilot-scope.html">What a review covers</a></p></div>
+<div class="book"><a class="btn primary" id="book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0k6iEI_NIaRSsmS_XUVrBlNeQhkfZ9i6F4mQj16BPjIQ5oRy0jFBQgxKhzBikkp-oPuhvkzKaJ" target="_blank" rel="noopener noreferrer">Discuss a review</a><p class="small">Free 15-minute call. No CSV or results sent. Prefer email? <a href="mailto:loschi.pablo@gmail.com?subject=Verispan%3A%20question">Ask a question</a> · <a href="pilot-scope.html">What a review covers</a></p></div>
 </section>
 <section id="format">
 <h2>Use your own numbers</h2>

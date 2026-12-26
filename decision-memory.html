@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="See how a cloud decision is remembered: what was recommended, the evidence, why it was kept or rejected, and when to look again. Fictional Northstar example.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=84">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=85">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <section class="subhero"><div class="wrap subhero-grid single">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Past decisions</span></nav>
-    <p class="eyebrow">Past decisions · prototype</p>
+    <p class="eyebrow">Past decisions, a prototype</p>
     <h1>Every cloud decision makes the next one better.</h1>
     <p class="lead">Your cloud decisions shouldn’t disappear into tickets. Remember what worked, what failed, what you saved and when to reconsider.</p>
     <div class="facts"><span class="pill ok">Implemented</span><span class="pill line">Sample records</span><span class="pill line">Three from a controlled GKE lab</span><span class="pill line">Not customer data</span></div>
@@ -61,7 +61,7 @@
       <h2 class="vh">Sample decision records</h2>
       <div class="drec-body" aria-live="polite">
       <div class="drec-panel" data-panel="autoscale">
-        <div class="drec-title"><h3>Turn on autoscaling for checkout</h3><span class="chip ink">Previously evaluated</span><span class="chip line">Lab result · prototype</span></div>
+        <div class="drec-title"><h3>Turn on autoscaling for checkout</h3><span class="chip ink">Previously evaluated</span><span class="chip line">Lab result, prototype</span></div>
         <dl>
           <div data-l="all"><dt>Last time</dt><dd>Deferred. Keep the fixed setup for now.</dd></div>
           <div data-l="eng"><dt>Service checks</dt><dd>Both setups passed. 4,170 orders were verified in each.</dd></div>
@@ -73,7 +73,7 @@
         </dl>
       </div>
       <div class="drec-panel" data-panel="resize" hidden>
-        <div class="drec-title"><h3>Resize checkout pods smaller</h3><span class="chip">Ready for review</span><span class="chip line">Lab result · prototype</span></div>
+        <div class="drec-title"><h3>Resize checkout pods smaller</h3><span class="chip">Ready for review</span><span class="chip line">Lab result, prototype</span></div>
         <dl>
           <div data-l="all"><dt>Last time</dt><dd>First evaluation.</dd></div>
           <div data-l="eng"><dt>Service checks</dt><dd>All 67,840 orders were stored in each setup. Worst p95 improved from 62.6 to 59.0 ms.</dd></div>
@@ -85,7 +85,7 @@
         </dl>
       </div>
       <div class="drec-panel" data-panel="rollback" hidden>
-        <div class="drec-title"><h3>Release a new checkout version</h3><span class="chip amber">Rolled back</span><span class="chip line">Lab result · prototype</span></div>
+        <div class="drec-title"><h3>Release a new checkout version</h3><span class="chip amber">Rolled back</span><span class="chip line">Lab result, prototype</span></div>
         <dl>
           <div data-l="all"><dt>Last time</dt><dd>First evaluation. The version was deliberately slow, to test the safety net.</dd></div>
           <div data-l="eng"><dt>Service checks</dt><dd>p95 531.7 ms against a 350 ms limit: failed. After undoing it, 32.3 ms: passed. No lost or duplicate orders.</dd></div>
@@ -117,7 +117,7 @@
       <div><h3>Everyone sees when to reconsider</h3><p>Each record says what would reopen the decision, so a deferred idea can return at the right time.</p></div>
     </div>
 <div class="coop"><h3>Teams cooperate instead of competing</h3><p>Ranking teams by dollars pushes them to cut corners. Team progress uses shared goals instead, and gives credit for holding an unsafe change. Teams appear under random names, with no rankings or points. It is off by default in the prototype.</p></div>
-<p style="margin-top:26px"><a class="textlink" href="record-format.html">Explore the record format →</a></p>
+<p style="margin-top:26px"><a class="textlink" href="record-format.html">Explore the record format</a></p>
 </div></section>
 <section class="closing" aria-labelledby="close-title">
   <div class="wrap">
@@ -135,7 +135,7 @@
       <div><b>Evidence</b><ul><li><a href="lab.html">Lab results</a></li><li><a href="method.html">How the lab was run</a></li><li><a href="compare.html">Comparison</a></li><li><a href="record-format.html">Savings record format</a></li></ul></div>
       <div><b>Work with us</b><ul><li><a href="pilot-scope.html">Review and pilot scope</a></li><li><a href="security.html">Security sheet</a></li><li><a href="team.html">Team</a></li><li><a href="index.html#faq">Questions and contact</a></li></ul></div>
     </nav>
-    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
+    <p class="foot-note"><b>Verispan</b>. Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
   </div>
 </footer>
 

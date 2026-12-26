@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="What a supervised Verispan pilot covers for one GKE workload, what you receive, what is not in scope and what is not proven yet.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=84">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=85">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 <section class="subhero"><div class="wrap subhero-grid">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Pilot scope</span></nav>
-    <p class="eyebrow">Pilot scope · draft for discussion</p>
+    <p class="eyebrow">Pilot scope, a draft for discussion</p>
     <h1>One workload, agreed rules, a result checked on the bill</h1>
     <p class="lead">Start with a free review. If it finds a change worth testing, we test it together. Verispan is early stage, so the pilot also shows whether our approach works outside the lab.</p>
     <div class="facts"><span class="pill line">One GKE workload</span><span class="pill line">You approve every change</span><span class="pill line">No agent</span><span class="pill amber">Draft</span></div>
@@ -47,25 +47,25 @@
   <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pilot-box">Step 1: free review</a><a href="#receive">What you receive</a><a href="#scope">Scope</a><a href="#steps">Step 2: the pilot</a><a href="#criteria">Success criteria</a><a href="#trust">Trust and limits</a></nav>
   <div class="sub-content">
     <section class="sub-sec" id="pilot-box" aria-labelledby="pilot-box-t">
-      <div class="s-card" style="border-left:4px solid var(--teal)">
-        <p class="eyebrow" style="margin-bottom:6px">Step 1 · Free for the first 3 design partners</p>
+      <div class="s-card">
+        <p class="eyebrow" style="margin-bottom:6px">Step 1, free for the first 3 design partners</p>
         <h2 id="pilot-box-t" style="margin:0 0 10px">Start with a 14-day review</h2>
         <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0">
-          <div><strong>20-minute export</strong><p class="small" style="margin:4px 0 0">Run one read-only command on your own machine. No agent, no write access, no personal data. <a href="tools/collect_redacted_summary.py">Read the script →</a></p></div>
-          <div><strong>Brief within 48 hours</strong><p class="small" style="margin:4px 0 0">A one-page brief on which savings hold up, suggested fixes for your team to review, and the query that checks the result on your bill. <a href="demo/hub-audit.html">See a fictional sample →</a></p></div>
+          <div><strong>20-minute export</strong><p class="small" style="margin:4px 0 0">Run one read-only command on your own machine. No agent, no write access, no personal data. <a href="tools/collect_redacted_summary.py">Read the script</a></p></div>
+          <div><strong>Brief within 48 hours</strong><p class="small" style="margin:4px 0 0">A one-page brief on which savings hold up, suggested fixes for your team to review, and the query that checks the result on your bill. <a href="demo/hub-audit.html">See a fictional sample</a></p></div>
           <div><strong>30-minute review</strong><p class="small" style="margin:4px 0 0">Engineering and finance on one call. Decide what to run, hold or skip. Nothing changes in production.</p></div>
         </div>
-        <p class="small" style="margin:0"><strong>Design partner terms:</strong> Free for the first 3 design partners (one GKE workload or cluster), in exchange for one honest feedback call and an optional anonymized number. Security team? <a href="security.html">Open the one-page security sheet →</a></p>
+        <p class="small" style="margin:0"><strong>Design partner terms:</strong> Free for the first 3 design partners (one GKE workload or cluster), in exchange for one honest feedback call and an optional anonymized number. Security team? <a href="security.html">Open the one-page security sheet</a></p>
       </div>
     </section>
-    <section class="sub-sec" id="receive" aria-labelledby="receive-t"><h2 id="receive-t">What you would receive</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><h3>A decision record</h3><p>A test and decision record linked to the original recommendation.</p></div><div class="s-card"><h3>The evidence</h3><p>Service checks, the named approval from your deployment process, and the undo rule with its owner.</p></div><div class="s-card"><h3>The billed result</h3><p>Billed cost per successful order, request or job and any charges we could not link to it yet.</p></div></div><p style="margin-top:14px"><a class="textlink" href="decision-memory.html#readers">See the sample engineering and finance record →</a></p></section>
+    <section class="sub-sec" id="receive" aria-labelledby="receive-t"><h2 id="receive-t">What you would receive</h2><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="s-card"><h3>A decision record</h3><p>A test and decision record linked to the original recommendation.</p></div><div class="s-card"><h3>The evidence</h3><p>Service checks, the named approval from your deployment process, and the undo rule with its owner.</p></div><div class="s-card"><h3>The billed result</h3><p>Billed cost per successful order, request or job and any charges we could not link to it yet.</p></div></div><p style="margin-top:14px"><a class="textlink" href="decision-memory.html#readers">See the sample engineering and finance record</a></p></section>
     <section class="sub-sec" id="scope" aria-labelledby="scope-t"><h2 id="scope-t">What the review covers</h2><div class="cards two"><div class="s-card"><h3>Covered</h3><ul class="ticks"><li>One workload on Google Kubernetes Engine and one recommendation your team wants to validate, such as a FinOps Hub sizing suggestion.</li><li>Pod compute for that workload: CPU and memory requests, replica counts and scaling settings.</li><li>An agentless first review using settings, usage and billing exports with names removed. No cloud account access or installation required.</li></ul></div><div class="s-card"><h3>Not covered</h3><ul class="ticks open"><li>Other workloads, clouds or services, and shared cluster costs we cannot attribute to the workload.</li><li>Any change made without your approval. There is no automatic deployment in the pilot.</li><li>Promises of a specific saving. The lab figures apply only to what was tested.</li></ul></div></div></section>
     <section class="sub-sec" id="steps" aria-labelledby="steps-t"><h2 id="steps-t">Step 2: the supervised pilot</h2><p>If the review finds a change worth testing, this is how we would test it together. It runs longer than the review, because the bill has to arrive. We agree the scope and price before any work starts.</p><ol class="psteps"><li><span><b>Review existing exports.</b> Identify gaps and agree on any additional data or access before testing.</span></li><li><span><b>Agree the rules.</b> Starting cost, service targets and the undo rule, in writing.</span></li><li><span><b>Test the proposed change</b> against the service targets, including a rush test.</span></li><li><span><b>Approve before deployment.</b> Your team decides with the test record in front of it.</span></li><li><span><b>Monitor the outcome</b> against the targets and the undo rule.</span></li><li><span><b>Check the bill</b> when it arrives, and compare it with the starting cost.</span></li></ol><p id="how" class="small" style="margin-top:16px">People propose, test and approve every change. We will only use AI assistance where it adds measurable value.</p></section>
     <section class="sub-sec" id="criteria" aria-labelledby="criteria-t"><h2 id="criteria-t">Success criteria to agree together</h2><div class="s-table"><div class="scroll"><table><thead><tr><th scope="col">Criterion</th><th scope="col">What we agree</th></tr></thead><tbody><tr><td>Starting cost</td><td>Which costs count, the unit (for example cost per 1,000 orders) and the measurement period.</td></tr><tr><td>Cost measure and credits</td><td>The cost of the workload’s pods, before and after credits. Discounts and promotions can make the two savings differ, so we agree up front which one counts.</td></tr><tr><td>Other tool charges</td><td>Other tools that charge per machine or pod, such as monitoring, are listed beside the result. They don’t count in the saving.</td></tr><tr><td>Measurement period</td><td>Two periods of equal length, in UTC, agreed before the change is deployed.</td></tr><tr><td>Service targets</td><td>Latency (for example a p95 limit) and error limits the change must hold, including at peak.</td></tr><tr><td>Undo rule</td><td>What makes us undo the change, how quickly, and who decides.</td></tr><tr><td>Approval</td><td>Who approves before deployment and what evidence they need.</td></tr><tr><td>Checking the bill</td><td>Your detailed Cloud Billing export to BigQuery, or Google’s FOCUS export if it has what we need. Charges we can’t link to the workload are listed separately.</td></tr></tbody></table></div></div></section>
     <section class="sub-sec" id="trust" aria-labelledby="trust-t"><h2 id="trust-t">What you can rely on, and what isn’t proven yet</h2>
 <div class="evid3">
-      <div><span class="pill">Controlled lab</span><h3>What was measured</h3><p>67.6% lower compute and boot-disk cost with 12 hours of traffic per setup, and 22.7% lower billed pod compute per 1,000 stored orders in a like-for-like resize test. Both before credits, on test traffic. <a href="lab.html#layer2">See the experiments →</a></p></div>
-      <div><span class="pill amber">Fictional</span><h3>What is illustrated</h3><p>The Northstar story and node-pool example are invented. <a href="method.html#capacity">See the node-pool example →</a></p></div>
+      <div><span class="pill">Controlled lab</span><h3>What was measured</h3><p>67.6% lower compute and boot-disk cost with 12 hours of traffic per setup, and 22.7% lower billed pod compute per 1,000 stored orders in a like-for-like resize test. Both before credits, on test traffic. <a href="lab.html#layer2">See the experiments</a></p></div>
+      <div><span class="pill amber">Fictional</span><h3>What is illustrated</h3><p>The Northstar story and node-pool example are invented. <a href="method.html#capacity">See the node-pool example</a></p></div>
       <div><span class="pill line">Design partner</span><h3>What we would test with you</h3><p>One workload, an agreed starting cost and service limits, then the bill checked after the month closes.</p></div>
     </div>
 <div class="trust-grid">
@@ -95,7 +95,7 @@
         <h3>Implemented in our private preview app, not yet used by customers</h3>
         <ul>
           <li><b>Payback tracked month by month.</b> Each closed month is checked against the old and the accepted new cost. If savings fade or service slips, the claim pauses and earlier accepted months stay on record.</li>
-          <li><b>Work cost counted, not assumed.</b> Staff time and cash stay apart, and missing effort shows as unknown, never $0. <a href="compare.html#proto-adds">What else the prototype adds →</a></li>
+          <li><b>Work cost counted, not assumed.</b> Staff time and cash stay apart, and missing effort shows as unknown, never $0. <a href="compare.html#proto-adds">What else the prototype adds</a></li>
           <li><b>Your GKE settings and FinOps Hub advice, checked offline.</b> More than a dozen checks read Google’s own export files. You get a page to print: what was projected, what should reach the bill and what still needs proof. It also lists what a file did not contain. We never apply a fix for you.</li>
           <li><b>Manual billing refresh.</b> You refresh an export by hand and review one billing revision. You can also compare two bills, before and after a change, per service. A failed service check suspends the change even while the bill is pending.</li>
         </ul>
@@ -104,7 +104,7 @@
     <p class="trust-result"><b>In practice:</b> if checkout slows beyond the limit, the team can flag the change immediately. Finance waits for complete billing before counting savings.</p>
     <figure class="proto">
       <picture><source media="(max-width:700px)" srcset="app-decision-phone.webp" width="796" height="1708"><img src="app-decision.webp" width="1680" height="1439" loading="lazy" decoding="async" alt="Prototype decision screen for a fictional checkout change. Worth doing: yes. Safe: yes. Did the bill fall: yes, per order. The total bill rose from $10,000 to $11,700 because orders grew 30%."></picture>
-      <figcaption><b>One decision in the private preview app.</b> Three questions, answered from the bill and the service checks. Fictional data. <a class="textlink" href="demo/monthly.html">See the next month’s bill →</a></figcaption>
+      <figcaption><b>One decision in the private preview app.</b> Three questions, answered from the bill and the service checks. Fictional data. <a class="textlink" href="demo/monthly.html">See the next month’s bill</a></figcaption>
     </figure>
     </section>
 
@@ -126,7 +126,7 @@
       <div><b>Evidence</b><ul><li><a href="lab.html">Lab results</a></li><li><a href="method.html">How the lab was run</a></li><li><a href="compare.html">Comparison</a></li><li><a href="record-format.html">Savings record format</a></li></ul></div>
       <div><b>Work with us</b><ul><li><a href="pilot-scope.html">Review and pilot scope</a></li><li><a href="security.html">Security sheet</a></li><li><a href="team.html">Team</a></li><li><a href="index.html#faq">Questions and contact</a></li></ul></div>
     </nav>
-    <p class="foot-note"><b>Verispan</b> · Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
+    <p class="foot-note"><b>Verispan</b>. Independent checks for GKE savings. Lab figures come from our own Google Cloud lab with test traffic. No customer results yet.</p>
   </div>
 </footer>
 </body></html>
