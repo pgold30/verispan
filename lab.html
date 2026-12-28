@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="GKE lab results with their scope: fewer, newer machines starting from N2 (68% lower machine cost before credits), a day-shaped run, a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=85">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=87">
 </head>
 <body class="home sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,53 +46,39 @@
 </div></section>
 <section class="block" style="padding-top:36px" id="n2-result" aria-labelledby="n2-title">
   <div class="wrap">
-    <p class="eyebrow">Starting from N2: size, count and machine type</p>
-    <h2 id="n2-title">68% lower machine cost</h2>
-    <p class="lead">The same steady order traffic, before and after following our advice. Charges come from Google’s billing export.</p>
+    <p class="eyebrow">Starting from Google’s N2 machines</p>
+    <h2 id="n2-title">68% lower machine cost, and faster</h2>
+    <p class="lead">The same orders, before and after following our advice, read from Google’s bill.*</p>
 
     <div class="stats">
-      <div class="stat"><div class="v">68%</div><div class="l">lower machine cost</div><p class="s">$1.78 → $0.57 for a run of about 2.4 hours.</p></div>
-      <div class="stat"><div class="v">59%</div><div class="l">lower with everything included</div><p class="s">$2.16 → $0.89 with the cluster fee, disks and network addresses.</p></div>
-      <div class="stat"><div class="v">23 ms</div><div class="l">slowest p95, after</div><p class="s">Before, it was 57 ms (five-minute periods).</p></div>
+      <div class="stat"><div class="v">68%</div><div class="l">lower machine cost</div><p class="s">59% with everything else on the bill.</p></div>
+      <div class="stat"><div class="v">8 → 3</div><div class="l">machines</div><p class="s">Smaller requests alone saved nothing. Removing machines did.</p></div>
+      <div class="stat"><div class="v">2× faster</div><div class="l">typical response</div><p class="s">46 → 22 ms, on machines that cost about the same as N2 or less.</p></div>
     </div>
-    <p><strong>The catch:</strong> in one of the two runs, 217 of 162,000 orders failed in the first five minutes, while machines were being removed. The other run had none. No confirmed order was lost.</p>
-    <p><strong>If your N2 machines run all month:</strong> Google already takes up to 20% off. The saving is then about 60% on machines and 51% in total.</p>
-    <details class="more-lab" id="n2-steps">
-      <summary><span>What each step saved</span><span class="small">Four setups, two runs each</span></summary>
-      <p><strong>Smaller requests alone: nothing.</strong> The eight machines kept running, so the bill stayed the same. <strong>Removing the machines that were no longer needed: 58%.</strong> Eight became three. In one run 132 of 162,000 orders failed while that happened. <strong>Moving to a newer machine type as well: 68%.</strong> It uses Arm chips, so software must be built and tested for them.</p>
-      <p><strong>Most of the saving came from removing machines.</strong> Both setups ended with three. If N2 runs all month with Google’s discount, the newer type costs only about 3% less, and almost the same once disks are included. What it added here was speed.</p>
-      <p>We started with far more CPU reserved than the service used. A tighter setup would save less.</p>
-      <p>Prices are before credits, averaged over two runs. This is one test service with steady traffic, not a customer result.</p>
-    </details>
-    <details class="more-lab" id="n2-scaling">
-      <summary><span>When traffic rises and falls: 57% lower</span><span class="small">Machines that follow demand</span></summary>
-      <p>In a separate eight-hour test on N2, machines that followed demand cost <strong>57%</strong> less than a fixed number ($3.04 → $1.30). With the cluster fee it was 45%. Fixed machines that run all month get more of Google’s automatic discount, so expect a smaller gap. One run per setup. No confirmed order was lost.</p>
-    </details>
+    <p><strong>More work for the same money.</strong> The newer machines used less than half the CPU for each order. Your software may gain less, so we test it first.</p>
+    <p id="n2-scaling"><strong>When traffic rises and falls:</strong> in a separate test, machines that followed demand cost 57% less than a fixed number (45% with the cluster fee). One run each.</p>
+    <p class="fine" id="n2-note">* Two test runs, before credits. With Google’s all-month N2 discount: about 60% and 51%. In one run 217 of 162,000 orders failed while machines were removed; no confirmed order was lost.</p>
   </div>
 </section>
 <section class="block" id="layer2" aria-labelledby="layer2-title">
   <div class="wrap">
     <p class="eyebrow">An earlier run: 12 hours per setup</p>
     <h2 id="layer2-title">67.6% lower machine and boot-disk cost</h2>
-    <p class="lead">The same day-shaped traffic, run on a fixed setup and a flexible one. Charges come from Google’s billing export.</p>
+    <p class="lead">A day of traffic on a fixed setup and on a flexible one, read from Google’s bill.*</p>
 
     <div class="stats">
       <div class="stat"><div class="v">67.6%</div><div class="l">lower compute and boot disk</div><p class="s">$7.72 fixed → $2.50 flexible.</p></div>
       <div class="stat"><div class="v">58.4%</div><div class="l">lower including cluster management</div><p class="s">$8.94 fixed → $3.72 flexible.</p></div>
       <div class="stat"><div class="v">12.25 ms</div><div class="l">worst rush p95, flexible setup</div><p class="s">Fixed reached 14.02 ms (350 ms lab limit).</p></div>
     </div>
-    <details class="more-lab" id="diurnal-result">
-      <summary><span>How the day-shaped run worked</span><span class="small">Setup, orders and limits</span></summary>
-      <p>We replayed a day of traffic on c3-standard-4 machines, 12 hours per setup, one after the other. The fixed setup ran three machines and six pods. The flexible one ran one machine and two pods with a matching boot disk, under the same service limits. Neither needed to autoscale.</p>
-      <p>Every accepted order was stored exactly once: 112,783 in the fixed setup and 112,777 in the flexible one. A few requests failed (17 and 23), all in the five-minute warm-up, which we don’t count. This is one workload, not a whole bill.</p>
-    </details>
+    <p class="fine" id="diurnal-result">* One workload, before credits. Every accepted order was stored exactly once. 17 and 23 requests failed in the warm-up, which we don’t count.</p>
   </div>
 </section>
 <section class="block alt" id="real-traps" aria-labelledby="real-traps-t">
   <div class="wrap">
     <p class="eyebrow">Settings and services</p>
     <h2 id="real-traps-t">Settings that quietly cost you on GKE</h2>
-    <p class="lead">These apply to any service, API or background worker. The exact settings and fixes are part of a <a href="pilot-scope.html">review</a>, applied to your own setup.</p>
+    <p class="lead">They apply to any service on GKE. The exact settings are part of a <a href="pilot-scope.html">review</a>, applied to your own setup.</p>
     <div class="feature-result" id="billing-defaults">
       <article id="hyperdisk-default" aria-labelledby="hyperdisk-default-t">
         <div><p class="eyebrow">Disks, on the bill</p>
@@ -106,47 +92,48 @@
       <article aria-labelledby="trap-ds-t">
         <p class="eyebrow">Machine size, measured</p>
         <h3 id="trap-ds-t">Small machines lost 40% of their CPU</h3>
-        <p>With the same total CPU and memory, eight small machines lost <strong>39.66%</strong> of CPU to system pods. Two large ones lost <strong>12.21%</strong> and had room for 55 worker pods instead of 35. The catch: with fewer machines, one failure takes out more.</p>
+        <p>Eight small machines lost <strong>40%</strong> of their CPU to system software. Two large ones with the same total lost <strong>12%</strong>. The catch: with fewer machines, one failure takes out more.</p>
       </article>
       <article aria-labelledby="trap-xz-t">
         <p class="eyebrow">Zone traffic, measured</p>
         <h3 id="trap-xz-t">Cross-zone calls fell from 67% to 0%</h3>
-        <p>One routing change kept all 20,480 calls in the same zone, with no errors, but p95 rose from 46.6 to 52.8 ms with a single local copy. Compressing repetitive data cut volume by <strong>96.7%</strong> and slowed the median response from 22.4 to 38.3 ms. Real data will compress less.</p>
+        <p>One change kept all 20,480 calls in the same zone, with no errors. Responses got a little slower (p95 46.6 to 52.8 ms). Compressing repetitive data cut its volume by <strong>96.7%</strong>, but responses took longer (median 22.4 to 38.3 ms). We measure both first.</p>
       </article>
       <article aria-labelledby="trap-crash-t">
         <p class="eyebrow">Zone failure, measured</p>
         <h3 id="trap-crash-t">That same setting tripled failed calls in a crash</h3>
-        <p>In the four minutes after a machine died without warning, <strong>24%</strong> of calls failed, against <strong>8%</strong> with normal routing. In the first minute it was 81% against 27%. All recovered within 3 minutes. Planned maintenance failed <strong>none</strong>. Three runs per case, one copy in each zone, no retries.</p>
+        <p>After a machine died without warning, <strong>24%</strong> of calls failed over four minutes, against <strong>8%</strong> normally. The first minute was the worst: 81% against 27%. Planned maintenance failed <strong>none</strong>. We tell you before you switch it on.</p>
       </article>
       <article aria-labelledby="trap-back-t">
         <p class="eyebrow">Fallback machine, measured</p>
         <h3 id="trap-back-t">The backup machine took over within 2 minutes</h3>
-        <p>We capped the cheaper machines to act out a shortage. All three copies started on the usual machine, and moving back failed <strong>none</strong> of 15,520 calls. Without a backup, two copies never started. This is one valid run: in two others the cap did not hold, so no backup was needed.</p>
+        <p>When we capped the cheaper machines, everything started on the usual ones. Moving back failed <strong>none</strong> of 15,520 calls. This is one valid run; in two others the cap did not hold.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS, measured</p>
         <h3 id="trap-dns-t">Default DNS lookups took 9.3× longer</h3>
-        <p>Looking up outside addresses 6,000 times took <strong>35.65 s</strong> with default settings and <strong>3.82 s</strong> after two changes made together. Errors fell from 3 to 0. One run per setup.</p>
+        <p>Looking up outside addresses 6,000 times took <strong>35.65 s</strong> by default and <strong>3.82 s</strong> after our changes. One run per setup.</p>
       </article>
       <article aria-labelledby="trap-flow-t">
         <p class="eyebrow">Network logs, on the bill</p>
         <h3 id="trap-flow-t">Detailed logs produced 16.7× more data</h3>
-        <p>Across about 1.25 million requests per run, the most detailed setting wrote <strong>3.39 GiB</strong> and a lighter one <strong>0.20 GiB</strong>. On our bill, two separate lines (<code>Vended Logs Storage</code> and <code>Networking Telemetry</code>) both charged identically at <strong>$0.25 per GiB each</strong> (<strong>$0.50 per GiB combined</strong> before credits, distinct from standard Cloud Logging storage; zero discount credits, offset only by Free Trial credit in our lab).</p>
+        <p>For about the same traffic, the most detailed setting wrote <strong>3.39 GiB</strong> and a lighter one <strong>0.20 GiB</strong>. Google charged for them on two separate lines of the bill, $0.50 per GiB together.</p>
       </article>
       <article aria-labelledby="trap-log-t">
         <p class="eyebrow">Logs and SQL, on the bill</p>
         <h3 id="trap-log-t">Two charges that grow faster than expected</h3>
-        <p>Past the free monthly allowance, 14.64 GiB of logs cost <strong>$7.32</strong>, exactly $0.50 per GiB. A highly available Cloud SQL database billed at <strong>twice</strong> the rate of a single-zone one for CPU, memory and storage.</p>
+        <p>Past the free allowance, 14.64 GiB of logs cost <strong>$7.32</strong>. A database with a standby cost <strong>twice</strong> as much as one without.</p>
       </article>
       <article aria-labelledby="trap-speed-t">
         <p class="eyebrow">Newer machines, on the bill</p>
         <h3 id="trap-speed-t">The same CPU work cost up to 78% less</h3>
-        <p>We ran one CPU job on seven Google machine types. Against N2, the newer ones did <strong>1.5 to 3.6 times</strong> the work per hour, and each unit of work cost <strong>40% to 78%</strong> less, or 38% to 72% if N2 runs all month with Google’s discount. Two runs each. Your software may gain less, so we test it first.</p>
+        <p>Newer machines did <strong>1.5 to 3.6 times</strong> the work of N2 per hour, so the same money buys more. Each unit of work cost <strong>40% to 78%</strong> less.* Your software may gain less, so we test it first.</p>
+        <p class="fine">* One CPU job, two runs each. 38% to 72% with Google’s all-month N2 discount.</p>
       </article>
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling, provisional</p>
         <h3 id="trap-pdb-t">One autoscaler setting cut machine time about 9%</h3>
-        <p>A stricter autoscaler profile used about <strong>9% fewer</strong> machine-minutes in three of four matched pairs. The fourth showed 19%, because system pods held a second machine for about an hour. All eight runs got back to <strong>one machine</strong>. We have not tested disruption rules yet.</p>
+        <p>It used about <strong>9% fewer</strong> machine-minutes in three of four matched pairs. The fourth showed 19%, inflated by system software that held a machine open.</p>
       </article>
     </div>
     <p class="proto-note"><span class="pill amber">Not tested yet</span> Spot and GPU discounts. “Up to 91% off” leaves out restarts, saved checkpoints and data transfer. Measuring what is really left is next on our list.</p>
@@ -163,14 +150,14 @@
         <p class="eyebrow">Resize, controlled lab</p>
         <h3 id="resize-result-t">22.7% lower billed pod compute</h3>
         <p><strong>Covers:</strong> checkout pods only, per 1,000 stored orders, before credits.</p>
-        <p>Matched runs in a 5.2-hour GKE lab. Both sizes stored all 67,840 test orders. Billed pod compute fell from $0.00685 to $0.00529 per 1,000 orders (unit costs rounded). Worst p95 improved from 62.6 to 59.0 ms.</p>
+        <p>Both sizes stored all 67,840 test orders. The cost per 1,000 orders fell from $0.00685 to $0.00529 (rounded), and the worst p95 went from 62.6 to 59.0 ms.</p>
         <p class="small">Not a customer result and not cash savings: lab usage was covered by free trial credits.</p>
       </article>
       <article id="autoscale-result" aria-labelledby="autoscale-result-t">
         <p class="eyebrow">Autoscale, short screening</p>
         <h3 id="autoscale-result-t">2.7% lower estimated pod compute</h3>
         <p><strong>Covers:</strong> a five-minute test, estimated, not billed.</p>
-        <p>Both setups verified 4,170 orders and passed the latency limit. The difference is too small and the test too short to justify automation, so the fixed setup stays. A longer quiet-period test would be the next step.</p>
+        <p>Both setups passed. The difference was too small and the test too short to justify automation, so we kept the fixed setup.</p>
         <p class="small">A screening result. It is never annualized or counted as a saving.</p>
       </article>
       <article id="rollback-result" aria-labelledby="rollback-result-t">

@@ -1220,3 +1220,5 @@ body.home .audit-hero-card h2{font-size:clamp(1.55rem,2.4vw,2rem)}
 #film-caption{align-items:center}
 @media(max-width:700px){body.home section.block{padding:40px 0}.home .diff-cards,.home .offer-steps{gap:26px}#film-caption a{display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:350px){header.site .wrap{padding:0 14px;gap:8px}nav.top ul{gap:8px}}
+.fine,.lab-detail-col .fine{font-size:.75rem;line-height:1.45;color:var(--muted);margin:12px 0 0}
+.lab-detail-col p.fine{color:rgba(255,255,255,.68);margin-top:12px}
