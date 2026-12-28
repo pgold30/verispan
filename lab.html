@@ -56,14 +56,17 @@
       <div class="stat"><div class="v">23 ms</div><div class="l">slowest p95, after</div><p class="s">Before, it was 57 ms (five-minute periods).</p></div>
     </div>
     <p><strong>The catch:</strong> in one of the two runs, 217 of 162,000 orders failed in the first five minutes, while machines were being removed. The other run had none. No confirmed order was lost.</p>
+    <p><strong>If your N2 machines run all month:</strong> Google already takes up to 20% off. The saving is then about 60% on machines and 51% in total.</p>
     <details class="more-lab" id="n2-steps">
       <summary><span>What each step saved</span><span class="small">Four setups, two runs each</span></summary>
       <p><strong>Smaller requests alone: nothing.</strong> The eight machines kept running, so the bill stayed the same. <strong>Removing the machines that were no longer needed: 58%.</strong> Eight became three. In one run 132 of 162,000 orders failed while that happened. <strong>Moving to a newer machine type as well: 68%.</strong> It uses Arm chips, so software must be built and tested for them.</p>
+      <p><strong>Most of the saving came from removing machines.</strong> Both setups ended with three. If N2 runs all month with Google’s discount, the newer type costs only about 3% less, and almost the same once disks are included. What it added here was speed.</p>
+      <p>We started with far more CPU reserved than the service used. A tighter setup would save less.</p>
       <p>Prices are before credits, averaged over two runs. This is one test service with steady traffic, not a customer result.</p>
     </details>
     <details class="more-lab" id="n2-scaling">
       <summary><span>When traffic rises and falls: 57% lower</span><span class="small">Machines that follow demand</span></summary>
-      <p>In a separate eight-hour test on N2, machines that followed demand cost <strong>57%</strong> less than a fixed number ($3.04 → $1.30). With the cluster fee it was 45%. One run per setup. No confirmed order was lost.</p>
+      <p>In a separate eight-hour test on N2, machines that followed demand cost <strong>57%</strong> less than a fixed number ($3.04 → $1.30). With the cluster fee it was 45%. Fixed machines that run all month get more of Google’s automatic discount, so expect a smaller gap. One run per setup. No confirmed order was lost.</p>
     </details>
   </div>
 </section>
@@ -113,12 +116,12 @@
       <article aria-labelledby="trap-crash-t">
         <p class="eyebrow">Zone failure, measured</p>
         <h3 id="trap-crash-t">That same setting tripled failed calls in a crash</h3>
-        <p>In the four minutes after a machine died without warning, <strong>24%</strong> of calls failed, against <strong>8%</strong> with normal routing. All recovered within 3 minutes. Planned maintenance failed <strong>none</strong>. Three runs per case, one copy in each zone, no retries.</p>
+        <p>In the four minutes after a machine died without warning, <strong>24%</strong> of calls failed, against <strong>8%</strong> with normal routing. In the first minute it was 81% against 27%. All recovered within 3 minutes. Planned maintenance failed <strong>none</strong>. Three runs per case, one copy in each zone, no retries.</p>
       </article>
       <article aria-labelledby="trap-back-t">
         <p class="eyebrow">Fallback machine, measured</p>
-        <h3 id="trap-back-t">The backup machine took over 3 times out of 3</h3>
-        <p>When the cheaper machine ran out, the usual one took over within <strong>2 minutes</strong>. Moving back failed no calls. Without a backup, two copies of the service never started.</p>
+        <h3 id="trap-back-t">The backup machine took over within 2 minutes</h3>
+        <p>We capped the cheaper machines to act out a shortage. All three copies started on the usual machine, and moving back failed <strong>none</strong> of 15,520 calls. Without a backup, two copies never started. This is one valid run: in two others the cap did not hold, so no backup was needed.</p>
       </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS, measured</p>
@@ -138,7 +141,7 @@
       <article aria-labelledby="trap-speed-t">
         <p class="eyebrow">Newer machines, on the bill</p>
         <h3 id="trap-speed-t">The same CPU work cost up to 78% less</h3>
-        <p>We ran one CPU job on seven Google machine types. Against N2, the newer ones did <strong>1.5 to 3.6 times</strong> the work per hour, and each unit of work cost <strong>40% to 78%</strong> less. Two runs each. Your software may gain less, so we test it first.</p>
+        <p>We ran one CPU job on seven Google machine types. Against N2, the newer ones did <strong>1.5 to 3.6 times</strong> the work per hour, and each unit of work cost <strong>40% to 78%</strong> less, or 38% to 72% if N2 runs all month with Google’s discount. Two runs each. Your software may gain less, so we test it first.</p>
       </article>
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling, provisional</p>
