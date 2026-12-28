@@ -19,7 +19,7 @@
 <meta name="twitter:image:alt" content="Verispan checkout demo. Cost per order fell while the bill rose $1,700.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=85">
+<link rel="stylesheet" href="styles.css?v=86">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -184,25 +184,38 @@
       <div>
         <h2 id="proof-title">What we measured on GKE</h2>
       </div>
-      <p class="small">Four separate tests in our own Google Cloud lab, with generated traffic and prices before credits. No customer results yet. <a href="lab.html">See all lab results</a></p>
+      <p class="small">Five separate tests in our own Google Cloud lab, with generated traffic and prices before credits. No customer results yet. <a href="lab.html">See all lab results</a></p>
     </div>
     <div class="lab-panel lab-wide" id="benchmark">
       <div class="lab-options" role="group" aria-label="Choose a lab test" hidden>
-        <button type="button" aria-pressed="true" aria-controls="day">12-hour</button>
+        <button type="button" aria-pressed="true" aria-controls="n2">From N2</button>
+        <button type="button" aria-pressed="false" aria-controls="zone">Crash</button>
         <button type="button" aria-pressed="false" aria-controls="disk">Disk fix</button>
         <button type="button" aria-pressed="false" aria-controls="resize">Resize</button>
         <button type="button" aria-pressed="false" aria-controls="revert">Undo test</button>
       </div>
       <div id="decision" aria-live="polite" aria-atomic="true">
-        <div id="day" class="lab-cols">
+        <div id="n2" class="lab-cols">
           <div class="lab-main">
-            <h3>67.6% lower <span>machine and boot-disk cost, with 12 hours of day-shaped traffic per setup</span></h3>
-            <div class="meter">Fixed<i style="--fill:100%"></i><b>$7.72</b></div>
-            <div class="meter">Flexible<i style="--fill:32.4%"></i><b>$2.50</b></div>
+            <h3>68% lower <span>machine cost, starting from Google’s N2 machines</span></h3>
+            <div class="meter">Before<i style="--fill:100%"></i><b>$1.78</b></div>
+            <div class="meter">After<i style="--fill:32.2%"></i><b>$0.57</b></div>
           </div>
           <div class="lab-detail-col">
-            <p><strong>The service stayed within its limits.</strong> The fixed setup kept 3 machines running for the full 12 hours. The flexible one ran on 1. With the cluster management fee included, the total was 58.4% lower ($8.94 → $3.72). About 112,800 test orders per setup.</p>
-            <a href="lab.html#layer2">What it covers</a>
+            <p><strong>Fewer, newer machines, and faster responses.</strong> Eight became three, and p95 response time at its slowest went from 57 to 23 ms. With the cluster fee, disks and network addresses, the total was 59% lower.</p>
+            <p><strong>The catch:</strong> in one of two runs, 217 of 162,000 orders failed while machines were being removed. No confirmed order was lost.</p>
+            <a href="lab.html#n2-result">What it covers</a>
+          </div>
+        </div>
+        <div id="zone" class="lab-cols" hidden>
+          <div class="lab-main">
+            <h3>8% became 24% <span>failed calls when a machine died, with a setting that saves network cost</span></h3>
+            <div class="meter">Normal<i style="--fill:8%"></i><b>8%</b></div>
+            <div class="meter worse">Same zone<i style="--fill:24.1%"></i><b>24%</b></div>
+          </div>
+          <div class="lab-detail-col">
+            <p><strong>Cheaper, until something breaks.</strong> Keeping calls in one zone avoids network charges. But in the four minutes after a machine died without warning, three times as many calls failed. Planned maintenance failed none. We tell you before you switch it on.</p>
+            <a href="lab.html#trap-crash-t">What it covers</a>
           </div>
         </div>
         <div id="disk" class="lab-cols" hidden>

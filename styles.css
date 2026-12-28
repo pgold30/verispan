@@ -486,6 +486,7 @@ figure.proto .frame img{border:0;border-radius:0;box-shadow:none}
 .meter i{background:#314653;height:9px;border-radius:10px}
 .meter i:before{content:"";display:block;width:var(--fill);background:#afc2ce;border-radius:10px;height:100%}
 .meter+.meter i:before{background:#7ae0c5}
+.meter+.meter.worse i:before{background:#f0b35a}
 .lab-panel p{margin:18px 0 10px;padding-top:14px;border-top:1px solid #ffffff30;line-height:1.5}
 .lab-panel strong{color:white}
 .lab-panel a{color:#9aead5;text-underline-offset:3px}

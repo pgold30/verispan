@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verispan lab results and payback calculator</title>
-<meta name="description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
+<meta name="description" content="GKE lab results with their scope: fewer, newer machines starting from N2 (68% lower machine cost before credits), a day-shaped run, a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta property="og:site_name" content="Verispan">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verispan lab results and payback calculator">
-<meta property="og:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
+<meta property="og:description" content="GKE lab results with their scope: fewer, newer machines starting from N2 (68% lower machine cost before credits), a day-shaped run, a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta property="og:url" content="https://pgold30.github.io/verispan/lab.html">
 <meta property="og:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta property="og:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verispan lab results and payback calculator">
-<meta name="twitter:description" content="GKE lab results with their scope: a day-shaped run, 12 hours per setup (67.6% lower compute and boot-disk cost before credits), a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
+<meta name="twitter:description" content="GKE lab results with their scope: fewer, newer machines starting from N2 (68% lower machine cost before credits), a day-shaped run, a resize (22.7% lower billed pod compute), an autoscaling test and an undo test. Plus a payback calculator.">
 <meta name="twitter:image" content="https://pgold30.github.io/verispan/social/card-site.png">
 <meta name="twitter:image:alt" content="Verispan: Google Cloud recommends, Verispan verifies. Lab figures from test traffic."><meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=85">
@@ -40,13 +40,36 @@
     <p class="eyebrow">Our own Google Cloud lab, in detail</p>
     <h1>What the lab numbers mean</h1>
     <p class="lead">Every result here comes from our own GKE lab with test traffic, priced before credits. Each one states what it covers.</p>
-    <p class="jump">Jump to: <a href="#layer2">Day-shaped run</a> <a href="#real-traps">Settings that cost you</a> <a href="#lab-detail">Resize and undo</a> <a href="#payback">Payback calculator</a></p>
+    <p class="jump">Jump to: <a href="#n2-result">Starting from N2</a> <a href="#layer2">Day-shaped run</a> <a href="#real-traps">Settings that cost you</a> <a href="#lab-detail">Resize and undo</a> <a href="#payback">Payback calculator</a></p>
     <div class="facts"><span class="pill line">Controlled GKE lab</span><span class="pill line">Each result says what it covers</span><span class="pill line">Before credits</span><span class="pill amber">Not a customer result</span></div>
   </div>
 </div></section>
-<section class="block" style="padding-top:36px" id="layer2" aria-labelledby="layer2-title">
+<section class="block" style="padding-top:36px" id="n2-result" aria-labelledby="n2-title">
   <div class="wrap">
-    <p class="eyebrow">Our longest run: machines and disks</p>
+    <p class="eyebrow">Starting from N2: size, count and machine type</p>
+    <h2 id="n2-title">68% lower machine cost</h2>
+    <p class="lead">The same steady order traffic, before and after following our advice. Charges come from Google’s billing export.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">68%</div><div class="l">lower machine cost</div><p class="s">$1.78 → $0.57 for a run of about 2.4 hours.</p></div>
+      <div class="stat"><div class="v">59%</div><div class="l">lower with everything included</div><p class="s">$2.16 → $0.89 with the cluster fee, disks and network addresses.</p></div>
+      <div class="stat"><div class="v">23 ms</div><div class="l">slowest p95, after</div><p class="s">Before, it was 57 ms (five-minute periods).</p></div>
+    </div>
+    <p><strong>The catch:</strong> in one of the two runs, 217 of 162,000 orders failed in the first five minutes, while machines were being removed. The other run had none. No confirmed order was lost.</p>
+    <details class="more-lab" id="n2-steps">
+      <summary><span>What each step saved</span><span class="small">Four setups, two runs each</span></summary>
+      <p><strong>Smaller requests alone: nothing.</strong> The eight machines kept running, so the bill stayed the same. <strong>Removing the machines that were no longer needed: 58%.</strong> Eight became three. In one run 132 of 162,000 orders failed while that happened. <strong>Moving to a newer machine type as well: 68%.</strong> It uses Arm chips, so software must be built and tested for them.</p>
+      <p>Prices are before credits, averaged over two runs. This is one test service with steady traffic, not a customer result.</p>
+    </details>
+    <details class="more-lab" id="n2-scaling">
+      <summary><span>When traffic rises and falls: 57% lower</span><span class="small">Machines that follow demand</span></summary>
+      <p>In a separate eight-hour test on N2, machines that followed demand cost <strong>57%</strong> less than a fixed number ($3.04 → $1.30). With the cluster fee it was 45%. One run per setup. No confirmed order was lost.</p>
+    </details>
+  </div>
+</section>
+<section class="block" id="layer2" aria-labelledby="layer2-title">
+  <div class="wrap">
+    <p class="eyebrow">An earlier run: 12 hours per setup</p>
     <h2 id="layer2-title">67.6% lower machine and boot-disk cost</h2>
     <p class="lead">The same day-shaped traffic, run on a fixed setup and a flexible one. Charges come from Google’s billing export.</p>
 
@@ -87,6 +110,16 @@
         <h3 id="trap-xz-t">Cross-zone calls fell from 67% to 0%</h3>
         <p>One routing change kept all 20,480 calls in the same zone, with no errors, but p95 rose from 46.6 to 52.8 ms with a single local copy. Compressing repetitive data cut volume by <strong>96.7%</strong> and slowed the median response from 22.4 to 38.3 ms. Real data will compress less.</p>
       </article>
+      <article aria-labelledby="trap-crash-t">
+        <p class="eyebrow">Zone failure, measured</p>
+        <h3 id="trap-crash-t">That same setting tripled failed calls in a crash</h3>
+        <p>In the four minutes after a machine died without warning, <strong>24%</strong> of calls failed, against <strong>8%</strong> with normal routing. All recovered within 3 minutes. Planned maintenance failed <strong>none</strong>. Three runs per case, one copy in each zone, no retries.</p>
+      </article>
+      <article aria-labelledby="trap-back-t">
+        <p class="eyebrow">Fallback machine, measured</p>
+        <h3 id="trap-back-t">The backup machine took over 3 times out of 3</h3>
+        <p>When the cheaper machine ran out, the usual one took over within <strong>2 minutes</strong>. Moving back failed no calls. Without a backup, two copies of the service never started.</p>
+      </article>
       <article aria-labelledby="trap-dns-t">
         <p class="eyebrow">DNS, measured</p>
         <h3 id="trap-dns-t">Default DNS lookups took 9.3× longer</h3>
@@ -101,6 +134,11 @@
         <p class="eyebrow">Logs and SQL, on the bill</p>
         <h3 id="trap-log-t">Two charges that grow faster than expected</h3>
         <p>Past the free monthly allowance, 14.64 GiB of logs cost <strong>$7.32</strong>, exactly $0.50 per GiB. A highly available Cloud SQL database billed at <strong>twice</strong> the rate of a single-zone one for CPU, memory and storage.</p>
+      </article>
+      <article aria-labelledby="trap-speed-t">
+        <p class="eyebrow">Newer machines, on the bill</p>
+        <h3 id="trap-speed-t">The same CPU work cost up to 78% less</h3>
+        <p>We ran one CPU job on seven Google machine types. Against N2, the newer ones did <strong>1.5 to 3.6 times</strong> the work per hour, and each unit of work cost <strong>40% to 78%</strong> less. Two runs each. Your software may gain less, so we test it first.</p>
       </article>
       <article aria-labelledby="trap-pdb-t">
         <p class="eyebrow">Autoscaling, provisional</p>
